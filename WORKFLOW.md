@@ -1,6 +1,6 @@
 # Daily episode workflow (Atomarium, @atomariumhq)
 
-One run = one new episode of **How Every Element Was Born**, rendered, pushed here, and set up in Metricool as a **draft** for the next day at 18:00 Europe/Warsaw (Instagram Reel + YouTube Short). The owner approves every post; never publish without their OK.
+One run = one new episode of **How Every Element Was Born**, rendered, pushed here, and set up in Metricool as a **draft** for 18:00 Europe/Warsaw the same day (the run happens at night, about 04:38) (Instagram Reel + YouTube Short). The owner approves every post; never publish without their OK.
 
 ## 0. Setup (fresh machine)
 
@@ -69,7 +69,8 @@ for i in $(seq 0 $((K-1))); do f0=$((i*S)); f1=$(( (i+1)*S )); [ $f1 -gt $N ] &&
 
 ## 9. Metricool (brand / blogId 8940299, timezone Europe/Warsaw)
 
-- `createScheduledPost` for the next day 18:00 with `draft: true` (owner approves; switch to `draft: false` only when they say so).
+- First check `getScheduledPosts`: if today's 18:00 slot already has a post, make nothing and stop.
+- `createScheduledPost` for today at 18:00 with `draft: true` (owner approves; switch to `draft: false` only when they say so).
 - providers: instagram (`type: REEL`, `showReelOnFeed: true`) + youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public). Add tiktok if `getBrandSettings` shows it connected.
 - Caption: 2 short paragraphs of the story, then "Ep. NN of How Every Element Was Born. Next: <element>.", then 10 hashtags. `videoCoverMilliseconds` on a frame showing the element tile.
 
