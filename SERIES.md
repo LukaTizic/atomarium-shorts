@@ -1,0 +1,24 @@
+# How Every Element Was Born
+
+| Ep | Element | File | Posted | Teased next |
+|----|---------|------|--------|-------------|
+| 01 | Barium | `videos/ep01-barium.mp4` | 15 Dec 2026, 21:09 (IG + YT) | Gold |
+| 02 | Gold | `videos/ep02-gold.mp4` (narrated) | scheduled 16 Dec 2026, 18:00 (IG + YT) | Carbon |
+
+**Next episode: 03 - Carbon** (teased at the end of ep 02).
+
+## Backlog (pick the next teaser from here, verify the story first)
+
+- Iron - end of fusion in massive stars and exploding white dwarfs; the iron in your blood
+- Uranium - r-process; Oklo, Earth's natural nuclear reactor
+- Hydrogen and helium - the first minutes after the Big Bang
+- Oxygen - forged in massive stars; the air you breathe
+- Lithium - Big Bang, cosmic rays and novae; the "lithium problem"
+- Silicon - burned in the cores of massive stars; sand and computer chips
+- Phosphorus - rare, made in massive stars; in your DNA
+- Lead - where the slow process ends
+- Technetium - no stable form; made in stars and reactors
+- Calcium - your bones, and where it is made
+- Platinum - another neutron star crash metal
+- Beryllium and boron - smashed out by cosmic rays
+- Neon - carbon burning; glowing signs
