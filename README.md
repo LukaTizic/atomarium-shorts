@@ -13,3 +13,8 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 |---|-------|------|
 | 01 | How Barium Was Born | `videos/ep01-barium.mp4` |
 | 02 | How Gold Was Born | `videos/ep02-gold.mp4` |
+
+## Style notes
+
+- Narration: Kokoro voice `af_heart`, captions show the same words.
+- Background music and effects sit about 8% quieter than the first narrated mix (`BED_GAIN = 0.92` in `audio.py`).
