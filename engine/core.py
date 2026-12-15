@@ -8,6 +8,16 @@ import numpy as np, cv2, cairocffi as cairo
 W, H, FPS = 1080, 1920, 30
 TOTAL = 63.5
 SCENES = []
+TIMEMAP = None   # f(video_time) -> animation_time, set when narration retimes an episode
+OUT_TOTAL = None  # video length when TIMEMAP is set
+
+
+def to_anim(T):
+    return TIMEMAP(T) if TIMEMAP else T
+
+
+def out_total():
+    return OUT_TOTAL if OUT_TOTAL else TOTAL
 TAU = 2 * math.pi
 XF = 0.4  # crossfade
 
@@ -514,7 +524,7 @@ def main():
         outdir = sys.argv[2]; os.makedirs(outdir, exist_ok=True)
         for ts in sys.argv[3:]:
             t = float(ts)
-            img = R.frame(t)
+            img = R.frame(to_anim(t))
             cv2.imwrite(os.path.join(outdir, f"t{t:05.2f}.jpg"), img[:, :, :3], [cv2.IMWRITE_JPEG_QUALITY, 90])
     elif mode == 'chunk':
         f0, f1, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
@@ -523,9 +533,9 @@ def main():
                '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
                '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        f1 = min(f1, int(round(TOTAL * FPS)))
+        f1 = min(f1, int(round(out_total() * FPS)))
         for f in range(f0, f1):
-            p.stdin.write(R.frame(f / FPS).tobytes())
+            p.stdin.write(R.frame(to_anim(f / FPS)).tobytes())
         p.stdin.close()
         if p.wait() == 0:
             os.replace(tmp, out)

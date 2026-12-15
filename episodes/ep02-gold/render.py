@@ -124,7 +124,7 @@ def s2(c, g, lt):
             c.move_to(x - 40, 1300 + dy); c.line_to(x, 1300 + dy); c.set_line_width(5)
             c.set_source_rgba(*NEUTRON, 0.35 * a); c.stroke()
             ball(c, x, 1300 + dy, 11, NEUTRON, a)
-    caption(c, g, "Last episode: red giants build ~barium~ slowly, one neutron at a time.", lt, 0.2, 3.6, y=400, size=72)
+    caption(c, g, "Last episode: red giants built ~barium~ slowly, one neutron at a time.", lt, 0.2, 3.6, y=400, size=72)
     caption(c, g, "But almost all ^gold^ needs the opposite: a flood of neutrons, *fast.*", lt, 3.6, 8.0, y=400, size=72)
 
 
@@ -466,6 +466,14 @@ def s8(c, g, lt):
 
 core.SCENES = [(0.0, 7.0, s1), (6.6, 14.6, s2), (14.2, 25.5, s3), (25.1, 35.0, s4), (34.6, 43.6, s5),
                (43.2, 50.5, s6), (50.1, 57.6, s7), (57.2, TOTAL, s8)]
+
+import json
+_nj = os.path.join(HERE, 'narration.json')
+if os.path.exists(_nj) and os.environ.get('NO_NARRATION') != '1':
+    _n = json.load(open(_nj))
+    _old, _new = _n['old'], _n['new']
+    core.TIMEMAP = lambda T: float(np.interp(T, _new, _old))
+    core.OUT_TOTAL = _n['total']
 
 if __name__ == '__main__':
     core.main()

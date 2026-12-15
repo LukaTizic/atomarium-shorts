@@ -9,7 +9,22 @@ sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(_
 import render as V
 
 SR = 48000
-DUR = V.TOTAL
+import json, os
+from scipy.signal import resample_poly
+_HERE = os.path.dirname(os.path.abspath(__file__))
+NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
+_OLD, _NEW = NJ['old'], NJ['new']
+
+
+def W(t):
+    return float(np.interp(t, _OLD, _NEW))
+
+
+def Winv(T):
+    return float(np.interp(T, _NEW, _OLD))
+
+
+DUR = NJ['total']
 N = int(DUR * SR) + 1
 TAU = 2 * math.pi
 rng = np.random.default_rng(123)
@@ -28,6 +43,10 @@ def tt(n):
 
 
 def add(bus, t0, sig, pan=0.0, gain=1.0):
+    addn(bus, W(t0), sig, pan=pan, gain=gain)
+
+
+def addn(bus, t0, sig, pan=0.0, gain=1.0):
     i0 = int(round(t0 * SR))
     if sig.ndim == 1:
         a = (pan + 1) * math.pi / 4
@@ -110,7 +129,7 @@ def pad(t0, t1, notes, root):
 
 for i, (t0, notes, root) in enumerate(CHORDS):
     t1 = CHORDS[i + 1][0] if i + 1 < len(CHORDS) else DUR
-    add(MUS, t0, pad(t0, t1, notes, root), gain=1.0)
+    addn(MUS, W(t0), pad(W(t0), W(t1), notes, root), gain=1.0)
 
 
 def pluck(f, dec=0.35, dur=1.4):
@@ -125,13 +144,13 @@ def pluck(f, dec=0.35, dur=1.4):
 PAT = [0, 1, 2, 3, 2, 1, 0, 2]
 for (a0, a1) in [(6.8, 21.4), (31.6, 62.4)]:
     k = 0
-    t = a0
-    while t < a1:
-        _, notes, _ = chord_at(t)
-        tones = sorted(set([(m - 50) % 12 + 74 if (m - 50) % 12 + 74 <= 86 else (m - 50) % 12 + 62 for m in notes]))
+    t = W(a0)
+    while t < W(a1):
+        _, notes, _ = chord_at(Winv(t))
+        tones = sorted(set([(m - 50) % 12 + 74 for m in notes]))
         m = tones[PAT[k % len(PAT)] % len(tones)]
         vel = 0.7 + 0.3 * (k % 4 == 0)
-        add(ARP, t, pluck(mf(m), dec=0.32), pan=0.45 if k % 2 else -0.45, gain=vel)
+        addn(ARP, t, pluck(mf(m), dec=0.32), pan=0.45 if k % 2 else -0.45, gain=vel)
         k += 1
         t += 0.3
 
@@ -284,10 +303,11 @@ def chirp_sweep(dur, f0, f1, curve=5.0, ring=0.18):
 
 
 def drawn_chirp(t_start, t0, t1):
-    dur = t1 - t0 + 0.4
-    n = int(dur * SR); lt = t0 - t_start + tt(n) + (t_start - t0) * 0
-    lt = (t0 + tt(n)) - t_start
-    x = np.array([V.eio(V.prog(v, 0.6, 4.6)) for v in lt[::48]])
+    T0, T1 = W(t0), W(t1)
+    dur = T1 - T0 + 0.4
+    n = int(dur * SR)
+    lt = np.array([Winv(T) for T in (T0 + tt(n))[::48]]) - t_start
+    x = np.array([V.eio(V.prog(v, 0.6, 4.6)) for v in lt])
     x = np.repeat(x, 48)[:n]
     fd = np.where(x < 0.86, 2.0 + 60 * (x / 0.86) ** 5, 62.0)
     amp = np.where(x < 0.86, 0.12 + 0.88 * (x / 0.86) ** 3, np.exp(-(x - 0.86) * 45))
@@ -325,7 +345,7 @@ for k in range(28):
     add(SFX, S2 + 4.0 + k * 0.14 + rng.uniform(0, 0.05), geiger(), pan=0.3, gain=0.18)
 # S3: inspiral chirp, merger, ejecta
 S3 = 14.2
-add(SFX, S3, chirp_sweep(V.MERGE, 42, 430, 5.5), gain=0.9)
+add(SFX, S3, chirp_sweep(W(S3 + V.MERGE) - W(S3), 42, 430, 5.5), gain=0.9)
 add(SFX, S3 + V.MERGE, boom(), gain=1.0)
 add(SFX, S3 + V.MERGE, firework(2.6), gain=0.6)
 add(SFX, S3 + V.MERGE - 0.4, swell(0.4), gain=0.8)
@@ -358,7 +378,7 @@ for k, m in enumerate([81, 84, 89]):
 add(SFX, S6 + 4.0, boom(), gain=0.45)
 # S7: molten Earth, meteors
 S7 = 50.1
-add(SFX, S7, rumble(3.8), gain=0.8)
+add(SFX, S7, rumble(W(S7 + 3.8) - W(S7)), gain=0.8)
 for tm, _ in V.METEORS:
     add(SFX, S7 + tm - 0.5, whoosh(0.5, 800, 7000, 0.9), pan=0.4, gain=0.4)
     add(SFX, S7 + tm, thump(90, 40, 0.15, 0.6, 0.04), gain=0.5)
@@ -396,13 +416,30 @@ def rms(x):
 
 
 music = verb(MUS, 0.45)
+_v, _vsr = __import__('soundfile').read(os.path.join(_HERE, 'narration.wav'), dtype='float32')
+VOICE = resample_poly(_v, SR, _vsr)[:N]
+VOICE = np.pad(VOICE, (0, max(0, N - len(VOICE))))
+VOICE = hp(VOICE, 80)
 arp = verb(ARP, 0.5)
 sfx = verb(SFX, 0.22)
 # levels: music bed sits under effects
 music *= 0.22 / max(rms(music), 1e-9) * 0.35
 arp *= 0.22 / max(rms(arp), 1e-9) * 0.16
 sfx *= 0.22 / max(rms(sfx), 1e-9) * 0.55
-mix = music + arp + sfx
+_env = np.convolve(np.abs(VOICE), np.ones(int(0.03 * SR)) / int(0.03 * SR), mode='same')
+_e = _env[::480]
+_s = np.zeros_like(_e)
+for i in range(1, len(_e)):
+    a = 0.35 if _e[i] > _s[i - 1] else 0.04
+    _s[i] = _s[i - 1] + a * (_e[i] - _s[i - 1])
+_s = np.repeat(_s, 480)[:N]
+_s = np.pad(_s, (0, max(0, N - len(_s))))
+act = np.clip(_s / (np.percentile(_s[_s > 1e-4], 60) + 1e-9), 0, 1)
+duck_m = 1 - 0.6 * act
+duck_s = 1 - 0.35 * act
+vact = VOICE[np.abs(VOICE) > 0.01]
+VOICE *= 0.30 / max(rms(vact), 1e-9)
+mix = (music + arp) * duck_m + sfx * duck_s + np.vstack([VOICE, VOICE])
 t = tt(N)
 mix *= np.clip((DUR - t) / 1.2, 0, 1)
 mix *= np.minimum(1, t / 0.02)
@@ -411,6 +448,6 @@ mix = np.tanh(mix * 1.3) / np.tanh(1.3)
 mix /= np.max(np.abs(mix)) / 0.9
 wavfile.write('soundtrack_raw.wav', SR, mix.T.astype(np.float32))
 for a, b in [(0, 6.6), (6.6, 14.2), (14.2, 25.1), (25.1, 34.6), (34.6, 43.2), (43.2, 50.1), (50.1, 57.2), (57.2, 63.5)]:
-    seg = mix[:, int(a * SR):int(b * SR)]
+    seg = mix[:, int(W(a) * SR):int(W(b) * SR)]
     print(f"{a:5.1f}-{b:5.1f}s  rms {20*math.log10(rms(seg)):6.1f} dB  peak {20*math.log10(np.max(np.abs(seg))):6.1f} dB")
 print("ticks:", len(ticks))
