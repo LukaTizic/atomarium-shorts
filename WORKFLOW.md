@@ -1,6 +1,6 @@
 # Daily episode workflow (Atomarium, @atomariumhq)
 
-One run = one new episode of **How Every Element Was Born**, rendered, pushed here, and set up in Metricool as a **draft** for 18:00 Europe/Warsaw the same day (the run happens at night, about 04:38) (Instagram Reel + YouTube Short). The owner approves every post; never publish without their OK.
+One run = one new episode of **How Every Element Was Born**, rendered, pushed here, and set up in Metricool as a **draft** for 18:00 Europe/Warsaw the same day (the run starts at 00:00 Europe/Warsaw) (Instagram Reel + YouTube Short). The owner approves every post; never publish without their OK.
 
 ## 0. Setup (fresh machine)
 
