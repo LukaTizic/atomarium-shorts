@@ -1,5 +1,5 @@
 episodes/*/chunks/
-episodes/*/stills/
+episodes/*/stills*/
 episodes/*/joined.mp4
 episodes/*/list.txt
 episodes/*/*.wav
