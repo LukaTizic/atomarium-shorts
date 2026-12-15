@@ -2,8 +2,8 @@
 
 | Ep | Element | File | Posted | Teased next |
 |----|---------|------|--------|-------------|
-| 01 | Barium | `videos/ep01-barium.mp4` | 15 Dec 2026, 21:09 (IG + YT) | Gold |
-| 02 | Gold | `videos/ep02-gold.mp4` (narrated) | scheduled 16 Dec 2026, 18:00 (IG + YT) | Carbon |
+| 01 | Barium | `videos/ep01-barium.mp4` | 15 Dec 2026, 21:09 (IG + YT), 21:50 (TikTok) | Gold |
+| 02 | Gold | `videos/ep02-gold.mp4` (narrated) | scheduled 16 Dec 2026, 18:00 (IG + YT + TikTok) | Carbon |
 
 **Next episode: 03 - Carbon** (teased at the end of ep 02).
 

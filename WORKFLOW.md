@@ -71,7 +71,7 @@ for i in $(seq 0 $((K-1))); do f0=$((i*S)); f1=$(( (i+1)*S )); [ $f1 -gt $N ] &&
 
 - First check `getScheduledPosts`: if today's 18:00 slot already has a post, make nothing and stop.
 - `createScheduledPost` for today at 18:00 with `draft: true` (owner approves; switch to `draft: false` only when they say so).
-- providers: instagram (`type: REEL`, `showReelOnFeed: true`) + youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public). Add tiktok if `getBrandSettings` shows it connected.
+- providers: instagram (`type: REEL`, `showReelOnFeed: true`) + youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public) + tiktok (connected as atomarium.hq): `tiktokData` needs a `title` (same as the YouTube title) plus `privacyOption: PUBLIC_TO_EVERYONE`; without the title Metricool rejects the post.
 - Caption: 2 short paragraphs of the story, then "Ep. NN of How Every Element Was Born. Next: <element>.", then 10 hashtags. `videoCoverMilliseconds` on a frame showing the element tile.
 
 ## 10. Report to the owner
