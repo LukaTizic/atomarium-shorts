@@ -459,9 +459,7 @@ def s8(c, g, lt):
     caption(c, g, "Next: *carbon*", lt, 3.3, 7.0, y=430, size=104, fout=0.01)
     ta = prog(lt, 3.5, 3.8)
     tile(c, g, 540, 900, 300, 350, 6, CARBON, alpha=ta, scale=eback(prog(lt, 3.5, 4.0)), glow=0.45 + 0.15 * math.sin(lt * 4))
-    txt(c, "Follow so you don't miss it.", 540, 1185, 46, FONT_SB, WHITE, prog(lt, 4.0, 4.4))
-    txt(c, "@atomariumhq", 540, 1262, 52, FONT_XB, GREEN, prog(lt, 4.3, 4.7))
-    gtxt(g, "@atomariumhq", 540, 1262, 52, FONT_XB, GREEN, 0.4 * prog(lt, 4.3, 4.7))
+    follow_block(c, g, lt, 4.0)
 
 
 core.SCENES = [(0.0, 7.0, s1), (6.6, 14.6, s2), (14.2, 25.5, s3), (25.1, 35.0, s4), (34.6, 43.6, s5),

@@ -36,7 +36,7 @@ Fonts used: Inter Display (ExtraBold/Bold/SemiBold/Medium); `fc-list | grep "Int
 - Copy `episodes/ep02-gold/render.py` as the template: it imports `engine/core.py` (captions, element tiles, nuclei, stars, fireworks, glow, interior plasma) and sets `core.TAG`, `core.SCENES`, `core.TOTAL`.
 - Style rules: dark space background, Inter Display, colors AMBER (highlights), GREEN (barium / @handle), GOLD, PROTON red, NEUTRON grey-blue, ELECTRON cyan. Series tag "HOW EVERY ELEMENT WAS BORN  ·  EP. NN".
 - Layout for 1080x1920: captions at y 400-600; visuals between y 700 and 1550; nothing important below y 1550 or in the bottom-right corner (Instagram/YouTube buttons).
-- End card: "Next: <element>" caption + that element's tile + "Follow so you don't miss it." + "@atomariumhq".
+- End card: "Next: <element>" caption + that element's tile + `follow_block(c, g, lt, t0)` from `engine/core.py` ("Follow so you don't miss it." + "@atomariumhq" + "atomariumhq.com"). Don't hand-write the follow lines; the shared helper keeps every episode the same.
 - Add any missing elements to `core.ELEM` in the episode file.
 
 ## 5. Narration
@@ -72,7 +72,7 @@ for i in $(seq 0 $((K-1))); do f0=$((i*S)); f1=$(( (i+1)*S )); [ $f1 -gt $N ] &&
 - First check `getScheduledPosts`: if today's 18:00 slot already has a post, make nothing and stop.
 - `createScheduledPost` for today at 18:00 with `draft: true` (owner approves; switch to `draft: false` only when they say so).
 - providers: instagram (`type: REEL`, `showReelOnFeed: true`) + youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public) + tiktok (connected as atomarium.hq): `tiktokData` needs a `title` (same as the YouTube title) plus `privacyOption: PUBLIC_TO_EVERYONE`; without the title Metricool rejects the post.
-- Caption: 2 short paragraphs of the story, then "Ep. NN of How Every Element Was Born. Next: <element>.", then 10 hashtags. `videoCoverMilliseconds` on a frame showing the element tile.
+- Caption: 2 short paragraphs of the story, then "Ep. NN of How Every Element Was Born. Next: <element>.", then "See <element> atom by atom: atomariumhq.com/element/<english-name-lowercase>", then 10 hashtags. `videoCoverMilliseconds` on a frame showing the element tile.
 
 ## 10. Report to the owner
 

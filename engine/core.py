@@ -41,6 +41,10 @@ NEUTRON = hexc('bcc6da')
 ELECTRON = hexc('4fd8ff')
 RED = hexc('ff4436')
 HL = {None: WHITE, '*': AMBER, '~': GREEN, '^': GOLD}
+SOFT = hexc('aab8d4')
+
+HANDLE = "@atomariumhq"
+SITE = "atomariumhq.com"
 
 
 def clamp(x, a=0.0, b=1.0):
@@ -124,6 +128,17 @@ def gtxt(g, s, x, y, size, font, col, alpha, align='c'):
     e = g.text_extents(s)
     x0 = x - e[4] / 2 if align == 'c' else x
     g.move_to(x0, y); g.set_source_rgba(*col, alpha); g.show_text(s)
+
+
+def follow_block(c, g, lt, t0):
+    """The same ending on every episode, under the "Next:" tile: follow line, handle and
+    website, fading in from scene time t0. Sits between y 1140 and 1340, clear of the
+    app buttons at the bottom right."""
+    txt(c, "Follow so you don't miss it.", 540, 1185, 46, FONT_SB, WHITE, prog(lt, t0, t0 + 0.4))
+    a = prog(lt, t0 + 0.3, t0 + 0.7)
+    txt(c, HANDLE, 540, 1262, 52, FONT_XB, GREEN, a)
+    gtxt(g, HANDLE, 540, 1262, 52, FONT_XB, GREEN, 0.4 * a)
+    txt(c, SITE, 540, 1330, 38, FONT_M, SOFT, prog(lt, t0 + 0.6, t0 + 1.0))
 
 
 def parse(text):
