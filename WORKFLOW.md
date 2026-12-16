@@ -62,17 +62,28 @@ for i in $(seq 0 $((K-1))); do f0=$((i*S)); f1=$(( (i+1)*S )); [ $f1 -gt $N ] &&
 - Loudness: measure `soundtrack_raw.wav` with ebur128, apply `volume=<-14 - I + 0.4>dB,alimiter=limit=0.76:attack=3:release=60:level=disabled`, mux with `-c:v copy -c:a aac -b:a 192k -movflags +faststart` into `videos/epNN-name.mp4`. Target about -14 LUFS.
 - Spot-check 4-5 frames of the final file.
 
+## 7b. Cover
+
+```bash
+python3 -I engine/cover.py NN <atomic number> <tile colour hex> covers/epNN-name.jpg
+```
+- Same colour as the element's tile in the video (barium 4dff88, gold f2c040, carbon d7dde8). Add the element to `core.ELEM` first if it's missing.
+- Look at it: title on two lines, tile and "Ep. NN" all readable. Long names shrink to fit on their own.
+- The profile grid only shows the middle of the cover, so keep anything new between y 360 and 1400.
+
 ## 8. Publish to the repo
 
-- Commit code + `videos/epNN-name.mp4` (stills, chunks and wav files are git-ignored), push to `main`.
+- Commit code + `videos/epNN-name.mp4` + `covers/epNN-name.jpg` (stills, chunks and wav files are git-ignored), push to `main`.
 - Media link for Metricool: `https://raw.githubusercontent.com/LukaTizic/atomarium-shorts/<commit-sha>/videos/epNN-name.mp4` (commit-pinned, so no stale cache).
+- Cover link: the same, with `covers/epNN-name.jpg`.
 
 ## 9. Metricool (brand / blogId 8940299, timezone Europe/Warsaw)
 
 - First check `getScheduledPosts`: if today's 18:00 slot already has a post, make nothing and stop.
 - `createScheduledPost` for today at 18:00 with `draft: true` (owner approves; switch to `draft: false` only when they say so).
 - providers: instagram (`type: REEL`, `showReelOnFeed: true`) + youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public) + tiktok (connected as atomarium.hq): `tiktokData` needs a `title` (same as the YouTube title) plus `privacyOption: PUBLIC_TO_EVERYONE`; without the title Metricool rejects the post.
-- Caption: 2 short paragraphs of the story, then "Ep. NN of How Every Element Was Born. Next: <element>.", then "See <element> atom by atom: atomariumhq.com/element/<english-name-lowercase>", then 10 hashtags. `videoCoverMilliseconds` on a frame showing the element tile.
+- Cover: set `videoThumbnailUrl` to the cover link (Instagram uses it; TikTok only if the account is a Business account; YouTube Shorts only once YouTube enables custom Shorts thumbnails for the channel). If Metricool rejects the post with VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again with `videoCoverMilliseconds` (a frame showing the element tile) instead of `videoThumbnailUrl`, and tell the owner.
+- Caption: 2 short paragraphs of the story, then "Ep. NN of How Every Element Was Born. Next: <element>.", then "See <element> atom by atom: atomariumhq.com/element/<english-name-lowercase>", then 10 hashtags.
 
 ## 10. Report to the owner
 
