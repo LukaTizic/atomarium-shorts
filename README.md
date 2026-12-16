@@ -14,6 +14,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 |---|-------|------|
 | 01 | How Barium Was Born | `videos/ep01-barium.mp4` |
 | 02 | How Gold Was Born | `videos/ep02-gold.mp4` |
+| 03 | How Carbon Was Born | `videos/ep03-carbon.mp4` |
 
 ## Style notes
 
