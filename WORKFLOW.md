@@ -1,6 +1,6 @@
 # Daily episode workflow (Atomarium, @atomariumhq)
 
-One run = one new episode of **How Every Element Was Born**, rendered, pushed here, and set up in Metricool as a **draft** for 18:00 Europe/Warsaw the same day (the run starts at 00:00 Europe/Warsaw) (Instagram Reel + YouTube Short). The owner approves every post; never publish without their OK.
+One run = one new episode of **How Every Element Was Born**, rendered, pushed here, and set up in Metricool as a **draft** for 17:45 Europe/Warsaw the same day (17:45 so the uploads finish by 18:00) (the run starts at 00:00 Europe/Warsaw) (Instagram Reel + YouTube Short). The owner approves every post; never publish without their OK.
 
 ## 0. Setup (fresh machine)
 
@@ -79,8 +79,8 @@ python3 -I engine/cover.py NN <atomic number> <tile colour hex> covers/epNN-name
 
 ## 9. Metricool (brand / blogId 8940299, timezone Europe/Warsaw)
 
-- First check `getScheduledPosts`: if today's 18:00 slot already has a post, make nothing and stop.
-- `createScheduledPost` for today at 18:00 with `draft: true` (owner approves; switch to `draft: false` only when they say so).
+- First check `getScheduledPosts`: if today already has a post, make nothing and stop.
+- `createScheduledPost` for today at 17:45 with `draft: true` (owner approves; switch to `draft: false` only when they say so).
 - providers: instagram (`type: REEL`, `showReelOnFeed: true`) + youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public) + tiktok (connected as atomarium.hq): `tiktokData` needs a `title` (same as the YouTube title) plus `privacyOption: PUBLIC_TO_EVERYONE`; without the title Metricool rejects the post.
 - Cover: set `videoThumbnailUrl` to the cover link (Instagram uses it; TikTok only if the account is a Business account; YouTube Shorts only once YouTube enables custom Shorts thumbnails for the channel). If Metricool rejects the post with VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again with `videoCoverMilliseconds` (a frame showing the element tile) instead of `videoThumbnailUrl`, and tell the owner.
 - Caption: 2 short paragraphs of the story, then "Ep. NN of How Every Element Was Born. Next: <element>.", then "See <element> atom by atom: atomariumhq.com/element/<english-name-lowercase>", then 10 hashtags.
