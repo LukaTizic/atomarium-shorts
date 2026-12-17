@@ -79,15 +79,16 @@ python3 -I engine/cover.py NN <atomic number> <tile colour hex> covers/epNN-name
 
 ## 9. Metricool (brand / blogId 8940299, timezone Europe/Warsaw)
 
-- First check `getScheduledPosts`: if today already has a post, make nothing and stop.
-- `createScheduledPost` for today at 17:45 with `draft: true` (owner approves; switch to `draft: false` only when they say so).
-- providers: instagram (`type: REEL`, `showReelOnFeed: true`) + youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public) + tiktok (connected as atomarium.hq): `tiktokData` needs a `title` (same as the YouTube title) plus `privacyOption: PUBLIC_TO_EVERYONE`; without the title Metricool rejects the post.
-- Cover: set `videoThumbnailUrl` to the cover link (Instagram uses it; TikTok only if the account is a Business account; YouTube Shorts only once YouTube enables custom Shorts thumbnails for the channel). If Metricool rejects the post with VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again with `videoCoverMilliseconds` (a frame showing the element tile) instead of `videoThumbnailUrl`, and tell the owner.
+- First check `getScheduledPosts`: if today already has a post (either of the two), make nothing and stop.
+- Make TWO posts for today at 17:45, both with `draft: true` (owner approves; switch to `draft: false` only when they say so). The cover can only be set per post, and YouTube rejects custom covers on this channel (unverified), which Metricool reports as an error. So:
+  - **Post A - Instagram + TikTok, with the cover:** providers instagram (`type: REEL`, `showReelOnFeed: true`) + tiktok (connected as atomarium.hq; `tiktokData` needs a `title`, "How <Element> Was Born | Every Element Ep. NN", plus `privacyOption: PUBLIC_TO_EVERYONE`; without the title Metricool rejects the post). Set `videoThumbnailUrl` to the cover link. If Metricool rejects it with VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again with `videoCoverMilliseconds` (a frame showing the element tile) instead, and tell the owner.
+  - **Post B - YouTube only, no cover:** provider youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public). Leave out both `videoThumbnailUrl` and `videoCoverMilliseconds`.
+  - Same video link and caption in both. When the owner approves, switch BOTH to `draft: false`.
 - Caption: 2 short paragraphs of the story, then "Ep. NN of How Every Element Was Born. Next: <element>.", then "See <element> atom by atom: atomariumhq.com/element/<english-name-lowercase>", then 10 hashtags.
 
 ## 10. Report to the owner
 
-- Send the video file and a short message: topic, length, the Metricool planner link, and "approve in Metricool or reply 'post it'".
+- Send the video file and a short message: topic, length, the Metricool planner links for both posts, and "approve both in Metricool or reply 'post it'".
 - Update `SERIES.md` (episode row, next teased element) and push.
 - If anything failed (render, upload, Metricool), say exactly what and stop; never post a half-checked video.
 - Plain hyphens only in anything the owner reads; no en or em dashes.
