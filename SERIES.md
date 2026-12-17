@@ -5,7 +5,7 @@
 | 01 | Barium | `videos/ep01-barium.mp4` | 15 Dec 2026, 21:09 (IG + YT), 21:50 (TikTok) | Gold |
 | 02 | Gold | `videos/ep02-gold.mp4` (narrated) | 16 Dec 2026, 18:00 (IG + YT + TikTok) | Carbon |
 | 03 | Carbon | `videos/ep03-carbon.mp4` (narrated), cover `covers/ep03-carbon.jpg` | 17 Dec 2026, 17:45 (IG + YT + TikTok) | Oxygen |
-| 04 | Oxygen | `videos/ep04-oxygen.mp4` (narrated), cover `covers/ep04-oxygen.jpg` | drafts for 18 Dec 2026, 17:45 (IG + TikTok post, separate YouTube post), waiting for approval; made early on 17 Dec in chat | Iron |
+| 04 | Oxygen | `videos/ep04-oxygen.mp4` (narrated), cover `covers/ep04-oxygen.jpg` | drafts for 18 Dec 2026, 17:45 (IG + TikTok post 473572341, YouTube post 473572362), waiting for approval; made early on 17 Dec in chat | Iron |
 
 **Next episode: 05 - Iron** (teased at the end of ep 04).
 
