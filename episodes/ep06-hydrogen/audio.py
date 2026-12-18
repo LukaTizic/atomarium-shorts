@@ -32,6 +32,7 @@ rng = np.random.default_rng(123)
 MUS = np.zeros((2, N))
 ARP = np.zeros((2, N))
 SFX = np.zeros((2, N))
+NOISE = np.zeros((2, N))  # hiss, rumble, clicks: own bus so they can be trimmed exactly
 
 
 def mf(m):
@@ -350,10 +351,10 @@ add(SFX, 4.7, whoosh(W(7.9) - W(4.7), 300, 6000, 0.85), gain=0.6)
 add(SFX, 7.75, boom(), gain=0.55)
 add(SFX, 7.8, bell(mf(88), 3.0, 1.8), gain=0.3)
 # C: quark soup, then clumping into protons and neutrons
-add(SFX, 8.33, hiss(W(12.4) - W(8.33)), gain=0.506)
+add(NOISE, 8.33, hiss(W(12.4) - W(8.33)), gain=0.55)
 r2 = np.random.default_rng(66)
 for k in range(40):
-    add(SFX, 8.4 + r2.uniform(0, 3.8), geiger(), pan=r2.uniform(-0.7, 0.7), gain=0.23)
+    add(NOISE, 8.4 + r2.uniform(0, 3.8), geiger(), pan=r2.uniform(-0.7, 0.7), gain=0.25)
 for i in range(14):
     add(SFX, 8.33 + 4.9 + i * 0.05, pop(mf([74, 77, 81, 84, 86][i % 5])), pan=-0.6 + 0.09 * i, gain=0.2)
 # D: one proton
@@ -373,7 +374,7 @@ add(SFX, 31.24 + 0.3, chirp_sweep(W(32.84) - W(31.54), 200, 560, 0.8), gain=0.3)
 add(SFX, 31.24 + 1.6, pop(mf(81)), gain=0.35)
 add(SFX, 31.24 + 2.0, bell(mf(86), 2.5, 1.5), gain=0.3)
 # G: 380,000 years of fog, the first atoms, light breaks free
-add(SFX, 34.85, rumble(W(42.6) - W(34.85)), gain=0.414)
+add(NOISE, 34.85, rumble(W(42.6) - W(34.85)), gain=0.45)
 add(SFX, 34.9, swell(0.8), gain=0.4)
 for i in range(16):
     add(SFX, 34.85 + 3.9 + i * 0.07, pop(mf([79, 83, 86, 88][i % 4])), pan=-0.6 + 0.08 * i, gain=0.18)
@@ -386,7 +387,7 @@ for k, m in enumerate([76, 83, 88]):
 add(SFX, 44.2, bell(mf(81), 2.5, 1.5), gain=0.3)
 add(SFX, 44.5, bell(mf(76), 2.5, 1.5), gain=0.25)
 add(SFX, 45.4, swell(0.5), gain=0.35)
-add(SFX, 45.5, hiss(W(49.3) - W(45.5)), gain=0.276)
+add(NOISE, 45.5, hiss(W(49.3) - W(45.5)), gain=0.3)
 # I: the oldest gas clouds
 add(SFX, 49.4, whoosh(1.2, 500, 5000, 0.5), gain=0.35)
 add(SFX, 49.32 + 1.4, pop(mf(81)), pan=-0.2, gain=0.35)
@@ -394,7 +395,7 @@ add(SFX, 49.32 + 2.1, pop(mf(81)), pan=0.2, gain=0.35)
 add(SFX, 49.32 + 2.2, bell(mf(88), 2.5, 1.5), gain=0.35)
 # J: the Sun
 add(SFX, 52.9, swell(0.8), gain=0.45)
-add(SFX, 53.0, rumble(W(58.3) - W(53.0)), gain=0.46)
+add(NOISE, 53.0, rumble(W(58.3) - W(53.0)), gain=0.5)
 add(SFX, 52.83 + 2.4, thump(70, 35, 0.35, 1.2, 0.1), gain=0.5)
 add(SFX, 52.83 + 2.45, bell(mf(74), 3.5, 2.2), gain=0.32)
 # K: as old as the universe
@@ -440,11 +441,14 @@ VOICE = resample_poly(_v, SR, _vsr)[:N]
 VOICE = np.pad(VOICE, (0, max(0, N - len(VOICE))))
 VOICE = hp(VOICE, 80)
 arp = verb(ARP, 0.5)
-sfx = verb(SFX, 0.22)
+NOISE_TRIM = 0.92  # hiss, rumble and clicks 8% quieter than the first mix (owner, 18 Dec 2026)
+sfx = verb(SFX + NOISE, 0.22)
+noise_v = verb(NOISE, 0.22)
 # levels: music bed sits under effects
 music *= 0.22 / max(rms(music), 1e-9) * 0.35
 arp *= 0.22 / max(rms(arp), 1e-9) * 0.16
-sfx *= 0.22 / max(rms(sfx), 1e-9) * 0.55
+_k = 0.22 / max(rms(sfx), 1e-9) * 0.55
+sfx = (sfx - noise_v) * _k + noise_v * _k * NOISE_TRIM  # same levels as before, noise trimmed
 _env = np.convolve(np.abs(VOICE), np.ones(int(0.03 * SR)) / int(0.03 * SR), mode='same')
 _e = _env[::480]
 _s = np.zeros_like(_e)
@@ -458,7 +462,6 @@ duck_m = 1 - 0.6 * act
 duck_s = 1 - 0.35 * act
 vact = VOICE[np.abs(VOICE) > 0.01]
 VOICE *= 0.30 / max(rms(vact), 1e-9)
-NOISE_TRIM = 0.92  # hiss, rumble and clicks 8% quieter than first mix (owner, 18 Dec 2026), applied in the gains above
 BED_GAIN = 0.92  # music + effects 8% quieter under narration (channel owner's preference, Dec 2026)
 mix = BED_GAIN * ((music + arp) * duck_m + sfx * duck_s) + np.vstack([VOICE, VOICE])
 t = tt(N)
