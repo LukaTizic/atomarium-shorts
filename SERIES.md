@@ -10,7 +10,13 @@
 
 **Next episode: 06 - Hydrogen** (teased at the end of ep 05). Story: the Big Bang's first minutes (hydrogen, plus helium and a trace of lithium); how we know (the cosmic microwave background / primordial abundances); hydrogen in water and in the Sun.
 
-**Style for new episodes: 2D** (Python engine, `WORKFLOW.md` steps 4-7, template = latest 2D episode, ep04-oxygen). Change this line to **3D** only after the owner approves Ep. 05's look; then follow `REMOTION.md` ("Making a 3D episode") with `Ep05Iron.tsx` as the template.
+**Style for new episodes: 3D** (owner's choice, 18 Dec 2026). Follow `REMOTION.md` ("Making a 3D episode") with `remotion/src/episodes/Ep05Iron.tsx` as the template (or the latest 3D episode once there is one). The 2D engine stays in the repo for single shots and as a fallback, but new episodes are 3D.
+
+**Engagement changes (owner adopted the two-week plan from `research/ENGAGEMENT.md`, 18 Dec 2026).** Details are in `WORKFLOW.md` ("Engagement rules").
+- **Week 1, Ep. 06-12:** 1 (2 s outro), 2 ("Your..." hook, 4-8 words), 3 (looping ending), 6 (search phrase in the first 3 s), 7 (max 5 hashtags, 0-2 on YouTube), 8 (caption opens with the search question), 9 (one comment question, also as first comment), 10 (one reason to send it), 11 (TikTok AI-generated label). Keep the usual script length (18-22 lines) so the effect is clear.
+- **Week 2, from Ep. 13:** everything above, plus 4 (40-50 s episodes, one story and one payoff) and 5 (a turn every 8-10 s).
+- **Each week (after Ep. 12 and Ep. 19):** compare in Metricool Instagram average watch time, early skip rate and shares, and TikTok average watch time and full-watch rate; the owner checks YouTube "Viewed vs. swiped away" in YouTube Studio. Keep what wins.
+- Items 12-16 (Link a reel, YouTube Related video, carousels, Trial Reels, TikTok playlists) are manual in-app features and not part of the nightly run.
 
 ## Backlog (pick the next teaser from here, verify the story first)
 

@@ -19,7 +19,26 @@ fc-list | grep "Inter Display ExtraBold"   # must print a line before rendering
 
 ## Style: 2D or 3D
 
-`SERIES.md` says which style new episodes use ("Style for new episodes"). **2D:** follow every step below, using the latest 2D episode folder as the template. **3D:** steps 1-3 and 7b-10 are the same; for animation, rendering and sound follow `REMOTION.md` ("Making a 3D episode"), with `remotion/src/episodes/Ep05Iron.tsx` as the template.
+`SERIES.md` says which style new episodes use ("Style for new episodes"); since 18 Dec 2026 it is **3D**. **3D:** steps 1-3 and 7b-10 are the same; for animation, rendering and sound follow `REMOTION.md` ("Making a 3D episode"), with `remotion/src/episodes/Ep05Iron.tsx` (or the latest 3D episode) as the template, and run `cd remotion && npm ci` as part of setup. **2D** (only if `SERIES.md` says so again): follow every step below, using the latest 2D episode folder as the template.
+
+## Engagement rules (from Ep. 06; owner adopted `research/ENGAGEMENT.md`)
+
+Numbers match the research. These override the older rules below where they differ.
+
+From **Ep. 06**:
+1. **2 s outro.** No separate follow card. Show "Next: <element>" as a small label (with the element's tile, small) over the last shot while the last line plays, then hold at most 2 s after the last word. The video ends no more than 2 s after the narration ends. In 3D, change the end of the episode file so `EndCard` is not used as a full card (keep @atomariumhq small in the label area if it fits, never in the bottom-right corner).
+2. **Hook:** the first line is 4-8 words, starts with "Your" and says something surprising (like "Your gold is older than Earth."). Write three options in `sources.md`, pick the most surprising, show it on the first frame.
+3. **Loop:** the last line hands back to the first (for iron: "...and that is why your blood is red."), and the last shot matches the opening shot, so the replay feels like one video. No spoken "Next" or "Follow" line; "Next" is only the on-screen label.
+6. **Search phrase in the first 3 s:** say and show the element name plus the question people type (like "where does iron come from"), as the second line or on screen with the hook, finished by 3 s.
+7. **Hashtags:** at most 5 specific ones on Instagram/TikTok (like #iron #supernova #astrophysics #periodictable #sciencefacts; no broad #science). YouTube: 0-2.
+8. **Caption opens with the search question** (like "Where does the iron in your blood come from?"), then 2 or 3 short lines.
+9. **One comment question** people want to answer (like "Which element should we do next?"): in the caption and as `firstCommentText` on both posts.
+10. **One natural reason to send it**, once, in the caption (like "Send this to someone who gives blood.").
+11. **TikTok AI-generated label:** `tiktokData.isAigc: true` (the voice is AI). Leave the YouTube and Instagram AI flags off.
+
+From **Ep. 13** also:
+4. **40-50 s episodes:** one story and one payoff; cut the third and fourth supporting facts. About 11-14 lines, 110-140 words.
+5. **A turn every 8-10 s:** a short line that reopens the question (like "But iron is a dead end.").
 
 ## 1. Pick the topic
 
@@ -34,8 +53,8 @@ fc-list | grep "Inter Display ExtraBold"   # must print a line before rendering
 
 ## 3. Script (`lines.json`)
 
-- 18-22 spoken lines, about 170-220 words total, about 65-75 s once narrated.
-- Structure: hook (first 2 s, everyday object) -> where it comes from -> the process, shown step by step -> how we know -> why it matters / where it ended up -> payoff line -> "Next, <element>. Follow, so you don't miss it."
+- Ep. 06-12: 18-22 spoken lines, about 170-220 words total, about 60-70 s once narrated (shorter than before because the outro is now 2 s). From Ep. 13: 11-14 lines, 110-140 words, 40-50 s (engagement rule 4).
+- Structure: "Your..." hook (4-8 words) -> search phrase by 3 s -> where it comes from -> the process, shown step by step (from Ep. 13, a turn every 8-10 s) -> how we know -> why it matters / where it ended up -> last line that loops back to the hook. "Next: <element>" is an on-screen label only, not spoken (engagement rules 1-3).
 - Captions on screen use the same words as the narration (numbers as digits on screen, spelled out in `lines.json`, e.g. "twenty seventeen").
 - `bounds`: one segment per line on the animation's own timeline (caption start times), len(bounds) = len(lines) + 1.
 
@@ -44,7 +63,7 @@ fc-list | grep "Inter Display ExtraBold"   # must print a line before rendering
 - Copy `episodes/ep02-gold/render.py` as the template: it imports `engine/core.py` (captions, element tiles, nuclei, stars, fireworks, glow, interior plasma) and sets `core.TAG`, `core.SCENES`, `core.TOTAL`.
 - Style rules: dark space background, Inter Display, colors AMBER (highlights), GREEN (barium / @handle), GOLD, PROTON red, NEUTRON grey-blue, ELECTRON cyan. Series tag "HOW EVERY ELEMENT WAS BORN  ·  EP. NN".
 - Layout for 1080x1920: captions at y 400-600; visuals between y 700 and 1550; nothing important below y 1550 or in the bottom-right corner (Instagram/YouTube buttons).
-- End card: "Next: <element>" caption + that element's tile + `follow_block(c, g, lt, t0)` from `engine/core.py` ("Follow so you don't miss it." + "@atomariumhq" + "atomariumhq.com"). Don't hand-write the follow lines; the shared helper keeps every episode the same.
+- End: from Ep. 06, the 2 s outro of engagement rule 1 replaces the old end card (`follow_block()` and the 3D `EndCard` full card are no longer used for new episodes).
 - Add any missing elements to `core.ELEM` in the episode file.
 
 ## 5. Narration
@@ -93,10 +112,10 @@ python3 -I engine/cover.py NN <atomic number> <tile colour hex> covers/epNN-name
 
 - First check `getScheduledPosts`: if today already has a post (either of the two), make nothing and stop.
 - Make TWO posts for today at 17:45, both with `draft: true` (owner approves; switch to `draft: false` only when they say so). The cover can only be set per post, and YouTube rejects custom covers on this channel (unverified), which Metricool reports as an error. So:
-  - **Post A - Instagram + TikTok, with the cover:** providers instagram (`type: REEL`, `showReelOnFeed: true`) + tiktok (connected as atomarium.hq; `tiktokData` needs a `title`, "How <Element> Was Born | Every Element Ep. NN", plus `privacyOption: PUBLIC_TO_EVERYONE`; without the title Metricool rejects the post). Set `videoThumbnailUrl` to the cover link. If Metricool rejects it with VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again with `videoCoverMilliseconds` (a frame showing the element tile) instead, and tell the owner.
+  - **Post A - Instagram + TikTok, with the cover:** providers instagram (`type: REEL`, `showReelOnFeed: true`) + tiktok (connected as atomarium.hq; `tiktokData` needs a `title`, "How <Element> Was Born | Every Element Ep. NN", plus `privacyOption: PUBLIC_TO_EVERYONE` and `isAigc: true`; without the title Metricool rejects the post). Set `videoThumbnailUrl` to the cover link. If Metricool rejects it with VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again with `videoCoverMilliseconds` (a frame showing the element tile) instead, and tell the owner.
   - **Post B - YouTube only, no cover:** provider youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public). Leave out both `videoThumbnailUrl` and `videoCoverMilliseconds`.
-  - Same video link and caption in both. When the owner approves, switch BOTH to `draft: false`.
-- Caption: 2 short paragraphs of the story, then "Ep. NN of How Every Element Was Born. Next: <element>.", then "See <element> atom by atom: atomariumhq.com/element/<english-name-lowercase>", then 10 hashtags.
+  - Same video link in both. Same caption, except the hashtags: Post A has at most 5, Post B 0-2. Both get the comment question as `firstCommentText`. When the owner approves, switch BOTH to `draft: false`.
+- Caption (engagement rules 7-10): the search question as the first line, 2 or 3 short lines of the story, one reason to send it, the comment question, then "Ep. NN of How Every Element Was Born. Next: <element>.", then "See <element> atom by atom: atomariumhq.com/element/<english-name-lowercase>", then the hashtags (at most 5 specific ones; 0-2 for YouTube).
 
 ## 10. Report to the owner
 

@@ -2,7 +2,7 @@
 
 `remotion/` is a [Remotion](https://www.remotion.dev) (React + three.js) project for **3D** Atomarium videos: lit, glossy nuclei, stars cut open like onions, explosions that fly at the camera, Earth with its core exposed. It uses the same 1080x1920, 30 fps canvas, fonts, colours, captions, series tag, space background and end card as `engine/core.py`, so 2D and 3D episodes look like one series.
 
-**Status:** Ep. 05 (iron) is the first full 3D episode, made 18 Dec 2026 for the owner to review. Which style the nightly run uses is set in `SERIES.md` ("Style for new episodes"). Don't switch the nightly runs to 3D until the owner says yes.
+**Status:** Ep. 05 (iron) is the first full 3D episode, made 18 Dec 2026 for the owner to review. Which style the nightly run uses is set in `SERIES.md` ("Style for new episodes"). The owner chose 3D for new episodes on 18 Dec 2026, so the nightly run makes 3D episodes from Ep. 06. From Ep. 06, the end of the episode follows the 2 s outro in `WORKFLOW.md` ("Engagement rules"), not the full `EndCard`.
 
 **License:** Remotion is free for individuals and teams of up to 3 people, including commercial use. Atomarium qualifies; check again if the team grows past 3.
 

@@ -1,6 +1,6 @@
 # Atomarium: how to get more engagement (research, 18 Dec 2026)
 
-Markdown copy of `Atomarium engagement research - Dec 2026.docx` for the production account. Nothing here is applied to the pipeline yet: the owner decides which changes to adopt. Once approved, fold them into WORKFLOW.md / SERIES.md.
+Markdown copy of `Atomarium engagement research - Dec 2026.docx` for the production account. Update 18 Dec 2026: the owner adopted the two-week plan (items 1-11; 4 and 5 from Ep. 13). They are folded into WORKFLOW.md ("Engagement rules") and SERIES.md.
 
 Research note, 18 December 2026. Based on Metricool data for Ep. 01 to 03 and current platform guidance.
 
