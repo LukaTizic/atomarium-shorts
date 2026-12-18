@@ -1,13 +1,14 @@
 # Moving Atomarium to another Claude account
 
-Everything the videos need lives in this repo: the engine, the voice setup, the fonts (`fonts/`), the step-by-step `WORKFLOW.md`, and `SERIES.md` (what was posted, what comes next). A new Claude account makes the same videos once it can reach this repo and Metricool.
+Everything the videos need lives in this repo: the engine, the voice setup, the fonts (`fonts/`), the step-by-step `WORKFLOW.md`, `SERIES.md` (what was posted, what comes next), and the Remotion 3D setup (`remotion/`, `REMOTION.md`). A new Claude account makes the same videos once it can reach this repo and Metricool.
 
 ## 1. On the new Claude account (paid plan: scheduled tasks need Pro or higher)
 
 1. Customize > Connectors: connect **Metricool** (sign in to the Metricool account that holds the Atomarium brand, blogId 8940299).
 2. Connect **GitHub** with the account that owns `LukaTizic/atomarium-shorts` (or add the new GitHub user as a collaborator with write access).
-3. Optional: turn on memory and tell Claude "I run Atomarium (@atomariumhq); the repo is LukaTizic/atomarium-shorts".
-4. In a chat, paste: *"Attach LukaTizic/atomarium-shorts with push access, read MOVING.md, and create the scheduled task described there."*
+3. Optional: from the plugin directory, add **Remotion** (full Remotion docs as skills; see `REMOTION.md`) and **animation-studio**. The nightly task does not need them: everything it uses is written down in this repo.
+4. Optional: turn on memory and tell Claude "I run Atomarium (@atomariumhq); the repo is LukaTizic/atomarium-shorts".
+5. In a chat, paste: *"Attach LukaTizic/atomarium-shorts with push access, read MOVING.md, and create the scheduled task described there."*
 
 ## 2. Switch over the same day
 

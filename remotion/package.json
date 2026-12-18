@@ -1,0 +1,25 @@
+{
+  "name": "atomarium-remotion",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Remotion (React) scenes for Atomarium, used for 3D shots. See ../REMOTION.md.",
+  "scripts": {
+    "studio": "remotion studio --no-open",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.6.0"
+  }
+}

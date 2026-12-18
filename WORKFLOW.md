@@ -64,7 +64,11 @@ for i in $(seq 0 $((K-1))); do f0=$((i*S)); f1=$(( (i+1)*S )); [ $f1 -gt $N ] &&
 ```
 - `audio.py`: copy from ep02 and rewrite only the CHORDS list, arp windows, ticks and the SFX timeline for this episode's events (keep `W()` retiming, ducking and `BED_GAIN = 0.92`: owner wants music/effects 5-10% quieter than the first narrated mix). All sound is synthesized; never use copyrighted music.
 - Loudness: measure `soundtrack_raw.wav` with ebur128, apply `volume=<-14 - I + 0.4>dB,alimiter=limit=0.76:attack=3:release=60:level=disabled`, mux with `-c:v copy -c:a aac -b:a 192k -movflags +faststart` into `videos/epNN-name.mp4`. Target about -14 LUFS.
-- Spot-check 4-5 frames of the final file.
+- Spot-check 4-5 frames of the final file, and run `python3 -I engine/check_frames.py videos/epNN-name.mp4`. It lists frames that jump suddenly. Flashes, explosions and hard cuts are expected there; anything else, look at the frame and fix it before publishing.
+
+### Optional: 3D shots (experimental, not used in nightly runs yet)
+
+`remotion/` can render real 3D shots (lit nuclei, camera moves) in the same style; see `REMOTION.md`. Use it in an episode only once the owner has said yes to the 3D look.
 
 ## 7b. Cover
 

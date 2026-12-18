@@ -1,12 +1,17 @@
 # Atomarium Shorts
 
-Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq/) on Instagram and YouTube.
+Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq/) on Instagram, YouTube and TikTok.
 
 - `videos/` - finished episodes (1080x1920, 30 fps, H.264 + AAC)
 - `covers/` - episode covers (1080x1920 JPEG), made with `engine/cover.py`
 - `engine/core.py` - shared drawing helpers and renderer (captions, element tiles, nuclei, stars, fireworks, glow)
 - `engine/narrate.py` - narration with the open-source Kokoro voice `af_heart`; retimes an episode to its voiceover (`lines.json` -> `narration.json`)
-- `episodes/<id>/` - the code that renders each episode (`render.py` for the picture, `audio.py` for the original soundtrack)
+- `episodes/<id>/` - the code that renders each episode (`render.py` for the picture, `audio.py` for the original soundtrack; `carousel.py` where an Instagram carousel was made)
+- `engine/check_frames.py` - flags glitched frames in a rendered video
+- `carousels/` - Instagram carousel slides (1080x1350)
+- `remotion/` + `REMOTION.md` - experimental 3D shots with Remotion; `experiments/` holds the test renders
+- `fonts/` - Inter Display, bundled so any machine renders the same
+- `WORKFLOW.md` - the daily episode procedure; `SERIES.md` - what was posted and what is next; `MOVING.md` - how to run the channel from another Claude account
 
 ## Episodes
 
@@ -15,6 +20,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 | 01 | How Barium Was Born | `videos/ep01-barium.mp4` |
 | 02 | How Gold Was Born | `videos/ep02-gold.mp4` |
 | 03 | How Carbon Was Born | `videos/ep03-carbon.mp4` |
+| 04 | How Oxygen Was Born | `videos/ep04-oxygen.mp4` |
 
 ## Style notes
 
