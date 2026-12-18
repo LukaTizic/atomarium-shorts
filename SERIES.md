@@ -6,7 +6,7 @@
 | 02 | Gold | `videos/ep02-gold.mp4` (narrated) | 16 Dec 2026, 18:00 (IG + YT + TikTok) | Carbon |
 | 03 | Carbon | `videos/ep03-carbon.mp4` (narrated), cover `covers/ep03-carbon.jpg` | 17 Dec 2026, 17:45 (IG + YT + TikTok) | Oxygen |
 | 04 | Oxygen | `videos/ep04-oxygen.mp4` (narrated), cover `covers/ep04-oxygen.jpg` | drafts for 18 Dec 2026, 17:45 (IG + TikTok post 473572341, YouTube post 473572362), waiting for approval; made early on 17 Dec in chat | Iron |
-| 05 | Iron | `videos/ep05-iron.mp4` (narrated, **first 3D episode**, `remotion/src/episodes/Ep05Iron.tsx`), cover `covers/ep05-iron.jpg` | drafts for 19 Dec 2026, 17:45, waiting for the owner's review of the 3D style; made on 18 Dec in chat | Hydrogen |
+| 05 | Iron | `videos/ep05-iron.mp4` (narrated, **first 3D episode**, `remotion/src/episodes/Ep05Iron.tsx`), cover `covers/ep05-iron.jpg` | drafts for 19 Dec 2026, 17:45 (IG + TikTok post 474663492, YouTube post 474663539), waiting for the owner's review of the 3D style; made on 18 Dec in chat | Hydrogen |
 
 **Next episode: 06 - Hydrogen** (teased at the end of ep 05). Story: the Big Bang's first minutes (hydrogen, plus helium and a trace of lithium); how we know (the cosmic microwave background / primordial abundances); hydrogen in water and in the Sun.
 
