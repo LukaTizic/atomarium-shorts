@@ -28,3 +28,5 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 - Narration: Kokoro voice `af_heart`, captions show the same words.
 - Background music and effects sit about 8% quieter than the first narrated mix (`BED_GAIN = 0.92` in `audio.py`).
 - Every episode ends with `follow_block()` from `engine/core.py`: follow line, @atomariumhq and atomariumhq.com (from ep. 03).
+
+- `research/ENGAGEMENT.md` (+ `.docx`): engagement research from 18 Dec 2026 - what to change in the videos and posts. Not applied yet; the owner picks what to adopt.
