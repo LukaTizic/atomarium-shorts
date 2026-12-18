@@ -441,7 +441,7 @@ VOICE = resample_poly(_v, SR, _vsr)[:N]
 VOICE = np.pad(VOICE, (0, max(0, N - len(VOICE))))
 VOICE = hp(VOICE, 80)
 arp = verb(ARP, 0.5)
-NOISE_TRIM = 0.92  # hiss, rumble and clicks 8% quieter than the first mix (owner, 18 Dec 2026)
+NOISE_TRIM = 0.828  # hiss, rumble and clicks: 8% then another 10% quieter than the first mix (owner, 18 Dec 2026)
 sfx = verb(SFX + NOISE, 0.22)
 noise_v = verb(NOISE, 0.22)
 # levels: music bed sits under effects
