@@ -64,10 +64,11 @@ const BloodField: React.FC<{lt: number; heart?: number}> = ({lt, heart = 0}) => 
   const cam: Camera3D = {pos: [0, 0, 7 - lt * 0.35], target: [0, 0, -12], fov: 42};
   return (
     <>
-      <AbsoluteFill style={{background: `radial-gradient(ellipse 80% 70% at 50% 55%, #7a0d16 0%, #3d050b 55%, #14010a 100%)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 80% 70% at 50% 55%, #8a1420 0%, #5a0a14 50%, #22030a 100%)`}} />
       <AbsoluteFill style={{background: '#ff3a3a', opacity: 0.12 * pulse, mixBlendMode: 'screen'}} />
-      <Stage cam={cam} fog={['#2a0309', 6, 30]}>
+      <Stage cam={cam} fog={['#6a0d18', 8, 34]}>
         <ambientLight intensity={0.55 + 0.4 * pulse} color="#ffb0a0" />
+        <hemisphereLight args={['#ffc2b0', '#3a0008', 0.8]} />
         <pointLight position={[3, 4, 4 - lt * 0.35]} intensity={160} color="#ffd0c0" />
         <pointLight position={[-4, -3, -6]} intensity={90} color="#ff5040" />
         {CELLS.map((c, i) => {

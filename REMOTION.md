@@ -71,6 +71,8 @@ Steps 1-3 and 8-10 of `WORKFLOW.md` stay the same (topic, research, script, cove
 - Canvas gradients: fade each colour to the same colour at alpha 0, never to transparent black. Black leaves dark rims (the first stars looked like cratered moons).
 - Avoid SVG `filter` effects (blur/glow). One made a label vanish on random frames; plain CSS `box-shadow` and gradients rendered the same every time.
 - Debris and particles: glowing points (`Debris`), not solid spheres. Solid spheres flying at the camera looked like snowballs.
+- `LatheGeometry` profiles go from the bottom up. Top-to-bottom turns the shape inside-out: the first blood cells looked like empty bowls when they rotated. When a solid looks hollow, its faces point the wrong way.
+- Fog: use a colour close to the background (dark red in blood, not black), or distant objects turn into black blobs.
 - Same layout rules as `WORKFLOW.md`: captions at y 400-600, visuals at 700-1550, nothing important below 1550 or in the bottom-right corner.
 
 ## Single shots

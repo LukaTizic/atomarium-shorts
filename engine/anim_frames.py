@@ -18,7 +18,8 @@ def main():
     W = lambda t: float(np.interp(t, n['old'], n['new']))
     if args[0] == '--range':
         a, b = float(args[1]), float(args[2])
-        print(f"{int(W(a) * 30) - 1}-{int(W(b) * 30) + 1}")
+        last = int(round(n['total'] * 30)) - 1
+        print(f"{max(0, int(W(a) * 30) - 1)}-{min(last, int(W(b) * 30) + 1)}")
         return
     frames = [int(round(W(float(t)) * 30)) for t in args]
     print(','.join(str(f) for f in frames))

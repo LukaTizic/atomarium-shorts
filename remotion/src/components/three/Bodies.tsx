@@ -199,18 +199,21 @@ export const Shock: React.FC<{age: number; speed?: number; color?: string; cente
 /** Biconcave red blood cell (Evans-Fung shape), axis along Y. */
 export const useBloodCellGeometry = () =>
   useMemo(() => {
+    // Profile from the bottom centre, out to the rim, back over the top to the top centre.
+    // LatheGeometry needs this bottom-to-top order for its faces to point outward
+    // (top-to-bottom draws the cell inside-out: it looks like an empty bowl when it turns).
     const pts: THREE.Vector2[] = [];
-    const N = 40;
+    const N = 48;
     const h = (x: number) => 0.5 * Math.sqrt(Math.max(0, 1 - x * x)) * (0.207 + 2.003 * x * x - 1.123 * x * x * x * x);
     for (let i = 0; i <= N; i++) {
       const x = Math.sin((i / N) * Math.PI * 0.5);
-      pts.push(new THREE.Vector2(x, h(x)));
+      pts.push(new THREE.Vector2(Math.max(1e-4, x), -h(x)));
     }
-    for (let i = N; i >= 0; i--) {
+    for (let i = N - 1; i >= 0; i--) {
       const x = Math.sin((i / N) * Math.PI * 0.5);
-      pts.push(new THREE.Vector2(x, -h(x)));
+      pts.push(new THREE.Vector2(Math.max(1e-4, x), h(x)));
     }
-    const g = new THREE.LatheGeometry(pts, 64);
+    const g = new THREE.LatheGeometry(pts, 72);
     g.computeVertexNormals();
     return g;
   }, []);
@@ -219,7 +222,7 @@ export const BloodCell: React.FC<{pos: Vec3; rot: Vec3; scale?: number; color?: 
   const geo = useBloodCellGeometry();
   return (
     <mesh geometry={geo} position={pos} rotation={rot} scale={scale}>
-      <meshPhysicalMaterial color={color} roughness={0.42} clearcoat={0.5} clearcoatRoughness={0.3} sheen={1} sheenColor="#ff8080" emissive="#3a0008" />
+      <meshPhysicalMaterial color={color} roughness={0.38} clearcoat={0.6} clearcoatRoughness={0.25} sheen={1} sheenRoughness={0.4} sheenColor="#ff9a8a" emissive="#4a0610" />
     </mesh>
   );
 };
