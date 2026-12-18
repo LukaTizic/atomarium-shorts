@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {FusionO16, FUSION_FRAMES} from './shots/FusionO16';
 import {Ep05Iron, EP05_TOTAL_FRAMES} from './episodes/Ep05Iron';
 import {Ep06Hydrogen, EP06_TOTAL_FRAMES} from './episodes/Ep06Hydrogen';
+import {Ep07Lithium, EP07_TOTAL_FRAMES} from './episodes/Ep07Lithium';
 
 // 1080x1920, 30 fps: same canvas as the Python engine, so shots can be cut into episodes.
 export const Root: React.FC = () => (
@@ -10,5 +11,6 @@ export const Root: React.FC = () => (
     <Composition id="FusionO16" component={FusionO16} durationInFrames={FUSION_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Ep05Iron" component={Ep05Iron} durationInFrames={EP05_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Ep06Hydrogen" component={Ep06Hydrogen} durationInFrames={EP06_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Ep07Lithium" component={Ep07Lithium} durationInFrames={EP07_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

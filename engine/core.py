@@ -83,7 +83,7 @@ def lerpc(c1, c2, x):
 
 
 # ---------------------------------------------------------------- elements
-ELEM = {1: ('H', 'Hydrogen'), 2: ('He', 'Helium'), 6: ('C', 'Carbon'), 8: ('O', 'Oxygen'),
+ELEM = {1: ('H', 'Hydrogen'), 2: ('He', 'Helium'), 3: ('Li', 'Lithium'), 4: ('Be', 'Beryllium'), 6: ('C', 'Carbon'), 8: ('O', 'Oxygen'),
         10: ('Ne', 'Neon'), 12: ('Mg', 'Magnesium'), 14: ('Si', 'Silicon'), 26: ('Fe', 'Iron'),
         27: ('Co', 'Cobalt'), 28: ('Ni', 'Nickel'), 29: ('Cu', 'Copper'), 30: ('Zn', 'Zinc'),
         31: ('Ga', 'Gallium'), 32: ('Ge', 'Germanium'), 33: ('As', 'Arsenic'), 34: ('Se', 'Selenium'),

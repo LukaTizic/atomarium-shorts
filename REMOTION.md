@@ -61,7 +61,7 @@ Steps 1-3 and 8-10 of `WORKFLOW.md` stay the same (topic, research, script, cove
     -map "[v]" -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p out/epNN_silent_v2.mp4
    ```
    The frame count must stay the same (check with ffprobe).
-7. **Sound:** `episodes/epNN-name/audio.py` as usual (copy Ep. 05's, which no longer imports a Python `render.py`; keep `BED_GAIN = 0.92`). Mux it onto the silent render with the same loudness step as `WORKFLOW.md` 7.
+7. **Sound:** `episodes/epNN-name/audio.py` as usual (copy the latest episode's, Ep. 06 or newer, which has the `NOISE` bus; keep `BED_GAIN = 0.92` and `NOISE_TRIM = 0.745`, see `WORKFLOW.md` step 7). Mux it onto the silent render with the same loudness step as `WORKFLOW.md` 7.
 
 ## Rules (from Remotion's own skill, plus what broke in testing)
 

@@ -8,8 +8,9 @@
 | 04 | Oxygen | `videos/ep04-oxygen.mp4` (narrated), cover `covers/ep04-oxygen.jpg` | posted 18 Dec 2026 at 18:50 on the owner's OK (IG + TikTok post 474870337, YouTube post 474870353); made early on 17 Dec in chat | Iron |
 | 05 | Iron | `videos/ep05-iron.mp4` (narrated, **first 3D episode**, `remotion/src/episodes/Ep05Iron.tsx`), cover `covers/ep05-iron.jpg` | **scheduled** (approved by the owner on 18 Dec) for 19 Dec 2026, 17:45 (IG + TikTok post 474701025, YouTube post 474701051); made on 18 Dec in chat | Hydrogen |
 | 06 | Hydrogen | `videos/ep06-hydrogen.mp4` (narrated, 3D, `remotion/src/episodes/Ep06Hydrogen.tsx`, first with the engagement rules, 67.5 s, loops), cover `covers/ep06-hydrogen.jpg` | **scheduled** (approved by the owner on 18 Dec) for 20 Dec 2026, 17:45 (IG + TikTok post 475231154, YouTube post 475231180); noise layers (hiss, rumble, clicks) about 25% quieter on the owner's request; made on 18 Dec in chat | Lithium |
+| 07 | Lithium | `videos/ep07-lithium.mp4` (narrated, 3D, `remotion/src/episodes/Ep07Lithium.tsx`, 64.4 s, loops), cover `covers/ep07-lithium.jpg` | **draft** for 21 Dec 2026, 17:45 (post ids below in the next commit), waiting for the owner's approval; made on 18-19 Dec in chat | Silicon |
 
-**Next episode: 07 - Lithium** (teased at the end of ep 06). Story: a trace made in the Big Bang's first minutes (Ep. 06 showed it); most of today's lithium comes from cosmic rays smashing heavier nuclei and from novae (check the current estimates); how we know / the open question: the "lithium problem" (old stars have about 3x less lithium than the Big Bang should have made, scientists still debate why); everyday hook: the battery in your phone.
+**Next episode: 08 - Silicon** (teased at the end of ep 07). Story: made in the cores of massive stars by oxygen burning, in their last months; spread by supernovae; how we know: X-ray telescopes (Chandra) map silicon in supernova remnants such as Cassiopeia A (verify); everyday hook: sand, glass and the chip in your phone (the loop can return to the phone).
 
 **Style for new episodes: 3D** (owner's choice, 18 Dec 2026). Follow `REMOTION.md` ("Making a 3D episode") with `remotion/src/episodes/Ep05Iron.tsx` as the template (or the latest 3D episode once there is one). The 2D engine stays in the repo for single shots and as a fallback, but new episodes are 3D.
 
@@ -22,7 +23,6 @@
 ## Backlog (pick the next teaser from here, verify the story first)
 
 - Uranium - r-process; Oklo, Earth's natural nuclear reactor
-- Silicon - burned in the cores of massive stars; sand and computer chips
 - Phosphorus - rare, made in massive stars; in your DNA
 - Lead - where the slow process ends
 - Technetium - no stable form; made in stars and reactors
