@@ -15,9 +15,10 @@ export const useAnimTime = () => useContext(AnimTime);
  * Wraps an episode: converts the video frame to animation time through narration.json,
  * draws the engine's space background, the twinkles, the series tag and the final fade.
  */
-export const EpisodeFrame: React.FC<{narration: NarrationMap; tag: string; children: React.ReactNode}> = ({
+export const EpisodeFrame: React.FC<{narration: NarrationMap; tag: string; endFade?: boolean; children: React.ReactNode}> = ({
   narration,
   tag,
+  endFade = true,
   children,
 }) => {
   const frame = useCurrentFrame();
@@ -25,7 +26,8 @@ export const EpisodeFrame: React.FC<{narration: NarrationMap; tag: string; child
   const tl = useMemo(() => makeTimeline(narration), [narration]);
   const t = tl.toAnim(frame / fps);
   const total = tl.animTotal;
-  const fade = 1 - prog(t, total - 0.35, total);
+  // endFade=false for looping episodes (Ep. 06+): the last frame must match the first, not fade to black.
+  const fade = endFade ? 1 - prog(t, total - 0.35, total) : 1;
   return (
     <AnimTime.Provider value={{t, total}}>
       <AbsoluteFill style={{backgroundColor: '#020309'}}>
@@ -33,7 +35,7 @@ export const EpisodeFrame: React.FC<{narration: NarrationMap; tag: string; child
           <Img src={staticFile('bg_space.jpg')} style={{position: 'absolute', width: W, height: H}} />
           <Twinkles t={t} />
           {children}
-          <div style={{opacity: 1 - prog(t, total - 0.4, total)}}>
+          <div style={{opacity: endFade ? 1 - prog(t, total - 0.4, total) : 1}}>
             <SeriesTag text={tag} />
           </div>
         </AbsoluteFill>
