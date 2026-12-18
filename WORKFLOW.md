@@ -17,6 +17,10 @@ fc-list | grep -q "Inter Display" || { mkdir -p ~/.local/share/fonts && cp fonts
 fc-list | grep "Inter Display ExtraBold"   # must print a line before rendering
 ```
 
+## Style: 2D or 3D
+
+`SERIES.md` says which style new episodes use ("Style for new episodes"). **2D:** follow every step below, using the latest 2D episode folder as the template. **3D:** steps 1-3 and 7b-10 are the same; for animation, rendering and sound follow `REMOTION.md` ("Making a 3D episode"), with `remotion/src/episodes/Ep05Iron.tsx` as the template.
+
 ## 1. Pick the topic
 
 - `SERIES.md` lists published episodes and the element the last episode teased ("Next: X"). That teased element is this episode.
@@ -66,9 +70,9 @@ for i in $(seq 0 $((K-1))); do f0=$((i*S)); f1=$(( (i+1)*S )); [ $f1 -gt $N ] &&
 - Loudness: measure `soundtrack_raw.wav` with ebur128, apply `volume=<-14 - I + 0.4>dB,alimiter=limit=0.76:attack=3:release=60:level=disabled`, mux with `-c:v copy -c:a aac -b:a 192k -movflags +faststart` into `videos/epNN-name.mp4`. Target about -14 LUFS.
 - Spot-check 4-5 frames of the final file, and run `python3 -I engine/check_frames.py videos/epNN-name.mp4`. It lists frames that jump suddenly. Flashes, explosions and hard cuts are expected there; anything else, look at the frame and fix it before publishing.
 
-### Optional: 3D shots (experimental, not used in nightly runs yet)
+### 3D
 
-`remotion/` can render real 3D shots (lit nuclei, camera moves) in the same style; see `REMOTION.md`. Use it in an episode only once the owner has said yes to the 3D look.
+`remotion/` renders 3D episodes and single 3D shots in the same style; see `REMOTION.md`. Ep. 05 (iron) is the first 3D episode. Use 3D for new episodes only when `SERIES.md` says so.
 
 ## 7b. Cover
 

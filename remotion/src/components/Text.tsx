@@ -32,20 +32,34 @@ const parse = (text: string) => {
 };
 
 /** Word-by-word caption like the Python engine: rise + fade in, fade out at the end. */
-export const Caption: React.FC<{text: string; from: number; to: number; y?: number; size?: number}> = ({
+export const Caption: React.FC<{text: string; from: number; to: number; y?: number; size?: number; now?: number}> = ({
   text,
   from,
   to,
   y = 410,
   size = 84,
+  now,
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
+  const t = now ?? frame / fps;
   if (t < from || t > to) return null;
   const out = interpolate(t, [to - 0.3, to], [1, 0], {...clamp, easing: ease});
   const words = parse(text);
+  const inA = interpolate(t, [from, from + 0.4], [0, 1], clamp);
   return (
+    <>
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        width: W,
+        top: y - size * 1.9,
+        height: size * 5.2,
+        background: 'radial-gradient(ellipse 75% 50% at 50% 50%, rgba(2,3,12,0.55) 0%, rgba(2,3,12,0.3) 55%, transparent 100%)',
+        opacity: out * inA,
+      }}
+    />
     <div
       style={{
         position: 'absolute',
@@ -80,6 +94,7 @@ export const Caption: React.FC<{text: string; from: number; to: number; y?: numb
         );
       })}
     </div>
+    </>
   );
 };
 
@@ -110,10 +125,11 @@ export const Label: React.FC<{
   from: number;
   to?: number;
   size?: number;
-}> = ({text, x, y, color, from, to = 1e9, size = 40}) => {
+  now?: number;
+}> = ({text, x, y, color, from, to = 1e9, size = 40, now}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
+  const t = now ?? frame / fps;
   const a =
     interpolate(t, [from, from + 0.3], [0, 1], clamp) * interpolate(t, [to - 0.3, to], [1, 0], clamp);
   if (a <= 0) return null;
@@ -138,18 +154,21 @@ export const Label: React.FC<{
   );
 };
 
-export const Pill: React.FC<{text: string; x: number; y: number; color: string; from: number; size?: number}> = ({
+export const Pill: React.FC<{text: string; x: number; y: number; color: string; from: number; to?: number; size?: number; now?: number}> = ({
   text,
   x,
   y,
   color,
   from,
+  to = 1e9,
   size = 40,
+  now,
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
-  const a = interpolate(t, [from, from + 0.35], [0, 1], {...clamp, easing: ease});
+  const t = now ?? frame / fps;
+  const a =
+    interpolate(t, [from, from + 0.35], [0, 1], {...clamp, easing: ease}) * interpolate(t, [to - 0.3, to], [1, 0], clamp);
   if (a <= 0) return null;
   return (
     <div

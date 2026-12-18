@@ -7,9 +7,9 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 - `engine/core.py` - shared drawing helpers and renderer (captions, element tiles, nuclei, stars, fireworks, glow)
 - `engine/narrate.py` - narration with the open-source Kokoro voice `af_heart`; retimes an episode to its voiceover (`lines.json` -> `narration.json`)
 - `episodes/<id>/` - the code that renders each episode (`render.py` for the picture, `audio.py` for the original soundtrack; `carousel.py` where an Instagram carousel was made)
-- `engine/check_frames.py` - flags glitched frames in a rendered video
+- `engine/check_frames.py` - flags glitched frames in a rendered video; `engine/anim_frames.py` - animation time to video frames
 - `carousels/` - Instagram carousel slides (1080x1350)
-- `remotion/` + `REMOTION.md` - experimental 3D shots with Remotion; `experiments/` holds the test renders
+- `remotion/` + `REMOTION.md` - 3D episodes and shots with Remotion (Ep. 05 is the first); `experiments/` holds the first test renders
 - `fonts/` - Inter Display, bundled so any machine renders the same
 - `WORKFLOW.md` - the daily episode procedure; `SERIES.md` - what was posted and what is next; `MOVING.md` - how to run the channel from another Claude account
 
@@ -21,6 +21,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 | 02 | How Gold Was Born | `videos/ep02-gold.mp4` |
 | 03 | How Carbon Was Born | `videos/ep03-carbon.mp4` |
 | 04 | How Oxygen Was Born | `videos/ep04-oxygen.mp4` |
+| 05 | How Iron Was Born (3D) | `videos/ep05-iron.mp4` |
 
 ## Style notes
 

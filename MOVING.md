@@ -1,6 +1,6 @@
 # Moving Atomarium to another Claude account
 
-Everything the videos need lives in this repo: the engine, the voice setup, the fonts (`fonts/`), the step-by-step `WORKFLOW.md`, `SERIES.md` (what was posted, what comes next), and the Remotion 3D setup (`remotion/`, `REMOTION.md`). A new Claude account makes the same videos once it can reach this repo and Metricool.
+Everything the videos need lives in this repo: the engine, the voice setup, the fonts (`fonts/`), the step-by-step `WORKFLOW.md`, `SERIES.md` (what was posted, what comes next), and the Remotion 3D setup (`remotion/`, `REMOTION.md`; Ep. 05 iron is the first 3D episode and the template for more). A new Claude account makes the same videos once it can reach this repo and Metricool.
 
 ## 1. On the new Claude account (paid plan: scheduled tasks need Pro or higher)
 
