@@ -1,0 +1,204 @@
+// Everyday objects for episodes and covers: a computer chip, a silicon wafer, a quartz crystal,
+// a lithium-ion cell and a water molecule. Pure functions of their props (deterministic frames).
+import React, {useMemo} from 'react';
+import * as THREE from 'three';
+import {mulberry32, type Vec3} from '../../lib/nucleus';
+import {Glow} from './Bodies';
+
+const canvas = (w: number, h: number) => {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  return c;
+};
+
+let circuitTex: THREE.Texture | null = null;
+/** Glowing circuit pattern for a chip's die (blue traces on near-black). */
+export const circuitTexture = () => {
+  if (circuitTex) return circuitTex;
+  const c = canvas(512, 512);
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#0a1224';
+  g.fillRect(0, 0, 512, 512);
+  const r = mulberry32(808);
+  g.lineCap = 'round';
+  for (let i = 0; i < 140; i++) {
+    let x = Math.floor(r() * 32) * 16;
+    let y = Math.floor(r() * 32) * 16;
+    g.strokeStyle = r() < 0.75 ? 'rgba(90,190,255,0.85)' : 'rgba(255,200,110,0.85)';
+    g.lineWidth = r() < 0.7 ? 2 : 4;
+    g.beginPath();
+    g.moveTo(x, y);
+    for (let k = 0; k < 4; k++) {
+      if (r() < 0.5) x += (r() < 0.5 ? -1 : 1) * 16 * (1 + Math.floor(r() * 4));
+      else y += (r() < 0.5 ? -1 : 1) * 16 * (1 + Math.floor(r() * 4));
+      g.lineTo(x, y);
+    }
+    g.stroke();
+    g.fillStyle = g.strokeStyle;
+    g.beginPath();
+    g.arc(x, y, 4, 0, Math.PI * 2);
+    g.fill();
+  }
+  for (let i = 0; i < 24; i++) {
+    g.fillStyle = 'rgba(120,200,255,0.25)';
+    g.fillRect(Math.floor(r() * 28) * 16, Math.floor(r() * 28) * 16, 48, 32);
+  }
+  circuitTex = new THREE.CanvasTexture(c);
+  circuitTex.colorSpace = THREE.SRGBColorSpace;
+  return circuitTex;
+};
+
+let waferTex: THREE.Texture | null = null;
+/** A wafer covered in a grid of chips, with the rainbow sheen of real wafers. */
+export const waferTexture = () => {
+  if (waferTex) return waferTex;
+  const c = canvas(1024, 1024);
+  const g = c.getContext('2d')!;
+  const grd = g.createLinearGradient(0, 0, 1024, 1024);
+  ['#6f7fb8', '#9a7fd0', '#5fb0c8', '#a8c070', '#c89a70', '#7f8fd0'].forEach((col, i, a) => grd.addColorStop(i / (a.length - 1), col));
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 1024, 1024);
+  g.strokeStyle = 'rgba(10,15,30,0.55)';
+  g.lineWidth = 3;
+  for (let i = 0; i <= 1024; i += 64) {
+    g.beginPath();
+    g.moveTo(i, 0);
+    g.lineTo(i, 1024);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(0, i);
+    g.lineTo(1024, i);
+    g.stroke();
+  }
+  waferTex = new THREE.CanvasTexture(c);
+  waferTex.colorSpace = THREE.SRGBColorSpace;
+  return waferTex;
+};
+
+/** A computer chip: dark package, glowing die, gold pins on four sides. */
+export const Chip: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; glow?: number}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, glow = 0.6}) => {
+  const mats = useMemo(
+    () => ({
+      body: new THREE.MeshPhysicalMaterial({color: '#161b28', roughness: 0.45, metalness: 0.3, clearcoat: 0.6}),
+      die: new THREE.MeshStandardMaterial({map: circuitTexture(), emissive: new THREE.Color('#ffffff'), emissiveMap: circuitTexture(), emissiveIntensity: 0.8, roughness: 0.3, metalness: 0.2}),
+      pin: new THREE.MeshPhysicalMaterial({color: '#e8c46a', roughness: 0.25, metalness: 1, clearcoat: 0.5}),
+    }),
+    [],
+  );
+  (mats.die as THREE.MeshStandardMaterial).emissiveIntensity = 0.4 + 0.8 * glow;
+  const pins = useMemo(() => {
+    const out: {p: Vec3; s: Vec3}[] = [];
+    for (let k = 0; k < 10; k++) {
+      const u = -0.9 + (k / 9) * 1.8;
+      out.push({p: [u, -0.04, 1.2], s: [0.09, 0.05, 0.3]}, {p: [u, -0.04, -1.2], s: [0.09, 0.05, 0.3]}, {p: [1.2, -0.04, u], s: [0.3, 0.05, 0.09]}, {p: [-1.2, -0.04, u], s: [0.3, 0.05, 0.09]});
+    }
+    return out;
+  }, []);
+  return (
+    <group position={pos} rotation={rot} scale={scale}>
+      <mesh material={mats.body}>
+        <boxGeometry args={[2.2, 0.22, 2.2]} />
+      </mesh>
+      <mesh material={mats.die} position={[0, 0.125, 0]}>
+        <boxGeometry args={[1.5, 0.03, 1.5]} />
+      </mesh>
+      {pins.map((p, i) => (
+        <mesh key={i} material={mats.pin} position={p.p} scale={p.s}>
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+      ))}
+      <Glow pos={[0, 0.4, 0]} size={3.2} color="#5abfff" opacity={0.35 * glow} />
+    </group>
+  );
+};
+
+/** A silicon wafer: a thin disc covered with chips. */
+export const Wafer: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1}) => {
+  const mat = useMemo(() => new THREE.MeshPhysicalMaterial({map: waferTexture(), roughness: 0.15, metalness: 0.6, clearcoat: 1, iridescence: 0.8}), []);
+  const edge = useMemo(() => new THREE.MeshPhysicalMaterial({color: '#9aa3b8', roughness: 0.2, metalness: 0.9}), []);
+  return (
+    <group position={pos} rotation={rot} scale={scale}>
+      <mesh material={edge}>
+        <cylinderGeometry args={[1.6, 1.6, 0.05, 96]} />
+      </mesh>
+      <mesh material={mat} position={[0, 0.027, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[1.58, 96]} />
+      </mesh>
+    </group>
+  );
+};
+
+/** A quartz crystal: hexagonal prism with a pointed tip. */
+export const Quartz: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; color?: string}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, color = '#e6f2ff'}) => {
+  const mat = useMemo(() => new THREE.MeshPhysicalMaterial({color, roughness: 0.08, metalness: 0.1, clearcoat: 1, transparent: true, opacity: 0.85, flatShading: true, emissive: new THREE.Color(color), emissiveIntensity: 0.15}), [color]);
+  return (
+    <group position={pos} rotation={rot} scale={scale}>
+      <mesh material={mat}>
+        <cylinderGeometry args={[0.45, 0.45, 1.8, 6]} />
+      </mesh>
+      <mesh material={mat} position={[0, 1.25, 0]}>
+        <coneGeometry args={[0.45, 0.7, 6]} />
+      </mesh>
+    </group>
+  );
+};
+
+/** A cylindrical lithium-ion cell with glowing ions drifting inside. */
+export const LiCell: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; t?: number; color?: string}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, t = 0, color = '#c8a2ff'}) => {
+  const mats = useMemo(
+    () => ({
+      shell: new THREE.MeshPhysicalMaterial({color: '#9aa6c0', roughness: 0.3, metalness: 0.85, transparent: true, opacity: 0.35}),
+      cap: new THREE.MeshPhysicalMaterial({color: '#d8dee9', roughness: 0.25, metalness: 0.95}),
+    }),
+    [],
+  );
+  const ions = useMemo(() => {
+    const r = mulberry32(95);
+    return Array.from({length: 40}, () => ({a: r() * 6.28, rr: r() * 0.65, y0: r()}));
+  }, []);
+  return (
+    <group position={pos} rotation={rot} scale={scale}>
+      <mesh material={mats.shell}>
+        <cylinderGeometry args={[0.8, 0.8, 3.2, 64, 1, true]} />
+      </mesh>
+      <mesh material={mats.cap} position={[0, 1.65, 0]}>
+        <cylinderGeometry args={[0.8, 0.8, 0.12, 64]} />
+      </mesh>
+      <mesh material={mats.cap} position={[0, 1.78, 0]}>
+        <cylinderGeometry args={[0.25, 0.25, 0.14, 32]} />
+      </mesh>
+      <mesh material={mats.cap} position={[0, -1.65, 0]}>
+        <cylinderGeometry args={[0.8, 0.8, 0.12, 64]} />
+      </mesh>
+      {ions.map((s, i) => {
+        const y = -1.4 + 2.8 * ((s.y0 + t * 0.25 * (i % 2 ? 1 : -1) + 10) % 1);
+        return <Glow key={i} pos={[Math.cos(s.a + t) * s.rr, y, Math.sin(s.a + t) * s.rr]} size={0.34} color={color} opacity={0.85} />;
+      })}
+    </group>
+  );
+};
+
+/** A water molecule (H2O): red oxygen, two pale cyan hydrogens. */
+export const Water: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; hGlow?: number}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, hGlow = 0.2}) => {
+  const mats = useMemo(
+    () => ({
+      o: new THREE.MeshPhysicalMaterial({color: '#ff6b5c', roughness: 0.28, clearcoat: 0.9, clearcoatRoughness: 0.15}),
+      h: new THREE.MeshPhysicalMaterial({color: '#bdefff', roughness: 0.28, clearcoat: 0.9, clearcoatRoughness: 0.15, emissive: new THREE.Color('#4fd8ff'), emissiveIntensity: 0.2}),
+    }),
+    [],
+  );
+  (mats.h as THREE.MeshPhysicalMaterial).emissiveIntensity = hGlow;
+  return (
+    <group position={pos} rotation={rot} scale={scale}>
+      <mesh material={mats.o}>
+        <sphereGeometry args={[0.5, 64, 48]} />
+      </mesh>
+      {([[0.617, -0.477, 0], [-0.617, -0.477, 0]] as Vec3[]).map((h, i) => (
+        <mesh key={i} material={mats.h} position={h}>
+          <sphereGeometry args={[0.34, 48, 32]} />
+        </mesh>
+      ))}
+    </group>
+  );
+};

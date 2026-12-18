@@ -3,7 +3,7 @@
 Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq/) on Instagram, YouTube and TikTok.
 
 - `videos/` - finished episodes (1080x1920, 30 fps, H.264 + AAC)
-- `covers/` - episode covers (1080x1920 JPEG), made with `engine/cover.py`
+- `covers/` - episode covers (1080x1920 JPEG); from Ep. 08 just the element name + a 3D object (`remotion/src/covers/Covers.tsx`), before that `engine/cover.py`; `-v2` files are new-style covers for older episodes
 - `engine/core.py` - shared drawing helpers and renderer (captions, element tiles, nuclei, stars, fireworks, glow)
 - `engine/narrate.py` - narration with the open-source Kokoro voice `af_heart`; retimes an episode to its voiceover (`lines.json` -> `narration.json`)
 - `episodes/<id>/` - the code that renders each episode (`render.py` for the picture, `audio.py` for the original soundtrack; `carousel.py` where an Instagram carousel was made)
@@ -24,6 +24,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 | 05 | How Iron Was Born (3D) | `videos/ep05-iron.mp4` |
 | 06 | How Hydrogen Was Born (3D) | `videos/ep06-hydrogen.mp4` |
 | 07 | How Lithium Was Born (3D) | `videos/ep07-lithium.mp4` |
+| 08 | How Silicon Was Born (3D) | `videos/ep08-silicon.mp4` |
 
 ## Style notes
 
