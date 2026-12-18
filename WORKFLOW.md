@@ -11,7 +11,11 @@ for f in kokoro-v1.0.int8.onnx voices-v1.0.bin; do
   curl -sSL --fail -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f
 done
 ```
-Fonts used: Inter Display (ExtraBold/Bold/SemiBold/Medium); `fc-list | grep "Inter Display"` to confirm.
+Fonts used: Inter Display (ExtraBold/Bold/SemiBold/Medium). They are bundled in `fonts/` (SIL Open Font License), so a fresh machine renders the same:
+```bash
+fc-list | grep -q "Inter Display" || { mkdir -p ~/.local/share/fonts && cp fonts/*.otf ~/.local/share/fonts/ && fc-cache -f; }
+fc-list | grep "Inter Display ExtraBold"   # must print a line before rendering
+```
 
 ## 1. Pick the topic
 
