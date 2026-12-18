@@ -7,8 +7,9 @@
 | 03 | Carbon | `videos/ep03-carbon.mp4` (narrated), cover `covers/ep03-carbon.jpg` | 17 Dec 2026, 17:45 (IG + YT + TikTok) | Oxygen |
 | 04 | Oxygen | `videos/ep04-oxygen.mp4` (narrated), cover `covers/ep04-oxygen.jpg` | posted 18 Dec 2026 at 18:50 on the owner's OK (IG + TikTok post 474870337, YouTube post 474870353); made early on 17 Dec in chat | Iron |
 | 05 | Iron | `videos/ep05-iron.mp4` (narrated, **first 3D episode**, `remotion/src/episodes/Ep05Iron.tsx`), cover `covers/ep05-iron.jpg` | **scheduled** (approved by the owner on 18 Dec) for 19 Dec 2026, 17:45 (IG + TikTok post 474701025, YouTube post 474701051); made on 18 Dec in chat | Hydrogen |
+| 06 | Hydrogen | `videos/ep06-hydrogen.mp4` (narrated, 3D, `remotion/src/episodes/Ep06Hydrogen.tsx`, first with the engagement rules, 67.5 s, loops), cover `covers/ep06-hydrogen.jpg` | **draft** for 20 Dec 2026, 17:45 (IG + TikTok post 475206512, YouTube post 475206536), waiting for the owner's approval; made on 18 Dec in chat | Lithium |
 
-**Next episode: 06 - Hydrogen** (teased at the end of ep 05). Story: the Big Bang's first minutes (hydrogen, plus helium and a trace of lithium); how we know (the cosmic microwave background / primordial abundances); hydrogen in water and in the Sun.
+**Next episode: 07 - Lithium** (teased at the end of ep 06). Story: a trace made in the Big Bang's first minutes (Ep. 06 showed it); most of today's lithium comes from cosmic rays smashing heavier nuclei and from novae (check the current estimates); how we know / the open question: the "lithium problem" (old stars have about 3x less lithium than the Big Bang should have made, scientists still debate why); everyday hook: the battery in your phone.
 
 **Style for new episodes: 3D** (owner's choice, 18 Dec 2026). Follow `REMOTION.md` ("Making a 3D episode") with `remotion/src/episodes/Ep05Iron.tsx` as the template (or the latest 3D episode once there is one). The 2D engine stays in the repo for single shots and as a fallback, but new episodes are 3D.
 
@@ -21,7 +22,6 @@
 ## Backlog (pick the next teaser from here, verify the story first)
 
 - Uranium - r-process; Oklo, Earth's natural nuclear reactor
-- Lithium - Big Bang, cosmic rays and novae; the "lithium problem"
 - Silicon - burned in the cores of massive stars; sand and computer chips
 - Phosphorus - rare, made in massive stars; in your DNA
 - Lead - where the slow process ends

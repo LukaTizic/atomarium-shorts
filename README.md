@@ -22,6 +22,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 | 03 | How Carbon Was Born | `videos/ep03-carbon.mp4` |
 | 04 | How Oxygen Was Born | `videos/ep04-oxygen.mp4` |
 | 05 | How Iron Was Born (3D) | `videos/ep05-iron.mp4` |
+| 06 | How Hydrogen Was Born (3D) | `videos/ep06-hydrogen.mp4` |
 
 ## Style notes
 
