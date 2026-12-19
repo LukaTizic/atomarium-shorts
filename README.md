@@ -26,6 +26,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 | 07 | How Lithium Was Born (3D) | `videos/ep07-lithium.mp4` |
 | 08 | How Silicon Was Born (3D) | `videos/ep08-silicon.mp4` |
 | 09 | How Phosphorus Was Born (3D) | `videos/ep09-phosphorus.mp4` |
+| 10 | How Calcium Was Born (3D) | `videos/ep10-calcium.mp4` |
 
 ## Style notes
 

@@ -346,3 +346,23 @@ export const ATP: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; spark?: numb
     </group>
   );
 };
+
+/** A glossy cartoon heart; `beat` 0..1 swells it. */
+export const Heart: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; beat?: number}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, beat = 0}) => {
+  const mat = useMemo(() => new THREE.MeshPhysicalMaterial({color: '#e0304a', roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.15, emissive: new THREE.Color('#ff3050'), emissiveIntensity: 0.1}), []);
+  (mat as THREE.MeshPhysicalMaterial).emissiveIntensity = 0.1 + 0.5 * beat;
+  const s = scale * (1 + 0.08 * beat);
+  return (
+    <group position={pos} rotation={rot} scale={s}>
+      <mesh material={mat} position={[-0.42, 0.25, 0]}>
+        <sphereGeometry args={[0.58, 48, 32]} />
+      </mesh>
+      <mesh material={mat} position={[0.42, 0.25, 0]}>
+        <sphereGeometry args={[0.58, 48, 32]} />
+      </mesh>
+      <mesh material={mat} position={[0, -0.55, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[0.98, 1.45, 48]} />
+      </mesh>
+    </group>
+  );
+};
