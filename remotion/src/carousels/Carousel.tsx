@@ -6,7 +6,9 @@ import {AbsoluteFill} from 'remotion';
 import {COLORS, FONT} from '../lib/style';
 import {Tile} from '../components/Tile';
 import {Stage, type Camera3D} from '../components/three/Stage';
-import {Glow, GlowStar, StarField, Shock} from '../components/three/Bodies';
+import {Glow, GlowStar, StarField, Shock, Earth} from '../components/three/Bodies';
+import {useDisk} from '../episodes/Ep19Magnesium';
+import {mulberry32, type Vec3} from '../lib/nucleus';
 import {Water, DNA, Bone} from '../components/three/Tech';
 import {DECKS, type Hero, type SlideData} from './decks';
 
@@ -48,7 +50,7 @@ const Rich: React.FC<{text: string}> = ({text}) => (
 );
 
 // ---------------------------------------------------------------- 3D heroes (centred at y = 400 on the slide)
-const HERO_Y = 370;
+const HERO_Y = 330;
 const HeroStage: React.FC<{cam: Camera3D; children: React.ReactNode}> = ({cam, children}) => (
   <div style={{position: 'absolute', left: 0, top: HERO_Y - 960, width: 1080, height: 1920}}>
     <Stage cam={cam}>
@@ -65,7 +67,7 @@ const HeroView: React.FC<{hero: Hero}> = ({hero}) => {
     case 'water':
       return (
         <HeroStage cam={cam}>
-          <Water pos={[0, 0, 0]} rot={[0.3, 0.5, 0.1]} scale={0.82} hGlow={0.6} />
+          <Water pos={[0, 0, 0]} rot={[0.3, 0.5, 0.1]} scale={0.66} hGlow={0.6} />
           <Glow pos={[0, 0, -2]} size={7} color="#4fd8ff" opacity={0.22} />
         </HeroStage>
       );
@@ -79,29 +81,32 @@ const HeroView: React.FC<{hero: Hero}> = ({hero}) => {
     case 'bone':
       return (
         <HeroStage cam={cam}>
-          <Bone pos={[0, 0, 0]} rot={[0.2, 0.3, 0.7]} scale={0.55} />
+          <Bone pos={[0, 0, 0]} rot={[0.2, 0.3, 0.7]} scale={0.44} />
           <Glow pos={[0, 0, -2]} size={7} color={hero.color} opacity={0.22} />
         </HeroStage>
       );
     case 'star':
       return (
         <HeroStage cam={cam}>
-          <GlowStar radius={hero.r ?? 0.75} colors={hero.colors} rim={hero.rim} halo={hero.halo} haloSize={3} intensity={1} spin={0.4} seed={hero.seed ?? 7} />
+          <GlowStar radius={hero.r ?? 0.6} colors={hero.colors} rim={hero.rim} halo={hero.halo} haloSize={3} intensity={1} spin={0.4} seed={hero.seed ?? 7} />
         </HeroStage>
       );
     case 'supernova':
       return (
         <HeroStage cam={cam}>
-          <Glow size={1.2} color="#ffffff" opacity={1} />
-          <Glow size={2.8} color={hero.color} opacity={0.7} />
-          <Shock age={0.3} speed={4.2} color={hero.color} life={2} />
-          <Shock age={0.18} speed={4.2} color="#ffe2b8" life={2} />
-          <Glow size={6} color={hero.color} opacity={0.22} />
+          <group scale={0.64}>
+            <Glow size={1.2} color="#ffffff" opacity={1} />
+            <Glow size={2.8} color={hero.color} opacity={0.7} />
+            <Shock age={0.3} speed={4.2} color={hero.color} life={2} />
+            <Shock age={0.18} speed={4.2} color="#ffe2b8" life={2} />
+            <Glow size={6} color={hero.color} opacity={0.2} />
+          </group>
         </HeroStage>
       );
     case 'nebula':
       return (
         <HeroStage cam={cam}>
+          <group scale={0.74}>
           <group rotation={[0.55, 0.15, 0.3]}>
             {[0.78, 0.86, 0.94, 1.02].map((r, k) => (
               <mesh key={k}>
@@ -114,14 +119,49 @@ const HeroView: React.FC<{hero: Hero}> = ({hero}) => {
           <Glow size={1.9} color={hero.color} opacity={0.22} />
           <Glow size={0.5} color="#ffffff" opacity={1} />
           <Glow size={1.1} color="#cfe6ff" opacity={0.6} />
+          </group>
+        </HeroStage>
+      );
+    case 'merger':
+      return (
+        <HeroStage cam={cam}>
+          <group rotation={[0.9, 0, 0.35]}>
+            <mesh>
+              <torusGeometry args={[0.8, 0.022, 12, 160]} />
+              <meshBasicMaterial color="#ffe2a0" transparent opacity={0.16} blending={THREE.AdditiveBlending} depthWrite={false} />
+            </mesh>
+          </group>
+          <Glow pos={[-0.5, 0.12, 0]} size={0.9} color="#ffffff" opacity={1} />
+          <Glow pos={[0.5, -0.12, 0]} size={0.9} color="#ffffff" opacity={1} />
+          <Glow pos={[-0.5, 0.12, 0]} size={1.8} color="#8fb8ff" opacity={0.55} />
+          <Glow pos={[0.5, -0.12, 0]} size={1.8} color="#8fb8ff" opacity={0.55} />
+          <Glow size={3.0} color="#f2c040" opacity={0.5} />
+          <Glow size={7} color="#ff8a4a" opacity={0.14} />
+        </HeroStage>
+      );
+    case 'galaxy':
+      return <GalaxyHero glow={hero.glow} />;
+    case 'earth':
+      return (
+        <HeroStage cam={cam}>
+          <Earth radius={0.62} spin={2.2} />
+          <Glow size={1.8} color="#6fb8ff" opacity={0.35} />
+          {hero.rays
+            ? Array.from({length: 7}, (_, k) => {
+                const a = -1.1 + k * 0.36;
+                return Array.from({length: 10}, (_, j) => (
+                  <Glow key={`${k}-${j}`} pos={[Math.sin(a) * (0.82 + j * 0.1), Math.cos(a) * (0.82 + j * 0.1), 0.3]} size={0.16 * (1 - j / 11)} color={hero.rays as string} opacity={0.9 * (1 - j / 10)} depthTest={false} />
+                ));
+              })
+            : null}
         </HeroStage>
       );
     case 'bigbang':
       return (
         <HeroStage cam={cam}>
-          <Glow size={3.2} color="#ffffff" opacity={1} />
-          <Glow size={7} color="#ffd9a0" opacity={0.6} />
-          <Glow size={13} color="#ff9a5a" opacity={0.25} />
+          <Glow size={1.8} color="#ffffff" opacity={1} />
+          <Glow size={4.2} color="#ffd9a0" opacity={0.5} />
+          <Glow size={8} color="#ff9a5a" opacity={0.14} />
         </HeroStage>
       );
     case 'none':
@@ -132,6 +172,29 @@ const HeroView: React.FC<{hero: Hero}> = ({hero}) => {
         </HeroStage>
       );
   }
+};
+
+const GalaxyHero: React.FC<{glow?: string}> = ({glow}) => {
+  const {geo, tex} = useDisk(2620);
+  const blobs = React.useMemo(() => {
+    const r = mulberry32(2621);
+    return Array.from({length: 22}, () => {
+      const a = r() * Math.PI * 2;
+      const rad = 0.6 + 2.4 * Math.sqrt(r());
+      return {p: [Math.cos(a) * rad, (r() - 0.5) * 0.2, Math.sin(a) * rad] as Vec3, f: 0.6 + 0.4 * r()};
+    });
+  }, []);
+  return (
+    <HeroStage cam={{pos: [0, 3.2, 9.2], target: [0, -0.1, 0], fov: 36}}>
+      <group rotation={[0, 0.6, 0]} scale={0.52}>
+        <points geometry={geo}>
+          <pointsMaterial map={tex} size={0.08} sizeAttenuation vertexColors transparent blending={THREE.AdditiveBlending} depthWrite={false} />
+        </points>
+        {glow ? blobs.map((b, i) => <Glow key={i} pos={b.p} size={0.9 * b.f} color={glow} opacity={0.5 * b.f} depthTest={false} />) : null}
+        <Glow size={3.2} color="#ffe0b8" opacity={0.4} />
+      </group>
+    </HeroStage>
+  );
 };
 
 // ---------------------------------------------------------------- slide

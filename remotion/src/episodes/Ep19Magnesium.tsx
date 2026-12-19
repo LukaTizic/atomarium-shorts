@@ -174,7 +174,7 @@ const NeonBurn: React.FC<{lt: number; buildAt: number}> = ({lt, buildAt}) => {
 };
 
 // ---------------------------------------------------------------- the Milky Way glowing in aluminium-26 gamma rays
-const useDisk = (seed: number) =>
+export const useDisk = (seed: number) =>
   useMemo(() => {
     const r = mulberry32(seed);
     const n = 9000;
