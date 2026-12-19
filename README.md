@@ -33,6 +33,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 | 14 | How Beryllium Was Born (3D) | `videos/ep14-beryllium.mp4` |
 | 15 | How Neon Was Born (3D) | `videos/ep15-neon.mp4` |
 | 16 | How Platinum Was Born (3D) | `videos/ep16-platinum.mp4` |
+| 17 | How Nitrogen Was Born (3D) | `videos/ep17-nitrogen.mp4` |
 
 ## Style notes
 

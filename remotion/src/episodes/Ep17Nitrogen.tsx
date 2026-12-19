@@ -181,18 +181,18 @@ const Borexino: React.FC<{lt: number; pieAt: number}> = ({lt, pieAt}) => {
         <StarField count={900} radius={90} seed={1732} size={0.5} />
         <ambientLight intensity={0.4} />
         <directionalLight position={[3, 5, 6]} intensity={2.0} color="#ffffff" />
-        <GlowStar pos={[2.6, 3.6, -3]} radius={0.5} colors={['#ffe08a', '#fff6cc', '#ffb030']} halo="#ffcf4a" haloSize={3} seed={2} spin={lt * 0.05} />
+        <GlowStar pos={[2.3, 0.75, -2.5]} radius={0.35} colors={['#ffe08a', '#fff6cc', '#ffb030']} halo="#ffcf4a" haloSize={3} seed={2} spin={lt * 0.05} />
         <mesh position={[0, -1.0, 0]}>
           <sphereGeometry args={[1.6, 64, 48]} />
-          <meshPhysicalMaterial color="#9fb8d8" transparent opacity={0.18} roughness={0.1} metalness={0.2} />
+          <meshStandardMaterial color="#c0c8d8" transparent opacity={0.32} roughness={0.3} metalness={0.6} depthWrite={false} />
         </mesh>
         {pmts.map((d, i) => {
           const lit = flashT.some((f) => lt > f && lt < f + 0.35 && (i * 7) % 3 === 0);
-          return <Glow key={i} pos={[d[0] * 1.6, -1.0 + d[1] * 1.6, d[2] * 1.6]} size={lit ? 0.22 : 0.09} color={lit ? '#ffffff' : '#ffd27a'} opacity={lit ? 1 : 0.55} />;
+          return <Glow key={i} pos={[d[0] * 1.6, -1.0 + d[1] * 1.6, d[2] * 1.6]} size={lit ? 0.26 : 0.13} color={lit ? '#ffffff' : '#ffd27a'} opacity={lit ? 1 : 0.55} />;
         })}
         {nus.map((n, i) => {
           const u = (lt * 0.5 + n.ph) % 1;
-          const p: Vec3 = [2.6 - (2.6 - n.x * 0.4) * u, 3.6 - 5.6 * u, -3 + 3 * u];
+          const p: Vec3 = [2.3 - (2.3 - n.x * 0.4) * u, 0.75 - 2.75 * u, -2.5 + 2.5 * u];
           return Array.from({length: 6}, (_, j) => (
             <Glow key={`${i}-${j}`} pos={[p[0] + j * 0.08, p[1] + j * 0.17, p[2] - j * 0.09]} size={0.16 * (1 - j / 6)} color="#cfe6ff" opacity={0.7 * (1 - j / 6)} />
           ));
@@ -251,11 +251,11 @@ const Life: React.FC<{lt: number}> = ({lt}) => {
         <StarField count={1000} radius={90} seed={1741} size={0.5} />
         <ambientLight intensity={0.5} />
         <directionalLight position={[3, 5, 6]} intensity={2.2} color="#ffffff" />
-        <DNA pos={[0, -0.6, 0]} scale={0.75} spin={lt * 0.5} turns={2} pColor="#ffa05a" />
+        <DNA pos={[0, -1.0, 0]} scale={0.5} spin={lt * 0.5} turns={1.5} pColor="#ffa05a" />
         {ns.map((n, i) => {
           const a = n.a + lt * 0.5;
           const f = 0.5 + 0.5 * Math.sin(lt * 3 + n.ph);
-          return <Glow key={i} pos={[0.45 * Math.cos(a), -0.6 + n.y * 0.75 * 0.6, 0.45 * Math.sin(a) + 0.4]} size={0.18 + 0.12 * f} color={NITRO} opacity={0.6 + 0.4 * f} depthTest={false} />;
+          return <Glow key={i} pos={[0.32 * Math.cos(a), -1.0 + n.y * 0.5 * 0.45, 0.32 * Math.sin(a) + 0.4]} size={0.18 + 0.12 * f} color={NITRO} opacity={0.6 + 0.4 * f} depthTest={false} />;
         })}
       </Stage>
       <Pill text="nitrogen: in every base of DNA" x={540} y={1490} color={NITRO} from={0.6} size={36} now={lt} />
