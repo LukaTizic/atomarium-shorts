@@ -57,9 +57,8 @@ export const CoverLithium: React.FC = () => (
       <ambientLight intensity={0.5} />
       <pointLight position={[4, 5, 7]} intensity={240} color="#ffffff" />
       <pointLight position={[-4, -2, 3]} intensity={140} color="#c8a2ff" />
-      <LiCell pos={[0, -1.55, 0]} rot={[0.25, 0.4, -0.35]} scale={0.72} t={1.3} />
-      <Glow pos={[0, -1.55, 0]} size={2.6} color="#e0c8ff" opacity={0.75} />
-      <Glow pos={[0, -1.55, -1.5]} size={6.5} color="#c8a2ff" opacity={0.5} />
+      <LiCell pos={[0, -1.5, 0]} rot={[0.12, 0.0, -0.28]} scale={0.8} t={1.3} />
+      <Glow pos={[0, -1.5, -2]} size={7} color="#c8a2ff" opacity={0.5} />
     </Stage>
   </CoverFrame>
 );

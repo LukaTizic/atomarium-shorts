@@ -144,36 +144,90 @@ export const Quartz: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; color?: s
   );
 };
 
-/** A cylindrical lithium-ion cell with glowing ions drifting inside. */
+let cellTex: THREE.Texture | null = null;
+/** The printed wrap of an 18650-style cell: purple, "Li-ion", a lightning bolt, a + mark. */
+export const cellWrapTexture = () => {
+  if (cellTex) return cellTex;
+  const c = canvas(1024, 512);
+  const g = c.getContext('2d')!;
+  const grd = g.createLinearGradient(0, 0, 0, 512);
+  grd.addColorStop(0, '#6a3fd8');
+  grd.addColorStop(0.5, '#8b5cf0');
+  grd.addColorStop(1, '#5a32c0');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 1024, 512);
+  g.fillStyle = 'rgba(255,255,255,0.9)';
+  g.fillRect(0, 40, 1024, 10);
+  g.fillRect(0, 462, 1024, 10);
+  // front panel (u around 0.25-0.75 faces the camera with the default cylinder UVs)
+  g.save();
+  g.translate(745, 256);
+  g.rotate(-Math.PI / 2);
+  g.fillStyle = '#ffffff';
+  g.font = '800 120px Inter Display, Inter, sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText('Li-ion', 0, -20);
+  g.font = '600 46px Inter Display, Inter, sans-serif';
+  g.fillStyle = 'rgba(255,255,255,0.85)';
+  g.fillText('3.7 V', 0, 75);
+  g.restore();
+  // lightning bolt
+  g.fillStyle = '#ffd34d';
+  g.beginPath();
+  g.moveTo(585, 175);
+  g.lineTo(545, 270);
+  g.lineTo(580, 270);
+  g.lineTo(552, 350);
+  g.lineTo(620, 245);
+  g.lineTo(585, 245);
+  g.lineTo(610, 175);
+  g.closePath();
+  g.fill();
+  g.font = '800 90px Inter Display, Inter, sans-serif';
+  g.fillStyle = '#ffffff';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText('+', 900, 256);
+  cellTex = new THREE.CanvasTexture(c);
+  cellTex.colorSpace = THREE.SRGBColorSpace;
+  return cellTex;
+};
+
+/** A cylindrical lithium-ion cell (18650 style): printed metal can, steel caps, + terminal, glowing ions around it. */
 export const LiCell: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; t?: number; color?: string}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, t = 0, color = '#c8a2ff'}) => {
   const mats = useMemo(
     () => ({
-      shell: new THREE.MeshPhysicalMaterial({color: '#9aa6c0', roughness: 0.3, metalness: 0.85, transparent: true, opacity: 0.35}),
-      cap: new THREE.MeshPhysicalMaterial({color: '#d8dee9', roughness: 0.25, metalness: 0.95}),
+      wrap: new THREE.MeshPhysicalMaterial({map: cellWrapTexture(), roughness: 0.3, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12}),
+      steel: new THREE.MeshPhysicalMaterial({color: '#e6ebf3', roughness: 0.3, metalness: 0.55, clearcoat: 0.6, emissive: new THREE.Color('#3a3f55'), emissiveIntensity: 0.4}),
+      ring: new THREE.MeshStandardMaterial({color: '#1a1530', roughness: 0.6}),
     }),
     [],
   );
   const ions = useMemo(() => {
     const r = mulberry32(95);
-    return Array.from({length: 40}, () => ({a: r() * 6.28, rr: r() * 0.65, y0: r()}));
+    return Array.from({length: 28}, () => ({a: r() * 6.28, y: (r() - 0.5) * 2.8, rr: 1.05 + 0.35 * r(), sp: 0.5 + 0.6 * r()}));
   }, []);
   return (
     <group position={pos} rotation={rot} scale={scale}>
-      <mesh material={mats.shell}>
-        <cylinderGeometry args={[0.8, 0.8, 3.2, 64, 1, true]} />
+      <mesh material={mats.wrap} rotation={[0, Math.PI / 2, 0]}>
+        <cylinderGeometry args={[0.8, 0.8, 3.0, 96, 1, true]} />
       </mesh>
-      <mesh material={mats.cap} position={[0, 1.65, 0]}>
-        <cylinderGeometry args={[0.8, 0.8, 0.12, 64]} />
+      <mesh material={mats.steel} position={[0, 1.53, 0]}>
+        <cylinderGeometry args={[0.8, 0.8, 0.06, 96]} />
       </mesh>
-      <mesh material={mats.cap} position={[0, 1.78, 0]}>
-        <cylinderGeometry args={[0.25, 0.25, 0.14, 32]} />
+      <mesh material={mats.ring} position={[0, 1.57, 0]}>
+        <cylinderGeometry args={[0.62, 0.62, 0.03, 96]} />
       </mesh>
-      <mesh material={mats.cap} position={[0, -1.65, 0]}>
-        <cylinderGeometry args={[0.8, 0.8, 0.12, 64]} />
+      <mesh material={mats.steel} position={[0, 1.62, 0]}>
+        <cylinderGeometry args={[0.32, 0.36, 0.12, 64]} />
+      </mesh>
+      <mesh material={mats.steel} position={[0, -1.53, 0]}>
+        <cylinderGeometry args={[0.8, 0.8, 0.06, 96]} />
       </mesh>
       {ions.map((s, i) => {
-        const y = -1.4 + 2.8 * ((s.y0 + t * 0.25 * (i % 2 ? 1 : -1) + 10) % 1);
-        return <Glow key={i} pos={[Math.cos(s.a + t) * s.rr, y, Math.sin(s.a + t) * s.rr]} size={0.34} color={color} opacity={0.85} />;
+        const a = s.a + t * s.sp;
+        return <Glow key={i} pos={[Math.cos(a) * s.rr, s.y, Math.sin(a) * s.rr]} size={0.28} color={color} opacity={0.85} />;
       })}
     </group>
   );
