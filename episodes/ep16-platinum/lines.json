@@ -1,0 +1,29 @@
+{
+ "bounds": [
+  0.0,
+  3.01,
+  5.24,
+  8.65,
+  13.27,
+  16.56,
+  21.09,
+  25.32,
+  29.3,
+  35.07,
+  38.57,
+  43.24
+ ],
+ "lines": [
+  "Your car cleans its exhaust with star-crash metal.",
+  "Platinum. So where does it come from?",
+  "Like gold and uranium, it needs a flood of neutrons.",
+  "Most likely from neutron stars colliding and flinging out neutron-rich matter.",
+  "But here's the twist: Earth's surface should have almost none.",
+  "When young Earth melted, iron sank to the core and dragged platinum down with it.",
+  "The core holds enough precious metal to coat the planet four meters deep.",
+  "So the platinum we mine likely arrived later, on meteorites.",
+  "How do we know? Greenland rocks older than that bombardment carry a different tungsten fingerprint.",
+  "Today, about forty percent of platinum goes into cars.",
+  "So your car cleans its exhaust with star-crash metal."
+ ]
+}

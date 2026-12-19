@@ -11,6 +11,7 @@ import {Ep11Uranium, EP11_TOTAL_FRAMES} from './episodes/Ep11Uranium';
 import {Ep12Lead, EP12_TOTAL_FRAMES} from './episodes/Ep12Lead';
 import {Ep13Technetium, EP13_TOTAL_FRAMES} from './episodes/Ep13Technetium';
 import {Ep14Beryllium, EP14_TOTAL_FRAMES} from './episodes/Ep14Beryllium';
+import {Ep15Neon, EP15_TOTAL_FRAMES} from './episodes/Ep15Neon';
 import {CoverHydrogen, CoverLithium, CoverPhosphorus, CoverSilicon} from './covers/Covers';
 
 // 1080x1920, 30 fps: same canvas as the Python engine, so shots can be cut into episodes.
@@ -27,6 +28,7 @@ export const Root: React.FC = () => (
     <Composition id="Ep12Lead" component={Ep12Lead} durationInFrames={EP12_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Ep13Technetium" component={Ep13Technetium} durationInFrames={EP13_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Ep14Beryllium" component={Ep14Beryllium} durationInFrames={EP14_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Ep15Neon" component={Ep15Neon} durationInFrames={EP15_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CoverPhosphorus" component={CoverPhosphorus} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="CoverHydrogen" component={CoverHydrogen} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="CoverLithium" component={CoverLithium} durationInFrames={1} fps={30} width={1080} height={1920} />

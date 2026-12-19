@@ -31,6 +31,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 | 12 | How Lead Was Born (3D) | `videos/ep12-lead.mp4` |
 | 13 | How Technetium Was Born (3D) | `videos/ep13-technetium.mp4` |
 | 14 | How Beryllium Was Born (3D) | `videos/ep14-beryllium.mp4` |
+| 15 | How Neon Was Born (3D) | `videos/ep15-neon.mp4` |
 
 ## Style notes
 
