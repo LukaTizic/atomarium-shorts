@@ -19,6 +19,8 @@ fc-list | grep "Inter Display ExtraBold"   # must print a line before rendering
 
 ## Style: 2D or 3D
 
+**Visual quality bar (owner, 19 Dec 2026):** every hero shot should look detailed and alive, never flat colour shapes. Give surfaces texture (plasma noise, granulation, cells), make hotter parts brighter, add glowing edges and a few moving particles, and give the camera some depth. The shared onion star (`OnionStar` in `remotion/src/components/three/Bodies.tsx`) was upgraded this way on 19 Dec; reuse it, and bring any new or old component that still looks flat up to the same level before using it.
+
 `SERIES.md` says which style new episodes use ("Style for new episodes"); since 18 Dec 2026 it is **3D**. **3D:** steps 1-3 and 7b-10 are the same; for animation, rendering and sound follow `REMOTION.md` ("Making a 3D episode"), with `remotion/src/episodes/Ep05Iron.tsx` (or the latest 3D episode) as the template, and run `cd remotion && npm ci` as part of setup. **2D** (only if `SERIES.md` says so again): follow every step below, using the latest 2D episode folder as the template.
 
 ## Engagement rules (from Ep. 06; owner adopted `research/ENGAGEMENT.md`)

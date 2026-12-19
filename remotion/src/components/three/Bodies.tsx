@@ -312,6 +312,158 @@ export type Layer = {r: number; color: string; label: string};
  * A massive star cut open like an onion. `open` 0..1 swings the cut open (a quarter wedge facing
  * the camera's +x/+z side). `glowCore` lights the centre. Shells are hollow; the cut faces are rings.
  */
+// ---------------------------------------------------------------- onion star (cutaway of a massive star's burning shells)
+// Upgraded 19 Dec 2026 (owner: "more detailed, much better"): the cut faces and inner shells are shaded with moving plasma
+// noise, each layer is hotter toward its inner edge, boundaries glow, the core is white-hot, and sparks drift outward.
+const hexRGB = (hex: string): [number, number, number] => {
+  const c = new THREE.Color(hex);
+  const out = {r: 0, g: 0, b: 0};
+  c.getRGB(out as THREE.RGB, THREE.SRGBColorSpace);
+  return [out.r, out.g, out.b];
+};
+const ONION_NOISE = `
+float oh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float on(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(oh(i), oh(i + vec2(1.0, 0.0)), u.x), mix(oh(i + vec2(0.0, 1.0)), oh(i + vec2(1.0, 1.0)), u.x), u.y); }
+float ofbm(vec2 p){ float v = 0.0, a = 0.5; for (int k = 0; k < 5; k++) { v += a * on(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; } return v; }
+`;
+const ONION_FACE_VS = `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const ONION_FACE_FS = `
+uniform float uRad[8]; uniform vec3 uCol[8]; uniform int uN; uniform int uHi; uniform float uT; uniform float uCore; uniform float uSeed;
+varying vec2 vP;
+${ONION_NOISE}
+void main(){
+  float r = length(vP);
+  if (r > uRad[0]) discard;
+  int idx = 0; float outer = uRad[0]; float inner = 0.0;
+  for (int i = 0; i < 8; i++) {
+    if (i >= uN) break;
+    if (r < uRad[i]) { idx = i; outer = uRad[i]; inner = (i + 1 < uN) ? uRad[i + 1] : 0.0; }
+  }
+  vec3 col = uCol[0];
+  for (int i = 0; i < 8; i++) { if (i == idx) col = uCol[i]; }
+  float t = clamp((r - inner) / max(outer - inner, 1e-4), 0.0, 1.0);
+  // turbulent convection, swirling slowly around the centre
+  float ang = atan(vP.y, vP.x);
+  vec2 q = vec2(ang * 2.2 + uT * 0.05 * (1.0 + float(idx)), r * 9.0 - uT * 0.25) + uSeed;
+  float n = ofbm(q * 1.6);
+  float n2 = ofbm(q * 3.4 + vec2(uT * 0.2, 0.0));
+  vec3 c = col * (0.72 + 0.5 * (1.0 - t)) * (0.8 + 0.42 * n);
+  c += col * 0.35 * smoothstep(0.58, 0.85, n2);
+  if (idx == uHi) c *= 1.3 + 0.12 * sin(uT * 4.0);
+  // glowing boundary at the top of each layer, softer shadow just below it
+  float w = 0.011;
+  c *= 1.0 - 0.25 * exp(-pow((outer - r - 2.2 * w) / (1.6 * w), 2.0));
+  c = mix(c, vec3(1.0, 0.97, 0.88), 0.6 * exp(-pow((r - outer) / w, 2.0)));
+  // white-hot core
+  float core = exp(-pow(r / (0.16 * uRad[0]), 2.0));
+  c += vec3(1.0, 0.9, 0.7) * core * (0.35 + 0.9 * uCore);
+  gl_FragColor = vec4(c, 1.0);
+}`;
+const ONION_SHELL_VS = `
+#include <clipping_planes_pars_vertex>
+varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+void main(){
+  vUv = uv; vN = normalize(normalMatrix * normal);
+  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mvPosition.xyz);
+  gl_Position = projectionMatrix * mvPosition;
+  #include <clipping_planes_vertex>
+}`;
+const ONION_SHELL_FS = `
+#include <clipping_planes_pars_fragment>
+uniform vec3 uCol; uniform float uT; uniform float uHot; uniform float uSeed;
+varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+${ONION_NOISE}
+void main(){
+  #include <clipping_planes_fragment>
+  vec2 q = vec2(vUv.x * 18.0 + uT * 0.06, vUv.y * 9.0 - uT * 0.08) + uSeed;
+  float n = ofbm(q);
+  float cell = smoothstep(0.45, 0.8, ofbm(q * 2.2 + 3.0));
+  float mu = abs(dot(vN, vV));
+  vec3 c = uCol * (0.55 + 0.35 * n + 0.25 * cell) * (0.75 + 0.35 * mu);
+  c *= 1.0 + 0.35 * uHot;
+  gl_FragColor = vec4(c, 1.0);
+}`;
+
+const OnionFace: React.FC<{rot: Vec3; start: number; rad: number[]; cols: [number, number, number][]; hi: number; t: number; core: number; seed: number}> = ({rot, start, rad, cols, hi, t, core, seed}) => {
+  const geo = useMemo(() => new THREE.CircleGeometry(1, 160, start, Math.PI), [start]);
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: {
+          uRad: {value: new Array(8).fill(0)},
+          uCol: {value: Array.from({length: 8}, () => new THREE.Vector3())},
+          uN: {value: 0},
+          uHi: {value: -1},
+          uT: {value: 0},
+          uCore: {value: 0},
+          uSeed: {value: seed},
+        },
+        vertexShader: ONION_FACE_VS,
+        fragmentShader: ONION_FACE_FS,
+        side: THREE.DoubleSide,
+      }),
+    [seed],
+  );
+  const R = rad[0];
+  mat.uniforms.uN.value = Math.min(8, rad.length);
+  for (let i = 0; i < 8; i++) {
+    mat.uniforms.uRad.value[i] = i < rad.length ? rad[i] / R : 0;
+    const c = cols[i] ?? [0, 0, 0];
+    (mat.uniforms.uCol.value[i] as THREE.Vector3).set(c[0], c[1], c[2]);
+  }
+  mat.uniforms.uHi.value = hi;
+  mat.uniforms.uT.value = t;
+  mat.uniforms.uCore.value = core;
+  return <mesh geometry={geo} material={mat} rotation={rot} scale={R} />;
+};
+
+const OnionShell: React.FC<{r: number; color: [number, number, number]; hot: number; t: number; seed: number; clip?: THREE.Plane[]}> = ({r, color, hot, t, seed, clip}) => {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: {uCol: {value: new THREE.Vector3()}, uT: {value: 0}, uHot: {value: 0}, uSeed: {value: seed}},
+        vertexShader: ONION_SHELL_VS,
+        fragmentShader: ONION_SHELL_FS,
+        side: THREE.DoubleSide,
+        clipping: true,
+      }),
+    [seed],
+  );
+  mat.uniforms.uCol.value.set(color[0], color[1], color[2]);
+  mat.uniforms.uT.value = t;
+  mat.uniforms.uHot.value = hot;
+  mat.clippingPlanes = clip ?? null;
+  mat.clipIntersection = true;
+  return (
+    <mesh scale={r} material={mat}>
+      <sphereGeometry args={[1, 96, 64]} />
+    </mesh>
+  );
+};
+
+// sparks drifting outward from the core inside the open wedge
+const OnionSparks: React.FC<{radius: number; th: number; t: number; amount: number}> = ({radius, th, t, amount}) => {
+  const seeds = useMemo(() => {
+    const r = mulberry32(3117);
+    return Array.from({length: 70}, () => ({a: r(), y: r() * 2 - 1, ph: r(), sp: 0.06 + 0.08 * r(), s: 0.5 + r()}));
+  }, []);
+  if (amount <= 0.01) return null;
+  return (
+    <>
+      {seeds.map((p, i) => {
+        const u = (p.ph + t * p.sp) % 1;
+        const rr = radius * (0.08 + 0.88 * u);
+        const az = Math.PI / 2 - p.a * th; // between the two cut planes
+        const el = p.y * 0.9;
+        const pos: Vec3 = [rr * Math.cos(el) * Math.sin(az), rr * Math.sin(el), rr * Math.cos(el) * Math.cos(az)];
+        const fade = Math.sin(Math.PI * u);
+        return <Glow key={i} pos={pos} size={radius * 0.05 * p.s} color={u < 0.4 ? '#fff4d6' : '#ffc070'} opacity={0.85 * fade * amount} depthTest={false} />;
+      })}
+    </>
+  );
+};
+
 export const OnionStar: React.FC<{
   radius: number;
   layers: Layer[]; // outermost first, r as a fraction of radius
@@ -320,42 +472,29 @@ export const OnionStar: React.FC<{
   highlight?: number; // index of a layer to brighten, -1 for none
   glowCore?: number;
   squeeze?: number[]; // per-layer scale (collapse)
-}> = ({radius, layers, open, spin = 0, highlight = -1, glowCore = 0, squeeze}) => {
+  t?: number; // animation time in seconds (defaults to spin / 0.02, which is how the scenes drive it)
+  sparks?: number; // 0..1, sparks drifting out of the core in the open wedge
+}> = ({radius, layers, open, spin = 0, highlight = -1, glowCore = 0, squeeze, t, sparks = 1}) => {
+  const time = t ?? spin / 0.02;
   const th = open * Math.PI * 0.5;
   const planes = useMemo(() => [new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)], []);
   planes[1].normal.set(Math.cos(th), 0, -Math.sin(th));
   const clip = open > 0.001 ? planes : undefined;
+  const rad = layers.map((L, i) => L.r * radius * (squeeze?.[i] ?? 1));
+  const cols = layers.map((L) => hexRGB(L.color));
   return (
     <group>
       <GlowStar radius={radius * (squeeze?.[0] ?? 1)} colors={['#ffc070', '#fff1c8', '#ff8a3a']} rim="#ffb070" halo="#ff9a4a" haloSize={3.4} haloOpacity={0.75} spin={spin} seed={11} clip={clip} />
-      {open > 0.001
-        ? layers.map((L, i) => {
-            const s = squeeze?.[i] ?? 1;
-            const inner = (layers[i + 1]?.r ?? 0) * radius * (squeeze?.[i + 1] ?? 1);
-            const outer = L.r * radius * s;
-            const hot = i === highlight ? 1 : 0;
-            const col = new THREE.Color(L.color).multiplyScalar(0.8 + 0.5 * hot);
-            return (
-              <React.Fragment key={i}>
-                {i > 0 ? (
-                  <mesh scale={outer}>
-                    <sphereGeometry args={[1, 80, 56]} />
-                    <meshStandardMaterial color={L.color} emissive={L.color} emissiveIntensity={0.35 + 0.6 * hot} roughness={0.5} side={THREE.DoubleSide} clippingPlanes={clip} clipIntersection />
-                  </mesh>
-                ) : null}
-                <mesh rotation={[0, Math.PI / 2, 0]}>
-                  <ringGeometry args={[inner, outer, 128, 1, Math.PI / 2, Math.PI]} />
-                  <meshBasicMaterial color={col} side={THREE.DoubleSide} />
-                </mesh>
-                <mesh rotation={[0, th - Math.PI / 2, 0]}>
-                  <ringGeometry args={[inner, outer, 128, 1, -Math.PI / 2, Math.PI]} />
-                  <meshBasicMaterial color={col} side={THREE.DoubleSide} />
-                </mesh>
-              </React.Fragment>
-            );
-          })
-        : null}
+      {open > 0.001 ? (
+        <>
+          {layers.map((L, i) => (i > 0 ? <OnionShell key={i} r={rad[i]} color={cols[i]} hot={i === highlight ? 1 : 0} t={time} seed={i * 7.3} clip={clip} /> : null))}
+          <OnionFace rot={[0, Math.PI / 2, 0]} start={Math.PI / 2} rad={rad} cols={cols} hi={highlight} t={time} core={glowCore} seed={1.3} />
+          <OnionFace rot={[0, th - Math.PI / 2, 0]} start={-Math.PI / 2} rad={rad} cols={cols} hi={highlight} t={time} core={glowCore} seed={5.1} />
+          <OnionSparks radius={rad[0]} th={th} t={time} amount={sparks * Math.min(1, open * 2)} />
+        </>
+      ) : null}
       {glowCore > 0 ? <Glow size={radius * 1.4 * glowCore} color="#ffb070" opacity={0.9 * glowCore} depthTest={false} /> : null}
+      <Glow size={radius * 0.35} color="#fff6e0" opacity={open > 0.001 ? 0.55 + 0.35 * glowCore : 0} depthTest={false} />
     </group>
   );
 };
