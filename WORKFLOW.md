@@ -112,7 +112,7 @@ python3 -I engine/cover.py NN <atomic number> <tile colour hex> covers/epNN-name
 
 ## 9. Metricool (brand / blogId 8940299, timezone Europe/Warsaw)
 
-- First check `getScheduledPosts`: if today already has a post (either of the two), make nothing and stop.
+- First check `getScheduledPosts`: if today already has an episode post at 17:45 (either of the two), make nothing and stop. Image carousels at 12:15 do not count.
 - Make TWO posts for today at 17:45, both with `draft: true` (owner approves; switch to `draft: false` only when they say so). The cover can only be set per post, and YouTube rejects custom covers on this channel (unverified), which Metricool reports as an error. So:
   - **Post A - Instagram + TikTok + Facebook, with the cover:** providers instagram (`type: REEL`, `showReelOnFeed: true`) + tiktok (connected as atomarium.hq; `tiktokData` needs a `title`, "How <Element> Was Born | Every Element Ep. NN", plus `privacyOption: PUBLIC_TO_EVERYONE` and `isAigc: true`; without the title Metricool rejects the post) + facebook (the Atomarium Page, connected 19 Dec 2026; `facebookData: {type: REEL, title: "How <Element> Was Born | Every Element Ep. NN"}`). Same video, caption and cover for all three. Set `videoThumbnailUrl` to the cover link. If Metricool rejects it with VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again with `videoCoverMilliseconds` (a frame showing the element tile) instead, and tell the owner.
   - **Post B - YouTube only, no cover:** provider youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public). Leave out both `videoThumbnailUrl` and `videoCoverMilliseconds`.
