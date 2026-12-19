@@ -12,7 +12,7 @@ import {eback, eio, eo, lerp, prog} from '../lib/timeline';
 import {COLORS, FONT} from '../lib/style';
 
 /** A star at least 8x the Sun, with the Sun for scale. */
-export const GiantStarScene: React.FC<{lt: number; pill?: string; seed?: number}> = ({lt, pill = "at least 8x the Sun's mass", seed = 902}) => {
+export const GiantStarScene: React.FC<{lt: number; pill?: string; seed?: number; pillY?: number}> = ({lt, pill = "at least 8x the Sun's mass", seed = 902, pillY = 1490}) => {
   const e = eio(prog(lt, 0, 3.8));
   const cam: Camera3D = {pos: [lerp(0.2, 0.9, e), 0.1, lerp(21, 12, e)], target: [0, 0.49, 0], fov: 36};
   const sunPos: Vec3 = [-1.9, -1.9, 1.5];
@@ -25,7 +25,7 @@ export const GiantStarScene: React.FC<{lt: number; pill?: string; seed?: number}
         <GlowStar pos={sunPos} radius={0.16} colors={['#ffe08a', '#fff6cc', '#ffb030']} halo="#ffcf4a" haloSize={5} seed={2} />
       </Stage>
       <Label text="Sun" x={sun.x} y={sun.y + 70} color="#ffd27a" from={0.6} size={36} now={lt} />
-      <Pill text={pill} x={540} y={1490} color={COLORS.amber} from={1.2} size={38} now={lt} />
+      <Pill text={pill} x={540} y={pillY} color={COLORS.amber} from={1.2} size={38} now={lt} />
     </>
   );
 };

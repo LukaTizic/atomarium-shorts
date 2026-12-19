@@ -1,0 +1,41 @@
+{
+ "bounds": [
+  0.0,
+  2.73,
+  4.83,
+  8.34,
+  12.15,
+  15.61,
+  18.76,
+  21.84,
+  25.61,
+  26.87,
+  33.45,
+  37.22,
+  41.51,
+  47.66,
+  50.77,
+  54.32,
+  58.84,
+  63.27
+ ],
+ "lines": [
+  "Your planet is heated by ancient star ash.",
+  "So where does uranium come from?",
+  "Normal stars can't make it. You need a flood of neutrons.",
+  "The best candidate: two neutron stars, spiraling together.",
+  "When they collide, they spray out matter packed with neutrons.",
+  "Atoms swallow neutrons faster than they can decay.",
+  "In seconds, they climb all the way to uranium.",
+  "Ninety-two protons, a hundred and forty-six neutrons.",
+  "How do we know?",
+  "In twenty seventeen, detectors felt two neutron stars merge, a hundred and thirty million light-years away.",
+  "Telescopes then caught the glow of freshly made heavy elements.",
+  "That uranium drifted into the cloud that became the Sun and the Earth.",
+  "It's been decaying ever since. About half of Earth's uranium-238 is already gone.",
+  "As it decays, it heats our planet from the inside.",
+  "Decay like this supplies about half of the heat inside Earth.",
+  "Two billion years ago, it even ran natural nuclear reactors in Gabon.",
+  "So your planet is heated by ancient star ash."
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "bounds": [
+  0.0,
+  2.65,
+  4.46,
+  9.37,
+  13.79,
+  16.54,
+  19.99,
+  24.69,
+  28.62,
+  30.81,
+  35.58,
+  39.25,
+  43.94,
+  46.41,
+  48.59,
+  52.34,
+  56.37,
+  60.69
+ ],
+ "lines": [
+  "Your planet's age was revealed by lead.",
+  "So where does lead come from?",
+  "Inside aging giant stars, atoms catch a neutron every few decades.",
+  "Over thousands of years, they climb the periodic table, step by step.",
+  "Until they reach lead: eighty-two protons.",
+  "Lead-208 is the heaviest stable atom known.",
+  "Add more neutrons, and the atoms decay back into lead. It's a dead end.",
+  "Lead has a second source: uranium slowly decays into it.",
+  "And that decay works like a clock.",
+  "In nineteen fifty-three, Clair Patterson counted lead atoms in a meteorite.",
+  "They showed that Earth is four point five five billion years old.",
+  "But first he had to clean lead out of his lab. It was everywhere, even in the air.",
+  "So he built one of the first clean rooms.",
+  "The culprit? Leaded gasoline.",
+  "Cars had been spraying it into the air since the nineteen twenties.",
+  "He fought it for decades. Today, no country sells it for cars.",
+  "So your planet's age was revealed by lead."
+ ]
+}

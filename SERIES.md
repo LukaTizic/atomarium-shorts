@@ -11,9 +11,10 @@
 | 07 | Lithium | `videos/ep07-lithium.mp4` (narrated, 3D, `remotion/src/episodes/Ep07Lithium.tsx`, 64.4 s, loops), cover `covers/ep07-lithium.jpg` | **scheduled** (approved by the owner on 19 Dec) for 21 Dec 2026, 17:45 (IG + TikTok post 475330106 (new cover 19 Dec), YouTube post 475273873); made on 18-19 Dec in chat | Silicon |
 | 08 | Silicon | `videos/ep08-silicon.mp4` (narrated, 3D, `remotion/src/episodes/Ep08Silicon.tsx`, 62.8 s, loops), cover `covers/ep08-silicon.jpg` | **draft** for 22 Dec 2026, 17:45 (IG + TikTok post 475327110, YouTube post 475287541), waiting for the owner's approval; made on 19 Dec in chat | Phosphorus |
 | 09 | Phosphorus | `videos/ep09-phosphorus.mp4` (narrated, 3D, `remotion/src/episodes/Ep09Phosphorus.tsx`, 59.8 s, loops), cover `covers/ep09-phosphorus.jpg` | **draft** for 23 Dec 2026, 17:45 (IG + TikTok post 475332336, YouTube post 475332350), waiting for the owner's approval; made on 19 Dec in chat | Calcium |
-| 10 | Calcium | `videos/ep10-calcium.mp4` (narrated, 3D, `remotion/src/episodes/Ep10Calcium.tsx`, 58.8 s, loops), cover `covers/ep10-calcium.jpg` | **draft** for 24 Dec 2026, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec overnight | Uranium |
+| 10 | Calcium | `videos/ep10-calcium.mp4` (narrated, 3D, `remotion/src/episodes/Ep10Calcium.tsx`, 58.8 s, loops), cover `covers/ep10-calcium.jpg` | **draft** for 24 Dec 2026, 17:45 (IG + TikTok post 475349924, YouTube post 475349934), waiting for the owner's approval; made on 19 Dec overnight | Uranium |
+| 11 | Uranium | `videos/ep11-uranium.mp4` (narrated, 3D, `remotion/src/episodes/Ep11Uranium.tsx`, 61.7 s, loops), cover `covers/ep11-uranium.jpg` | **draft** for 25 Dec 2026, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec overnight | Lead |
 
-**Next episode: 11 - Uranium** (teased at the end of ep 10). Story: uranium is made only by rapid neutron capture (r-process), most likely in neutron star mergers; how we know: GW170817 and its kilonova (2017); about half of Earth's uranium-238 has decayed since Earth formed; radioactive decay supplies about half of Earth's internal heat (KamLAND 2011); Oklo natural reactors in Gabon, 2 billion years ago; hook: your planet is heated by ancient star ash. Teases lead (where uranium decays to).
+**Next episode: 12 - Lead** (teased at the end of ep 11). Story: the s-process in aging giant stars (one neutron every 10-100 years, thousands of years) climbs to lead-208, the heaviest stable atom; more neutrons only cycle back to lead (Bi, Po, alpha); second source: uranium and thorium decay into lead; how we know: Clair Patterson counted lead atoms in the Canyon Diablo meteorite (1953): Earth is 4.55 billion years old; he had to build a clean room, found leaded gasoline, fought it; 2021 last leaded petrol for cars (UNEP). Hook: your planet's age was revealed by lead. Teases technetium.
 
 **Style for new episodes: 3D** (owner's choice, 18 Dec 2026). Follow `REMOTION.md` ("Making a 3D episode") with `remotion/src/episodes/Ep05Iron.tsx` as the template (or the latest 3D episode once there is one). The 2D engine stays in the repo for single shots and as a fallback, but new episodes are 3D.
 
@@ -25,7 +26,6 @@
 
 ## Backlog (pick the next teaser from here, verify the story first)
 
-- Lead - where the slow process ends
 - Technetium - no stable form; made in stars and reactors
 - Platinum - another neutron star crash metal
 - Beryllium and boron - smashed out by cosmic rays
