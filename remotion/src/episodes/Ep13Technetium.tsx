@@ -36,10 +36,10 @@ const EarthGap: React.FC<{t: number}> = ({t}) => {
         <Earth radius={1.15} spin={0.5 + t * 0.07} pos={[0, -0.75, 0]} />
         <Glow pos={[0, -0.75, -1]} size={4.2} color="#6fb8ff" opacity={0.28} />
       </Stage>
-      <Tile z={42} x={330} y={760} w={150} h={176} color={MO} alpha={1} glow={0.25} />
-      <Tile z={43} x={540} y={760} w={150} h={176} color={TC} alpha={flick} glow={0.15} />
-      <div style={{position: 'absolute', left: 540 - 79, top: 760 - 92, width: 158, height: 184, borderRadius: 22, border: `3px dashed ${TC}`, opacity: 0.55 + 0.25 * Math.sin(t * 2.6)}} />
-      <Tile z={44} x={750} y={760} w={150} h={176} color={RU} alpha={1} glow={0.25} />
+      <Tile z={42} x={330} y={818} w={150} h={176} color={MO} alpha={1} glow={0.25} />
+      <Tile z={43} x={540} y={818} w={150} h={176} color={TC} alpha={flick} glow={0.15} />
+      <div style={{position: 'absolute', left: 540 - 79, top: 818 - 92, width: 158, height: 184, borderRadius: 22, border: `3px dashed ${TC}`, opacity: 0.55 + 0.25 * Math.sin(t * 2.6)}} />
+      <Tile z={44} x={750} y={818} w={150} h={176} color={RU} alpha={1} glow={0.25} />
     </>
   );
 };
@@ -47,7 +47,7 @@ const EarthGap: React.FC<{t: number}> = ({t}) => {
 // ---------------------------------------------------------------- technetium-98 decays; Earth's original supply is long gone
 const DecayTc: React.FC<{lt: number; goneFrom: number}> = ({lt, goneFrom}) => {
   const nuc = useMemo(() => buildNucleus(43, 55, 1310), []);
-  const cam: Camera3D = {pos: [0, 0.2, 31], target: [0, -0.3, 0], fov: 32};
+  const cam: Camera3D = {pos: [0, 0.2, 31], target: [0, 0.2, 0], fov: 32};
   const spin = lt * 0.4;
   const balls: Ball[] = nuc.map((n) => ({p: rotate(n.p, spin, 0.3), proton: n.proton}));
   const beta = [0.9, 2.7, 4.5, 6.6, 8.4];
@@ -81,14 +81,14 @@ const DecayTc: React.FC<{lt: number; goneFrom: number}> = ({lt, goneFrom}) => {
         })}
         <Glow pos={[0, 0, -4]} size={12} color={TC} opacity={0.22} />
       </Stage>
-      <Label text="technetium-98" x={540} y={1180} color={TC} from={0.2} size={48} now={lt} />
+      <Label text="technetium-98" x={540} y={1220} color={TC} from={0.2} size={48} now={lt} />
       {Array.from({length: 20}, (_, i) => {
         const k = order.indexOf(i);
         const td = goneFrom + 0.2 + k * 0.12;
         const dec = prog(lt, td, td + 0.2);
         const col = new THREE.Color(TC).lerp(new THREE.Color('#4a5266'), dec).getStyle();
         const x = 270 + (i % 10) * 60;
-        const y = 1270 + Math.floor(i / 10) * 60;
+        const y = 1300 + Math.floor(i / 10) * 56;
         const a = prog(lt, 0.6 + i * 0.03, 0.9 + i * 0.03);
         return <div key={i} style={{position: 'absolute', left: x - 18, top: y - 18, width: 36, height: 36, borderRadius: '50%', background: col, opacity: a * (1 - 0.6 * dec), boxShadow: dec < 0.5 ? `0 0 14px ${TC}` : 'none'}} />;
       })}
@@ -105,7 +105,7 @@ const LINES = (() => {
 })();
 const TC_LINES = [0.12, 0.2, 0.235];
 const SpectrumScene: React.FC<{lt: number}> = ({lt}) => {
-  const cam: Camera3D = {pos: [0, 0.2, 13 - 0.25 * lt], target: [0, -0.4, 0], fov: 36};
+  const cam: Camera3D = {pos: [0, 0.2, 13.5 - 0.15 * lt], target: [0, -0.3, 0], fov: 36};
   const reveal = prog(lt, 0.8, 1.8);
   const hi = prog(lt, 1.6, 2.2);
   const made = prog(lt, 4.2, 5.0);
@@ -113,8 +113,8 @@ const SpectrumScene: React.FC<{lt: number}> = ({lt}) => {
     <>
       <Stage cam={cam}>
         <StarField count={1300} radius={90} seed={1321} size={0.5} />
-        <GlowStar radius={2.0} colors={['#ff7a4a', '#ffc28a', '#c8402a']} rim="#ff8a5a" halo="#ff6a3a" haloSize={5} intensity={1.0} spin={lt * 0.03} seed={13} />
-        {made > 0 ? <Glow size={3.2 + 0.6 * Math.sin(lt * 4)} color={TC} opacity={0.45 * made} depthTest={false} /> : null}
+        <GlowStar radius={1.2} colors={['#ff7a4a', '#ffc28a', '#c8402a']} rim="#ff8a5a" halo="#ff6a3a" haloSize={3.2} intensity={1.0} spin={lt * 0.03} seed={13} />
+        {made > 0 ? <Glow size={2.2 + 0.4 * Math.sin(lt * 4)} color={TC} opacity={0.45 * made} depthTest={false} /> : null}
       </Stage>
       <div style={{position: 'absolute', left: 110, top: 1230, width: 860, height: 92, borderRadius: 10, overflow: 'hidden', opacity: reveal, background: 'linear-gradient(90deg, #6a2cff 0%, #2f6bff 18%, #2fd0ff 32%, #39ff8a 46%, #f2ff3a 60%, #ffb32a 76%, #ff3a2a 92%, #9a1a1a 100%)'}}>
         {LINES.map((l, i) => (
@@ -126,8 +126,7 @@ const SpectrumScene: React.FC<{lt: number}> = ({lt}) => {
       </div>
       <div style={{position: 'absolute', left: 110 + 0.12 * 860 - 20, top: 1336, width: 0.115 * 860 + 40, height: 6, borderRadius: 3, background: TC, opacity: hi}} />
       <Label text="technetium lines" x={110 + 0.18 * 860} y={1385} color={TC} from={1.8} size={36} now={lt} />
-      <Label text="giant star (S-type)" x={540} y={1150} color="#ffb08a" from={0.5} to={4.2} size={34} now={lt} />
-      <Pill text="Paul Merrill, Mount Wilson Observatory, 1952" x={540} y={1490} color="#ffb08a" from={1.0} to={4.0} size={32} now={lt} />
+      <Pill text="Paul Merrill, 1952: S-type giant stars" x={540} y={1490} color="#ffb08a" from={1.0} to={4.0} size={32} now={lt} />
       <Pill text="made inside the star, right now" x={540} y={1490} color={TC} from={4.3} size={36} now={lt} />
     </>
   );
@@ -186,14 +185,14 @@ const MoTc: React.FC<{lt: number}> = ({lt}) => {
 
 // ---------------------------------------------------------------- the Berkeley cyclotron and a molybdenum foil
 const Cyclotron: React.FC<{lt: number}> = ({lt}) => {
-  const cam: Camera3D = {pos: [0, 5.2 - 0.1 * lt, 9.0 - 0.15 * lt], target: [0.3, -0.6, 0], fov: 38};
+  const cam: Camera3D = {pos: [0.4, 8.6 - 0.1 * lt, 14.8 - 0.2 * lt], target: [0.5, 0.9, 0], fov: 38};
   const spiral = useMemo(() => {
     const pts: Vec3[] = [];
     for (let i = 0; i <= 600; i++) {
       const u = i / 600;
       const a = u * Math.PI * 2 * 7;
       const r = 0.1 + 2.0 * u;
-      pts.push([r * Math.cos(a), 0.2, r * Math.sin(a)]);
+      pts.push([r * Math.cos(a), 0.26, r * Math.sin(a)]);
     }
     return pts;
   }, []);
@@ -219,7 +218,7 @@ const Cyclotron: React.FC<{lt: number}> = ({lt}) => {
         ))}
         <line>
           <primitive object={lineGeo} attach="geometry" />
-          <lineBasicMaterial color={TC} transparent opacity={0.5} />
+          <lineBasicMaterial color="#b8fff0" transparent opacity={0.9} />
         </line>
         <Glow pos={hp} size={0.5} color="#e0fff8" opacity={1} depthTest={false} />
         <mesh position={[2.2 + 0.0 * exitA, 0.2, 0]} rotation={[0, 0, Math.PI / 2]}>
@@ -243,7 +242,7 @@ const Cyclotron: React.FC<{lt: number}> = ({lt}) => {
 
 // ---------------------------------------------------------------- technetium-99m in medicine: gamma rays to a camera
 const ScanScene: React.FC<{lt: number}> = ({lt}) => {
-  const cam: Camera3D = {pos: [0, 0.6, 9.5 - 0.15 * lt], target: [0, -0.3, 0], fov: 38};
+  const cam: Camera3D = {pos: [0, 0.6, 9.5 - 0.15 * lt], target: [0, 0.3, 0], fov: 38};
   const rays = useMemo(() => {
     const r = mulberry32(1350);
     return Array.from({length: 18}, () => ({x: (r() - 0.5) * 2.2, z: (r() - 0.5) * 0.8, ph: r()}));
@@ -254,28 +253,28 @@ const ScanScene: React.FC<{lt: number}> = ({lt}) => {
         <StarField count={900} radius={90} seed={1351} size={0.5} />
         <ambientLight intensity={0.45} />
         <directionalLight position={[3, 5, 6]} intensity={2.2} color="#ffffff" />
-        <mesh position={[0, -1.4, 0]}>
+        <mesh position={[0, -1.0, 0]}>
           <cylinderGeometry args={[0.45, 0.45, 1.2, 64]} />
           <meshPhysicalMaterial color="#e8f4ff" transparent opacity={0.35} roughness={0.05} />
         </mesh>
-        <mesh position={[0, -1.55, 0]}>
+        <mesh position={[0, -1.15, 0]}>
           <cylinderGeometry args={[0.41, 0.41, 0.8, 64]} />
           <meshStandardMaterial color={TC} emissive={TC} emissiveIntensity={0.9} transparent opacity={0.8} />
         </mesh>
-        <Glow pos={[0, -1.5, 0.5]} size={2.6} color={TC} opacity={0.6} depthTest={false} />
-        <mesh position={[0, 1.4, 0]}>
-          <boxGeometry args={[3.2, 0.25, 1.4]} />
+        <Glow pos={[0, -1.1, 0.5]} size={2.4} color={TC} opacity={0.6} depthTest={false} />
+        <mesh position={[0, 1.0, 0]}>
+          <boxGeometry args={[2.6, 0.25, 1.2]} />
           <meshStandardMaterial color="#5c6a80" metalness={0.6} roughness={0.35} />
         </mesh>
         {rays.map((r, i) => {
           const u = (lt * 0.9 + r.ph) % 1;
-          const y = -1.0 + 2.3 * u;
+          const y = -0.6 + 1.5 * u;
           const x = r.x * u;
           return <Glow key={i} pos={[x, y, r.z * u + 0.4]} size={0.22} color="#e0fff8" opacity={0.9 * (1 - Math.abs(u - 0.5) * 1.6)} depthTest={false} />;
         })}
       </Stage>
-      <Label text="gamma camera" x={540} y={600} color="#dfe6f5" from={0.6} size={34} now={lt} />
-      <Label text="technetium-99m" x={540} y={1290} color={TC} from={0.3} size={44} now={lt} />
+      <Label text="gamma camera" x={540} y={680} color="#dfe6f5" from={0.6} size={34} now={lt} />
+      <Label text="technetium-99m" x={870} y={1330} color={TC} from={0.3} size={40} now={lt} />
       <Pill text="about 30 million scans a year" x={540} y={1490} color={TC} from={0.9} size={38} now={lt} />
     </>
   );

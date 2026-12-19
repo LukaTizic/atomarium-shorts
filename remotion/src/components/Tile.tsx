@@ -4,7 +4,7 @@ import {FONT, COLORS} from '../lib/style';
 export const ELEM: Record<number, [string, string]> = {
   1: ['H', 'Hydrogen'], 2: ['He', 'Helium'], 3: ['Li', 'Lithium'], 4: ['Be', 'Beryllium'], 15: ['P', 'Phosphorus'], 20: ['Ca', 'Calcium'], 16: ['S', 'Sulfur'], 18: ['Ar', 'Argon'], 92: ['U', 'Uranium'], 6: ['C', 'Carbon'], 8: ['O', 'Oxygen'], 10: ['Ne', 'Neon'],
   12: ['Mg', 'Magnesium'], 14: ['Si', 'Silicon'], 26: ['Fe', 'Iron'], 27: ['Co', 'Cobalt'], 28: ['Ni', 'Nickel'],
-  56: ['Ba', 'Barium'], 79: ['Au', 'Gold'], 82: ['Pb', 'Lead'], 83: ['Bi', 'Bismuth'], 84: ['Po', 'Polonium'], 43: ['Tc', 'Technetium'], 30: ['Zn', 'Zinc'],
+  42: ['Mo', 'Molybdenum'], 44: ['Ru', 'Ruthenium'], 56: ['Ba', 'Barium'], 79: ['Au', 'Gold'], 82: ['Pb', 'Lead'], 83: ['Bi', 'Bismuth'], 84: ['Po', 'Polonium'], 43: ['Tc', 'Technetium'], 30: ['Zn', 'Zinc'],
 };
 
 /** Periodic-table tile in the engine's style (engine/core.py tile()). (x, y) is the centre. */

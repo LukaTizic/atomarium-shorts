@@ -13,9 +13,10 @@
 | 09 | Phosphorus | `videos/ep09-phosphorus.mp4` (narrated, 3D, `remotion/src/episodes/Ep09Phosphorus.tsx`, 59.8 s, loops), cover `covers/ep09-phosphorus.jpg` | **draft** for 23 Dec 2026, 17:45 (IG + TikTok post 475332336, YouTube post 475332350), waiting for the owner's approval; made on 19 Dec in chat | Calcium |
 | 10 | Calcium | `videos/ep10-calcium.mp4` (narrated, 3D, `remotion/src/episodes/Ep10Calcium.tsx`, 58.8 s, loops), cover `covers/ep10-calcium.jpg` | **draft** for 24 Dec 2026, 17:45 (IG + TikTok post 475349924, YouTube post 475349934), waiting for the owner's approval; made on 19 Dec overnight | Uranium |
 | 11 | Uranium | `videos/ep11-uranium.mp4` (narrated, 3D, `remotion/src/episodes/Ep11Uranium.tsx`, 61.7 s, loops), cover `covers/ep11-uranium.jpg` | **draft** for 25 Dec 2026, 17:45 (IG + TikTok post 475364664, YouTube post 475364672), waiting for the owner's approval; made on 19 Dec overnight | Lead |
-| 12 | Lead | `videos/ep12-lead.mp4` (narrated, 3D, `remotion/src/episodes/Ep12Lead.tsx`, 59.1 s, loops), cover `covers/ep12-lead.jpg` | **draft** for 26 Dec 2026, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec overnight | Technetium |
+| 12 | Lead | `videos/ep12-lead.mp4` (narrated, 3D, `remotion/src/episodes/Ep12Lead.tsx`, 59.1 s, loops), cover `covers/ep12-lead.jpg` | **draft** for 26 Dec 2026, 17:45 (IG + TikTok post 475375051, YouTube post 475375059), waiting for the owner's approval; made on 19 Dec overnight | Technetium |
+| 13 | Technetium | `videos/ep13-technetium.mp4` (narrated, 3D, `remotion/src/episodes/Ep13Technetium.tsx`, first week-2 episode, 43.8 s, loops), cover `covers/ep13-technetium.jpg` | **draft** for 27 Dec 2026, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec overnight | Beryllium |
 
-**Next episode: 13 - Technetium** (teased at the end of ep 12; first week-2 episode, 40-50 s with a turn every 8-10 s). Story: no stable isotope (Tc-98 half-life about 4.2 million years), so Earth's original technetium is gone; but Paul Merrill found it in giant stars in 1952: the stars must be making it now (s-process) - first direct proof that stars forge elements; on Earth the first element made by humans (Perrier and Segre, 1937, molybdenum foil from the Berkeley cyclotron); Tc-99m in about 30 million scans a year. Hook: your planet has almost none of this element. Teases beryllium.
+**Next episode: 14 - Beryllium** (teased at the end of ep 13; week 2, 40-50 s). Story: not made in the Big Bang, destroyed in stars; made between the stars when cosmic rays smash carbon and oxygen (spallation, Reeves, Fowler and Hoyle 1970); how we know: cosmic rays are about a million times richer in Li, Be, B than solar-system matter; beryllium-10 made in our air today and stored in ice cores as a record of solar activity; Webb's 18 mirror segments are gold-coated beryllium. Hook: your emeralds contain atoms smashed out in space. Teases neon.
 
 **Style for new episodes: 3D** (owner's choice, 18 Dec 2026). Follow `REMOTION.md` ("Making a 3D episode") with `remotion/src/episodes/Ep05Iron.tsx` as the template (or the latest 3D episode once there is one). The 2D engine stays in the repo for single shots and as a fallback, but new episodes are 3D.
 
@@ -28,5 +29,4 @@
 ## Backlog (pick the next teaser from here, verify the story first)
 
 - Platinum - another neutron star crash metal
-- Beryllium and boron - smashed out by cosmic rays
 - Neon - carbon burning; glowing signs

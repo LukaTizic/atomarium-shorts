@@ -29,6 +29,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 | 10 | How Calcium Was Born (3D) | `videos/ep10-calcium.mp4` |
 | 11 | How Uranium Was Born (3D) | `videos/ep11-uranium.mp4` |
 | 12 | How Lead Was Born (3D) | `videos/ep12-lead.mp4` |
+| 13 | How Technetium Was Born (3D) | `videos/ep13-technetium.mp4` |
 
 ## Style notes
 
