@@ -15,6 +15,15 @@ import {eio, prog, type NarrationMap} from '../lib/timeline';
 import {FONT} from '../lib/style';
 
 const N = narration as unknown as NarrationMap;
+const gemGeo = (() => {
+  const w = 0.75, h = 1.0, c = 0.22;
+  const sh = new THREE.Shape();
+  sh.moveTo(-w + c, -h); sh.lineTo(w - c, -h); sh.lineTo(w, -h + c); sh.lineTo(w, h - c); sh.lineTo(w - c, h); sh.lineTo(-w + c, h); sh.lineTo(-w, h - c); sh.lineTo(-w, -h + c); sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, {depth: 0.3, bevelEnabled: true, bevelThickness: 0.28, bevelSize: 0.2, bevelSegments: 2, curveSegments: 1});
+  g.center();
+  return g;
+})();
+const gemEdges = new THREE.EdgesGeometry(gemGeo, 15);
 export const EP14_TOTAL_FRAMES = Math.round(N.total * 30);
 const ANIM_END = N.old[N.old.length - 1];
 
@@ -37,22 +46,20 @@ const Emerald: React.FC<{t: number}> = ({t}) => {
       <ambientLight intensity={0.4} />
       <directionalLight position={[4, 5, 6]} intensity={2.6} color="#ffffff" />
       <pointLight position={[-3, -1, 3]} intensity={40} color="#7dffc0" />
-      <group position={[0, -0.6, 0]} rotation={[0.25, spin, 0.12]}>
-        <mesh>
-          <cylinderGeometry args={[0.8, 0.8, 2.3, 6, 1]} />
-          <meshPhysicalMaterial color={EMERALD} roughness={0.08} metalness={0.05} clearcoat={1} clearcoatRoughness={0.05} transparent opacity={0.88} emissive="#06502a" emissiveIntensity={0.6} flatShading />
+      <group position={[0, -0.35, 0]} rotation={[0.45 + 0.1 * Math.sin(t * 0.5), spin, 0.15]} scale={0.62}>
+        <mesh geometry={gemGeo}>
+          <meshPhysicalMaterial color={EMERALD} roughness={0.05} metalness={0.1} clearcoat={1} clearcoatRoughness={0.03} transparent opacity={0.9} emissive="#0b7a40" emissiveIntensity={0.55} flatShading />
         </mesh>
-        <mesh scale={0.82}>
-          <cylinderGeometry args={[0.8, 0.8, 2.3, 6, 1]} />
-          <meshBasicMaterial color="#7dffc0" transparent opacity={0.18} blending={THREE.AdditiveBlending} depthWrite={false} />
-        </mesh>
+        <lineSegments geometry={gemEdges}>
+          <lineBasicMaterial color="#d8ffe8" transparent opacity={0.55} />
+        </lineSegments>
       </group>
       {sparks.map((s, i) => {
         const a = s.a + spin;
         const f = Math.pow(Math.max(0, Math.sin(t * s.w + s.ph)), 10);
-        return <Glow key={i} pos={[0.82 * Math.cos(a), -0.6 + s.y, 0.82 * Math.sin(a)]} size={0.2 + 0.4 * f} color="#e8fff2" opacity={f} depthTest={false} />;
+        return <Glow key={i} pos={[0.5 * Math.cos(a), -0.35 + s.y * 0.32, 0.32 * Math.sin(a)]} size={0.2 + 0.4 * f} color="#e8fff2" opacity={f} depthTest={false} />;
       })}
-      <Glow pos={[0, -0.6, -1]} size={4.2} color={EMERALD} opacity={0.3} />
+      <Glow pos={[0, -0.35, -1]} size={3.6} color={EMERALD} opacity={0.45} />
     </Stage>
   );
 };
@@ -92,14 +99,14 @@ const StarBurn: React.FC<{lt: number}> = ({lt}) => {
 const useNebula = (seed: number) =>
   useMemo(() => {
     const r = mulberry32(seed);
-    const n = 3000;
+    const n = 1600;
     const pos = new Float32Array(n * 3);
     const col = new Float32Array(n * 3);
     const cs = [new THREE.Color('#6a7cff'), new THREE.Color('#c86aff'), new THREE.Color('#ff7aa8')];
     for (let i = 0; i < n; i++) {
       const g = () => (r() + r() + r() - 1.5) / 1.5;
       pos.set([g() * 9, g() * 4, -4 + g() * 4], i * 3);
-      const c = cs[i % 3].clone().multiplyScalar(0.12 + 0.25 * r());
+      const c = cs[i % 3].clone().multiplyScalar(0.05 + 0.12 * r());
       col.set([c.r, c.g, c.b], i * 3);
     }
     const geo = new THREE.BufferGeometry();
@@ -123,7 +130,7 @@ const Spallation: React.FC<{lt: number}> = ({lt}) => {
     const fly = 1 - Math.exp(-1.6 * age);
     be9.forEach((n) => {
       const q = rotate(n.p, spin, 0.3);
-      balls.push({p: [q[0] - 1.6 * fly, q[1] - 0.4 * fly, q[2]], proton: n.proton});
+      balls.push({p: [q[0] - 0.8 * fly, q[1] - 0.3 * fly, q[2]], proton: n.proton});
     });
     const frag: [Vec3, boolean][] = [[[2.6, 1.6, 0.5], true], [[3.0, -1.2, 0.3], false], [[1.2, 2.6, -0.4], true]];
     frag.forEach(([d, p]) => balls.push({p: [d[0] * 2.2 * fly, d[1] * 2.2 * fly, d[2] * 2.2 * fly], proton: p}));
@@ -135,7 +142,7 @@ const Spallation: React.FC<{lt: number}> = ({lt}) => {
     const ph = ((lt * 0.7 + k * 0.27) % 1);
     return {p: [-12 + 24 * ph, 4.5 - 2.2 * k + 1.5 * ph, -3] as Vec3, a: Math.sin(ph * Math.PI)};
   });
-  const sp = toScreen([-1.6, -0.4, 0], cam);
+  const sp = toScreen([-0.8, -0.3, 0], cam);
   const cs = toScreen([0, 0, 0], cam);
   return (
     <>
@@ -165,11 +172,11 @@ const Spallation: React.FC<{lt: number}> = ({lt}) => {
           </>
         ) : null}
         {age > 0 && age < 0.6 ? <Glow size={7 * (1 - age / 0.6)} color="#ffffff" opacity={1 - age / 0.6} depthTest={false} /> : null}
-        {age > 0.3 ? <Glow pos={[-1.6, -0.4, 0]} size={3.2} color={BE} opacity={0.5} depthTest={false} /> : null}
+        {age > 0.3 ? <Glow pos={[-0.8, -0.3, -0.5]} size={3.2} color={BE} opacity={0.45} /> : null}
       </Stage>
-      <Label text="carbon-12" x={cs.x} y={cs.y + 170} color="#dfe6f5" from={2.6} to={HIT} size={40} now={lt} />
+      <Label text="carbon-12" x={cs.x} y={cs.y + 210} color="#dfe6f5" from={2.6} to={HIT} size={40} now={lt} />
       <Label text="cosmic ray" x={360} y={560 + 180} color={CR} from={HIT - 0.9} to={HIT + 0.2} size={36} now={lt} />
-      <Label text="beryllium-9" x={sp.x} y={sp.y + 150} color={BE} from={HIT + 0.5} size={46} now={lt} />
+      <Label text="beryllium-9" x={sp.x} y={sp.y + 200} color={BE} from={HIT + 0.5} size={46} now={lt} />
       <Pill text="interstellar gas" x={540} y={1490} color="#c8a8ff" from={0.4} to={2.4} size={36} now={lt} />
       <Pill text="cosmic rays: mostly protons, near light speed" x={540} y={1490} color={CR} from={2.6} to={HIT + 2.4} size={32} now={lt} />
       <Pill text="spallation: chipped out of bigger atoms" x={540} y={1490} color={BE} from={HIT + 2.6} size={34} now={lt} />
@@ -242,10 +249,6 @@ const IceScene: React.FC<{lt: number}> = ({lt}) => {
         <StarField count={700} radius={90} seed={1442} size={0.4} />
         <ambientLight intensity={0.55} />
         <directionalLight position={[3, 5, 6]} intensity={2.0} color="#ffffff" />
-        <mesh position={[0, 2.9, -2]}>
-          <planeGeometry args={[30, 3]} />
-          <meshBasicMaterial color="#2a5aa8" transparent opacity={0.25} />
-        </mesh>
         {[0, 1, 2].map((k) => {
           const ph = ((lt * 0.5 + k * 0.33) % 1);
           const x0 = -3 + k * 3;
@@ -274,10 +277,7 @@ const IceScene: React.FC<{lt: number}> = ({lt}) => {
         {specks.map((s, i) => (
           <Glow key={i} pos={[s.rr * Math.cos(s.a), s.y, s.rr * Math.sin(s.a) + 0.5]} size={0.12} color={BE} opacity={0.9 * prog(lt, 4.6 + i * 0.02, 5.0 + i * 0.02)} depthTest={false} />
         ))}
-        <mesh position={[0, -3.6, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[12, 6]} />
-          <meshStandardMaterial color="#e8f4ff" roughness={0.9} />
-        </mesh>
+        <Glow pos={[0, -3.4, -0.5]} size={5} color="#cfe6ff" opacity={0.25} />
       </Stage>
       <Label text="beryllium-10" x={820} y={700} color={BE} from={1.2} size={36} now={lt} />
       <Label text="ice core layers" x={820} y={1250} color="#cfe6ff" from={4.8} size={34} now={lt} />
@@ -298,7 +298,7 @@ const HEX: [number, number][] = (() => {
   return out;
 })();
 const WebbScene: React.FC<{lt: number}> = ({lt}) => {
-  const cam: Camera3D = {pos: [1.2 * Math.sin(lt * 0.15), 0.4, 9.5 - 0.2 * lt], target: [0, -0.4, 0], fov: 38};
+  const cam: Camera3D = {pos: [1.2 * Math.sin(lt * 0.15), 0.4, 19 - 0.3 * lt], target: [0, 0.6, 0], fov: 38};
   const R = 0.62;
   return (
     <>
@@ -315,14 +315,14 @@ const WebbScene: React.FC<{lt: number}> = ({lt}) => {
             return (
               <mesh key={i} position={[x, y, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[pop, 1, pop]}>
                 <cylinderGeometry args={[R * 0.95, R * 0.95, 0.08, 6]} />
-                <meshStandardMaterial color="#e8b34a" metalness={1} roughness={0.18} />
+                <meshStandardMaterial color="#e0ac40" metalness={0.55} roughness={0.28} emissive="#4a3000" emissiveIntensity={0.5} />
               </mesh>
             );
           })}
         </group>
         <Glow pos={[0, -0.4, -1]} size={6} color="#ffd27a" opacity={0.25} />
       </Stage>
-      <Label text="James Webb Space Telescope" x={540} y={1320} color="#ffd27a" from={0.6} size={36} now={lt} />
+      <Label text="James Webb Space Telescope" x={540} y={1405} color="#ffd27a" from={0.6} size={36} now={lt} />
       <Pill text="18 beryllium segments, coated in gold" x={540} y={1490} color="#ffd27a" from={1.0} size={34} now={lt} />
     </>
   );

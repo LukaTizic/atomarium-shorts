@@ -14,9 +14,10 @@
 | 10 | Calcium | `videos/ep10-calcium.mp4` (narrated, 3D, `remotion/src/episodes/Ep10Calcium.tsx`, 58.8 s, loops), cover `covers/ep10-calcium.jpg` | **draft** for 24 Dec 2026, 17:45 (IG + TikTok post 475349924, YouTube post 475349934), waiting for the owner's approval; made on 19 Dec overnight | Uranium |
 | 11 | Uranium | `videos/ep11-uranium.mp4` (narrated, 3D, `remotion/src/episodes/Ep11Uranium.tsx`, 61.7 s, loops), cover `covers/ep11-uranium.jpg` | **draft** for 25 Dec 2026, 17:45 (IG + TikTok post 475364664, YouTube post 475364672), waiting for the owner's approval; made on 19 Dec overnight | Lead |
 | 12 | Lead | `videos/ep12-lead.mp4` (narrated, 3D, `remotion/src/episodes/Ep12Lead.tsx`, 59.1 s, loops), cover `covers/ep12-lead.jpg` | **draft** for 26 Dec 2026, 17:45 (IG + TikTok post 475375051, YouTube post 475375059), waiting for the owner's approval; made on 19 Dec overnight | Technetium |
-| 13 | Technetium | `videos/ep13-technetium.mp4` (narrated, 3D, `remotion/src/episodes/Ep13Technetium.tsx`, first week-2 episode, 43.8 s, loops), cover `covers/ep13-technetium.jpg` | **draft** for 27 Dec 2026, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec overnight | Beryllium |
+| 13 | Technetium | `videos/ep13-technetium.mp4` (narrated, 3D, `remotion/src/episodes/Ep13Technetium.tsx`, first week-2 episode, 43.8 s, loops), cover `covers/ep13-technetium.jpg` | **draft** for 27 Dec 2026, 17:45 (IG + TikTok post 475382810, YouTube post 475382822), waiting for the owner's approval; made on 19 Dec overnight | Beryllium |
+| 14 | Beryllium | `videos/ep14-beryllium.mp4` (narrated, 3D, `remotion/src/episodes/Ep14Beryllium.tsx`, week 2, 43.9 s, loops), cover `covers/ep14-beryllium.jpg` | **draft** for 28 Dec 2026, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec overnight | Neon |
 
-**Next episode: 14 - Beryllium** (teased at the end of ep 13; week 2, 40-50 s). Story: not made in the Big Bang, destroyed in stars; made between the stars when cosmic rays smash carbon and oxygen (spallation, Reeves, Fowler and Hoyle 1970); how we know: cosmic rays are about a million times richer in Li, Be, B than solar-system matter; beryllium-10 made in our air today and stored in ice cores as a record of solar activity; Webb's 18 mirror segments are gold-coated beryllium. Hook: your emeralds contain atoms smashed out in space. Teases neon.
+**Next episode: 15 - Neon** (teased at the end of ep 14; week 2). Story: in stars over 8 solar masses the carbon-oxygen core heats past half a billion degrees and two carbon nuclei fuse into neon (helium + oxygen makes some too); the supernova flings it out, neon-rich clumps seen in Cassiopeia A (Spitzer, Chandra); fifth most common element in the universe but only about 18 ppm of air, because it never bonds to rock and escaped as Earth formed; Georges Claude's red neon tubes at the 1910 Paris Motor Show. Hook: your neon signs glow with giant-star leftovers. Teases platinum.
 
 **Style for new episodes: 3D** (owner's choice, 18 Dec 2026). Follow `REMOTION.md` ("Making a 3D episode") with `remotion/src/episodes/Ep05Iron.tsx` as the template (or the latest 3D episode once there is one). The 2D engine stays in the repo for single shots and as a fallback, but new episodes are 3D.
 
@@ -29,4 +30,3 @@
 ## Backlog (pick the next teaser from here, verify the story first)
 
 - Platinum - another neutron star crash metal
-- Neon - carbon burning; glowing signs
