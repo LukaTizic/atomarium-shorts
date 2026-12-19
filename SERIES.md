@@ -36,6 +36,16 @@
 - **Ep. 25: "What is radiation?"** Why some atoms are unstable, the three kinds (alpha, beta, gamma) and how far each gets, half-life, and where it is around us (bananas, granite, cosmic rays, our own bodies), linking back to the uranium, technetium and magnesium (aluminum-26) episodes. Verify every number.
 - Ideas for later specials: Ep. 50 "Why is the periodic table shaped like that?", Ep. 75 "How do we know what stars are made of?", Ep. 100 "The whole periodic table by birthplace".
 
+## Image carousels (owner, 19 Dec 2026)
+
+Instagram carousel + TikTok photo post, 7 slides at 1080x1350, Mon/Wed/Fri at 12:15 Europe/Warsaw (the reels keep 17:45). Drafts only, like the reels. The first slide is always a "book cover" with the atom mascot (`remotion/src/components/three/Mascot.tsx`, also meant to narrate the long YouTube videos), a title and a speech bubble; no element tile may cover a picture. Made with `remotion/src/carousels/` (`node carousel.mjs <deck> <outdir> 7` in `remotion/`, then JPEG quality 92); slides and sources in `carousels/cNN-name/`.
+
+| # | Title | Files | Status |
+|---|---|---|---|
+| 01 | Where your body was born | `carousels/c01-body/` | **draft** for 19 Dec 2026, 12:15 (post 475689697) |
+| 02 | The 6 birthplaces of every element | `carousels/c02-birthplaces/` | **draft** for 21 Dec 2026, 12:15 (post 475689709) |
+| 03 | Elements being made right now | `carousels/c03-right-now/` | **draft** for 23 Dec 2026, 12:15 (post 475689722) |
+
 ## Backlog (pick the next teaser from here, verify the story first)
 
 - Sulfur - oxygen burning; volcanoes
