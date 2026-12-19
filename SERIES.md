@@ -42,7 +42,7 @@ Instagram carousel + TikTok photo post, 7 slides at 1080x1350, Mon/Wed/Fri at 12
 
 | # | Title | Files | Status |
 |---|---|---|---|
-| 01 | Where your body was born | `carousels/c01-body/` | **draft** for 19 Dec 2026, 12:15 (post 475689697) |
+| 01 | Where your body was born | `carousels/c01-body/` | **scheduled** (approved by the owner on 19 Dec) for 19 Dec 2026, 12:15 (post 475694442) |
 | 02 | The 6 birthplaces of every element | `carousels/c02-birthplaces/` | **draft** for 21 Dec 2026, 12:15 (post 475689709) |
 | 03 | Elements being made right now | `carousels/c03-right-now/` | **draft** for 23 Dec 2026, 12:15 (post 475689722) |
 
