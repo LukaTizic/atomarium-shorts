@@ -1,0 +1,27 @@
+{
+ "bounds": [
+  0.0,
+  2.22,
+  4.68,
+  10.48,
+  14.09,
+  18.47,
+  20.44,
+  26.0,
+  31.64,
+  37.33,
+  41.23
+ ],
+ "lines": [
+  "Your plants run on star-made metal.",
+  "Magnesium. So where does it come from?",
+  "Deep inside a giant star, after carbon burns out, the core heats past a billion degrees.",
+  "Light starts breaking neon apart, freeing helium nuclei.",
+  "Those helium nuclei hit other neon atoms and build magnesium.",
+  "And it's still being made right now.",
+  "Telescopes see a gamma-ray glow from radioactive aluminum all across our galaxy.",
+  "It turns into magnesium within a few million years. About three Suns' worth is out there now.",
+  "On Earth, magnesium sits at the heart of chlorophyll, the molecule plants use to catch sunlight.",
+  "So your plants run on star-made metal."
+ ]
+}

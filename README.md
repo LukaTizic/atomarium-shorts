@@ -35,6 +35,7 @@ Animated science shorts for [@atomariumhq](https://www.instagram.com/atomariumhq
 | 16 | How Platinum Was Born (3D) | `videos/ep16-platinum.mp4` |
 | 17 | How Nitrogen Was Born (3D) | `videos/ep17-nitrogen.mp4` |
 | 18 | How Sodium Was Born (3D) | `videos/ep18-sodium.mp4` |
+| 19 | How Magnesium Was Born (3D) | `videos/ep19-magnesium.mp4` |
 
 ## Style notes
 

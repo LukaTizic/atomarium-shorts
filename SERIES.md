@@ -20,8 +20,9 @@
 | 16 | Platinum | `videos/ep16-platinum.mp4` (narrated, 3D, `remotion/src/episodes/Ep16Platinum.tsx`, week 2, 41.8 s, loops), cover `covers/ep16-platinum.jpg` | **scheduled** (approved by the owner on 19 Dec) for 30 Dec 2026, 17:45 (IG + TikTok post 475661895, YouTube post 475661898); made on 19 Dec overnight | Nitrogen |
 | 17 | Nitrogen | `videos/ep17-nitrogen.mp4` (narrated, 3D, `remotion/src/episodes/Ep17Nitrogen.tsx`, week 2, 44.1 s, loops), cover `covers/ep17-nitrogen.jpg` | **scheduled** (approved by the owner on 19 Dec) for 31 Dec 2026, 17:45 (IG + TikTok post 475662179, YouTube post 475662184); made on 19 Dec overnight | Sodium |
 | 18 | Sodium | `videos/ep18-sodium.mp4` (narrated, 3D, `remotion/src/episodes/Ep18Sodium.tsx`, week 2, 42.2 s, loops), cover `covers/ep18-sodium.jpg` | **scheduled** (approved by the owner on 19 Dec) for 1 Jan 2027, 17:45 (IG + TikTok post 475662192, YouTube post 475662200); made on 19 Dec overnight | Magnesium |
+| 19 | Magnesium | `videos/ep19-magnesium.mp4` (narrated, 3D, `remotion/src/episodes/Ep19Magnesium.tsx`, week 2, 40.0 s, loops), cover `covers/ep19-magnesium.jpg` | **draft** for 2 Jan 2027, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec in chat | Sulfur |
 
-**Next episode: 19 - Magnesium** (teased at the end of ep 18; week 2). Story to verify: made in carbon and neon burning in massive stars (Ne-20 + He-4 -> Mg-24) and scattered by supernovae; how we know: radioactive aluminium-26 glowing at 1809 keV across the Milky Way (COMPTEL, INTEGRAL) decays into magnesium-26, so magnesium is still being made; at the centre of every chlorophyll molecule. Hook idea: every leaf has a star-made atom at its heart.
+**Next episode: 20 - Sulfur** (teased at the end of ep 19; week 2). The owner paused new episodes until the new year (19 Dec 2026): every day through 2 Jan 2027 already has a post, so the daily task makes nothing before 3 Jan. Story to verify: made mostly in oxygen burning in massive stars (oxygen + oxygen) and in the supernova that follows; how we know: sulfur lines in supernova remnants such as Cassiopeia A (Chandra maps of silicon and sulfur); on Earth: volcanoes, and two amino acids (cysteine, methionine) in every protein. Hook idea: your hair holds star-made sulfur.
 
 **Style for new episodes: 3D** (owner's choice, 18 Dec 2026). Follow `REMOTION.md` ("Making a 3D episode") with `remotion/src/episodes/Ep05Iron.tsx` as the template (or the latest 3D episode once there is one). The 2D engine stays in the repo for single shots and as a fallback, but new episodes are 3D.
 
@@ -33,6 +34,7 @@
 
 ## Backlog (pick the next teaser from here, verify the story first)
 
-- Magnesium - carbon and neon burning; chlorophyll
 - Sulfur - oxygen burning; volcanoes
 - Potassium - oxygen burning; bananas and nerve signals
+- Argon - oxygen burning; most argon in our air comes from potassium-40 decaying in rocks
+- Titanium - made deep in supernovae; titanium-44 glow seen in Cassiopeia A and SN 1987A (NuSTAR)
