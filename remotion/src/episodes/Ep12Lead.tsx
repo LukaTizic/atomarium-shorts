@@ -27,7 +27,7 @@ const FUEL = '#ffb347';
 // ---------------------------------------------------------------- a lumpy iron meteorite
 const useRockGeometry = (seed: number) =>
   useMemo(() => {
-    const g = new THREE.IcosahedronGeometry(1, 4);
+    const g = new THREE.SphereGeometry(1, 128, 96);
     const r = mulberry32(seed);
     const bumps = Array.from({length: 9}, () => ({d: new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), a: 0.08 + 0.14 * r()}));
     const p = g.attributes.position;
@@ -36,7 +36,7 @@ const useRockGeometry = (seed: number) =>
       v.fromBufferAttribute(p, i).normalize();
       let s = 1;
       bumps.forEach((b) => (s += b.a * Math.pow(Math.max(0, v.dot(b.d)), 3)));
-      s += 0.03 * Math.sin(v.x * 13 + v.y * 7) * Math.cos(v.z * 11);
+      s += 0.035 * Math.sin(v.x * 13 + v.y * 7) * Math.cos(v.z * 11) + 0.012 * Math.sin(v.x * 41 + v.z * 37) * Math.cos(v.y * 45);
       v.multiply(new THREE.Vector3(1.15 * s, 0.85 * s, 1.0 * s));
       p.setXYZ(i, v.x, v.y, v.z);
     }
@@ -48,45 +48,45 @@ const Meteorite: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number}> = ({pos = [0
   const geo = useRockGeometry(1201);
   return (
     <mesh geometry={geo} position={pos} rotation={rot} scale={scale}>
-      <meshStandardMaterial color="#6f6a66" roughness={0.55} metalness={0.75} />
+      <meshStandardMaterial color="#8a8178" roughness={0.78} metalness={0.35} />
     </mesh>
   );
 };
 
 // ---------------------------------------------------------------- opening shot: Earth inside a ticking clock ring, a meteorite on orbit
-const clockRing = new THREE.RingGeometry(1.98, 2.02, 160);
-const tickGeo = new THREE.PlaneGeometry(0.03, 0.18);
+const clockRing = new THREE.RingGeometry(1.53, 1.56, 160);
+const tickGeo = new THREE.PlaneGeometry(0.025, 0.14);
 const EarthClock: React.FC<{t: number}> = ({t}) => {
-  const cam: Camera3D = {pos: [0, 0.5, 10.4 - 0.12 * t], target: [0, -0.55, 0], fov: 38};
+  const cam: Camera3D = {pos: [0, 0.3, 10.4 - 0.12 * t], target: [0, 0.5, 0], fov: 38};
   const hand = -t * 0.9;
   const ma = 0.55 * t + 0.6;
-  const mpos: Vec3 = [2.6 * Math.cos(ma), 0.5 * Math.sin(ma), 2.6 * Math.sin(ma)];
+  const mpos: Vec3 = [1.95 * Math.cos(ma), 0.4 * Math.sin(ma), 1.95 * Math.sin(ma)];
   return (
     <Stage cam={cam}>
       <StarField count={1200} radius={90} seed={1202} size={0.5} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[5, 3, 6]} intensity={2.2} color="#ffffff" />
-      <Earth radius={1.3} spin={0.5 + t * 0.07} pos={[0, 0, 0]} />
-      <Glow pos={[0, 0, -1]} size={4.6} color="#6fb8ff" opacity={0.28} />
+      <Earth radius={1.0} spin={0.5 + t * 0.07} pos={[0, 0, 0]} />
+      <Glow pos={[0, 0, -1]} size={3.6} color="#6fb8ff" opacity={0.28} />
       <mesh geometry={clockRing}>
         <meshBasicMaterial color={LEAD_HI} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
       {Array.from({length: 12}, (_, k) => {
         const a = (k / 12) * Math.PI * 2;
         return (
-          <mesh key={k} geometry={tickGeo} position={[2.2 * Math.sin(a), 2.2 * Math.cos(a), 0]} rotation={[0, 0, -a]}>
+          <mesh key={k} geometry={tickGeo} position={[1.7 * Math.sin(a), 1.7 * Math.cos(a), 0]} rotation={[0, 0, -a]}>
             <meshBasicMaterial color={LEAD_HI} transparent opacity={0.7} />
           </mesh>
         );
       })}
       <group rotation={[0, 0, hand]}>
-        <mesh position={[0, 2.0, 0.01]}>
-          <circleGeometry args={[0.09, 32]} />
+        <mesh position={[0, 1.545, 0.01]}>
+          <circleGeometry args={[0.07, 32]} />
           <meshBasicMaterial color="#ffffff" />
         </mesh>
-        <Glow pos={[0, 2.0, 0.02]} size={0.6} color={LEAD_HI} opacity={0.9} depthTest={false} />
+        <Glow pos={[0, 1.545, 0.02]} size={0.5} color={LEAD_HI} opacity={0.9} depthTest={false} />
       </group>
-      <Meteorite pos={mpos} rot={[t * 0.4, t * 0.6, 0]} scale={0.22} />
+      <Meteorite pos={mpos} rot={[t * 0.4, t * 0.6, 0]} scale={0.16} />
     </Stage>
   );
 };
@@ -104,7 +104,7 @@ const SProcess: React.FC<{lt: number}> = ({lt}) => {
   const [z, a, name] = SSTAGES[s];
   const aCont = 56 + 152 * eio(g);
   const camZ = 14 + 3.6 * Math.cbrt(aCont);
-  const cam: Camera3D = {pos: [0, 0.2, camZ], target: [0, -0.35 - 0.012 * camZ, 0], fov: 32};
+  const cam: Camera3D = {pos: [0, 0.2, camZ], target: [0, -0.1 - 0.005 * camZ, 0], fov: 32};
   const rad = 0.42 * Math.cbrt(a) * 1.05;
   const spin = lt * 0.35;
   const balls: Ball[] = nuclei[s].map((n) => ({p: rotate(n.p, spin, 0.3), proton: n.proton}));
@@ -114,7 +114,7 @@ const SProcess: React.FC<{lt: number}> = ({lt}) => {
     const u = (((lt - SGROW[0] + step) / step) % 1);
     const k = Math.floor((lt - SGROW[0] + step) / step);
     const ang = k * 2.4;
-    const d: Vec3 = [Math.cos(ang), 0.35 * Math.sin(ang * 1.7), Math.sin(ang) * 0.4];
+    const d: Vec3 = [Math.cos(ang), -0.3 * Math.abs(Math.sin(ang * 1.7)), Math.sin(ang) * 0.4];
     const dist = rad + 0.3 + 4.5 * (1 - eio(u));
     balls.push({p: [d[0] * dist, d[1] * dist, d[2] * dist], proton: false});
   }
@@ -209,12 +209,11 @@ const DeadEnd: React.FC<{lt: number}> = ({lt}) => {
 
 // ---------------------------------------------------------------- Patterson's meteorite: counting lead atoms
 const MeteoriteScene: React.FC<{lt: number}> = ({lt}) => {
-  const cam = frameAt([0, 0, 0], 8.5 - 0.15 * lt, 0.3 + 0.03 * lt, 0.15, 0, 40, 36);
+  const cam = frameAt([0, 0, 0], 9.5 - 0.15 * lt, 0.3 + 0.03 * lt, 0.15, 0, 20, 36);
   const atoms = useMemo(() => {
     const r = mulberry32(1240);
     return Array.from({length: 40}, (_, i) => ({a: r() * Math.PI * 2, y: (r() - 0.5) * 1.4, t0: 0.9 + i * 0.09, sp: 0.6 + 0.6 * r()}));
   }, []);
-  const counted = atoms.filter((a) => lt > a.t0 + 0.9).length;
   const big = prog(lt, 4.9, 5.4);
   return (
     <>
@@ -223,21 +222,20 @@ const MeteoriteScene: React.FC<{lt: number}> = ({lt}) => {
         <ambientLight intensity={0.3} />
         <directionalLight position={[4, 5, 6]} intensity={2.4} color="#fff2e0" />
         <pointLight position={[-4, -2, 3]} intensity={30} color="#6fb8ff" />
-        <Meteorite rot={[0.3, lt * 0.25, 0.1]} scale={1.5} />
+        <Meteorite rot={[0.3, lt * 0.25, 0.1]} scale={0.78} />
         {atoms.map((a, i) => {
           const age = lt - a.t0;
           if (age < 0 || age > 0.9) return null;
           const u = age / 0.9;
           const ang = a.a + age * a.sp;
-          const rr = 1.6 + 2.2 * u;
+          const rr = 1.2 + 2.0 * u;
           return <Glow key={i} pos={[rr * Math.cos(ang), a.y + 1.6 * u, rr * Math.sin(ang) * 0.5 + 1]} size={0.35} color={LEAD_HI} opacity={1 - u} depthTest={false} />;
         })}
         <Glow pos={[0, 0, -2]} size={6} color={LEAD} opacity={0.3} />
       </Stage>
-      <div style={{position: 'absolute', left: 0, width: 1080, top: 1185, textAlign: 'center', fontFamily: FONT.family, fontWeight: FONT.xb, opacity: prog(lt, 1.0, 1.4) * (1 - big)}}>
-        <div style={{fontSize: 34, color: LEAD_HI}}>lead atoms counted</div>
-        <div style={{fontSize: 64, color: COLORS.white}}>{(counted * 1371).toLocaleString('en-US')}</div>
-      </div>
+      {['lead-204', 'lead-206', 'lead-207'].map((t, i) => (
+        <Label key={t} text={t} x={300 + i * 240} y={1250} color={i === 0 ? '#dfe6f5' : LEAD_HI} from={1.4 + i * 0.5} to={4.8} size={40} now={lt} />
+      ))}
       <div style={{position: 'absolute', left: 0, width: 1080, top: 1170, textAlign: 'center', fontFamily: FONT.family, fontWeight: FONT.xb, opacity: big, transform: `scale(${0.85 + 0.15 * eback(big)})`}}>
         <div style={{fontSize: 104, color: LEAD_HI, textShadow: '0 4px 0 rgba(0,0,0,0.5)'}}>4.55 billion years</div>
       </div>
@@ -249,9 +247,9 @@ const MeteoriteScene: React.FC<{lt: number}> = ({lt}) => {
 };
 
 // ---------------------------------------------------------------- lead dust everywhere, then a clean room
-const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(4.4, 3.6, 3.6));
+const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(3.0, 2.7, 2.4));
 const CleanRoom: React.FC<{lt: number; roomAt: number}> = ({lt, roomAt}) => {
-  const cam = frameAt([0, 0, 0], 10.5 - 0.12 * lt, 0.5, 0.22, 0, 110, 38);
+  const cam = frameAt([0, -0.3, 0], 12 - 0.12 * lt, 0.5, 0.22, 0, 110, 38);
   const dust = useMemo(() => {
     const r = mulberry32(1250);
     return Array.from({length: 160}, () => ({p: [(r() - 0.5) * 9, (r() - 0.5) * 6, (r() - 0.5) * 6] as Vec3, w: 0.3 + 0.6 * r(), ph: r() * 6.28}));
@@ -278,17 +276,17 @@ const CleanRoom: React.FC<{lt: number; roomAt: number}> = ({lt, roomAt}) => {
         const x = d.p[0] + 0.35 * Math.sin(lt * d.w + d.ph);
         const y = d.p[1] + 0.3 * Math.cos(lt * d.w * 0.8 + d.ph);
         const z = d.p[2] + 0.3 * Math.sin(lt * d.w * 0.6 + d.ph * 2);
-        const inside = Math.abs(x) < 2.2 && Math.abs(y + 0.2) < 1.8 && Math.abs(z) < 1.8;
+        const inside = Math.abs(x) < 1.5 && Math.abs(y + 0.35) < 1.35 && Math.abs(z) < 1.2;
         const op = inside ? 0.85 * (1 - room) : 0.85;
-        return op > 0.02 ? <Glow key={i} pos={[x, y, z]} size={0.16} color={LEAD_HI} opacity={op} /> : null;
+        return op > 0.02 ? <Glow key={i} pos={[x, y, z]} size={0.2} color="#aeb8cc" opacity={op} /> : null;
       })}
       {room > 0.01 ? (
         <>
-          <lineSegments geometry={edgeGeo} position={[0, -0.2, 0]}>
+          <lineSegments geometry={edgeGeo} position={[0, -0.35, 0]}>
             <lineBasicMaterial color="#8fe3ff" transparent opacity={room} />
           </lineSegments>
-          <mesh position={[0, -0.2, 0]}>
-            <boxGeometry args={[4.4, 3.6, 3.6]} />
+          <mesh position={[0, -0.35, 0]}>
+            <boxGeometry args={[3.0, 2.7, 2.4]} />
             <meshBasicMaterial color="#8fe3ff" transparent opacity={0.06 * room} depthWrite={false} side={THREE.DoubleSide} />
           </mesh>
         </>
@@ -299,7 +297,7 @@ const CleanRoom: React.FC<{lt: number; roomAt: number}> = ({lt, roomAt}) => {
 
 // ---------------------------------------------------------------- leaded gasoline: exhaust full of lead
 const Exhaust: React.FC<{lt: number}> = ({lt}) => {
-  const cam = frameAt([0, 0, 0], 10 - 0.15 * lt, 0.35, 0.12, 0, 80, 38);
+  const cam = frameAt([0.4, 0, 0], 8.5 - 0.15 * lt, 0.35, 0.12, 0, 80, 38);
   const puffs = useMemo(() => {
     const r = mulberry32(1260);
     return Array.from({length: 120}, (_, i) => ({b: i * 0.05, y: (r() - 0.5) * 0.3, z: (r() - 0.5) * 0.3, s: 0.6 + 0.8 * r(), lead: r() < 0.35}));
@@ -310,25 +308,25 @@ const Exhaust: React.FC<{lt: number}> = ({lt}) => {
       <StarField count={800} radius={90} seed={1261} size={0.4} />
       <ambientLight intensity={0.4} />
       <directionalLight position={[3, 5, 6]} intensity={2.2} color="#ffffff" />
-      <mesh position={[-3.2, -0.6, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.32, 0.32, 2.6, 48, 1, true]} />
+      <mesh position={[-2.6, -0.6, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.32, 0.32, 1.6, 48, 1, true]} />
         <meshStandardMaterial color="#9aa0a8" metalness={0.85} roughness={0.3} side={THREE.DoubleSide} />
       </mesh>
-      <mesh position={[-1.9, -0.6, 0]} rotation={[0, Math.PI / 2, 0]}>
+      <mesh position={[-1.8, -0.6, 0]} rotation={[0, Math.PI / 2, 0]}>
         <ringGeometry args={[0.24, 0.32, 48]} />
         <meshStandardMaterial color="#5c6168" metalness={0.8} roughness={0.4} side={THREE.DoubleSide} />
       </mesh>
       {puffs.map((p, i) => {
         const age = ((lt - p.b) % period + period) % period;
         if (age > 3.2) return null;
-        const x = -1.9 + age * 1.6;
+        const x = -1.8 + age * 1.5;
         const y = -0.6 + p.y + age * 0.35 + 0.15 * Math.sin(age * 2 + i);
         const z = p.z + age * 0.2 * Math.sin(i);
         const fade = 1 - age / 3.2;
         return p.lead ? (
-          <Glow key={i} pos={[x, y, z]} size={0.14} color={LEAD_HI} opacity={0.95 * fade} depthTest={false} />
+          <Glow key={i} pos={[x, y, z]} size={0.2} color={LEAD_HI} opacity={0.95 * fade} depthTest={false} />
         ) : (
-          <Glow key={i} pos={[x, y, z]} size={0.5 * p.s * (0.4 + age)} color="#8c8f99" opacity={0.28 * fade} />
+          <Glow key={i} pos={[x, y, z]} size={0.55 * p.s * (0.4 + age)} color="#9a9eab" opacity={0.42 * fade} />
         );
       })}
     </Stage>
@@ -364,7 +362,7 @@ export const Ep12Lead: React.FC = () => (
       {(lt) => (
         <>
           <SProcess lt={lt} />
-          <Caption text="Over *thousands of years,* they climb the periodic table, step by step." from={0.1} to={4.42} y={390} size={76} now={lt} />
+          <Caption text="Over *thousands of years,* they climb the periodic table, step by step." from={0.1} to={4.42} y={390} size={70} now={lt} />
           <Caption text="Until they reach *lead:* 82 protons." from={4.42} to={7.17} y={420} size={92} now={lt} />
           <Caption text="Lead-208 is the *heaviest stable atom* known." from={7.17} to={10.62} y={410} size={86} now={lt} />
         </>
@@ -381,7 +379,7 @@ export const Ep12Lead: React.FC = () => (
     <Scene st={24.69} en={31.21}>
       {(lt) => (
         <>
-          <DecayScene lt={lt} />
+          <DecayScene lt={lt} labelMinY={720} />
           <Caption text="Lead has a second source: *uranium* slowly decays into it." from={0.1} to={3.93} y={400} size={80} now={lt} />
           <Caption text="And that decay works *like a clock.*" from={3.93} to={6.12} y={420} size={92} now={lt} />
         </>

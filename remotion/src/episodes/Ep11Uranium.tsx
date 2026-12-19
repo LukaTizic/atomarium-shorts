@@ -263,7 +263,7 @@ const GWScene: React.FC<{lt: number}> = ({lt}) => {
 
 // ---------------------------------------------------------------- uranium-238 decays: alpha particles, half the atoms gone
 const EMIT = [0.8, 2.6, 4.4];
-export const DecayScene: React.FC<{lt: number}> = ({lt}) => {
+export const DecayScene: React.FC<{lt: number; labelMinY?: number}> = ({lt, labelMinY = 0}) => {
   const u238 = useMemo(() => buildNucleus(92, 146, 1121), []);
   const alpha = useMemo(() => buildNucleus(2, 2, 4), []);
   const order = useMemo(() => {
@@ -303,7 +303,7 @@ export const DecayScene: React.FC<{lt: number}> = ({lt}) => {
         })}
         <Glow pos={[0, 0, -4]} size={14} color={URAN} opacity={0.22} />
       </Stage>
-      <Label text="alpha particle" x={Math.min(900, first.x)} y={first.y - 50} color="#ffd27a" from={1.1} to={2.4} size={34} now={lt} />
+      <Label text="alpha particle" x={Math.min(900, first.x)} y={Math.max(labelMinY, first.y - 50)} color="#ffd27a" from={1.1} to={2.4} size={34} now={lt} />
       {Array.from({length: 20}, (_, i) => {
         const k = order.indexOf(i);
         const td = k >= 0 ? 2.0 + k * 0.36 : 1e9;
