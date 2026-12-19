@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -341,73 +344,73 @@ def bloop(f):
 
 
 # A: the bone (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.4, 86, -0.4), (1.0, 89, 0.3), (1.7, 93, 0.5), (3.0, 88, -0.2)]:
     add(SFX, tk, pluck(mf(m), dec=0.1, dur=0.5), pan=p, gain=0.18)
-add(SFX, 2.6, bell(mf(81), 2.5, 1.6), gain=0.28)
+add(SFX, 2.6, chime(mf(81), 2.5, 1.6), gain=0.28)
 # B: the onion, the shock wave hits the oxygen layer, billions of degrees
 add(SFX, 4.5, swell(0.6), gain=0.45)
 add(NOISE, 4.6, rumble(W(9.0) - W(4.6)), gain=0.45)
-add(SFX, 4.8, bell(mf(69), 3.5, 2.5), gain=0.32)
+add(SFX, 4.8, arrive(mf(69), 3.5, 2.5), gain=0.32)
 for k, t0 in enumerate([0.8, 1.0, 1.2, 1.4, 1.6]):
-    add(SFX, 4.56 + t0, pop(mf([69, 72, 76, 79, 83][k])), pan=0.5, gain=0.3)
+    add(SFX, 4.56 + t0, bubble(mf([69, 72, 76, 79, 83][k])), pan=0.5, gain=0.3)
 add(SFX, 6.0, whoosh(W(6.6) - W(6.0) + 0.6, 300, 6000, 0.6), gain=0.55)
 add(SFX, 6.36, thump(85, 40, 0.3, 1.0, 0.07), gain=0.55)
-add(SFX, 6.4, bell(mf(76), 3.0, 1.8), gain=0.3)
+add(SFX, 6.4, impact_ring(mf(76), 3.0, 1.8), gain=0.3)
 add(SFX, 8.4, riser(W(9.2) - W(8.4)), gain=0.6)
 add(SFX, 9.2, swell(1.0), gain=0.35)
-add(SFX, 9.4, bell(mf(88), 3.0, 1.8), gain=0.3)
+add(SFX, 9.4, kalimba(mf(88), 3.0, 1.8), gain=0.3)
 # C: the alpha ladder, silicon-28 to calcium-40
-add(SFX, 12.6, pop(mf(74)), gain=0.3)
-add(SFX, 12.65, bell(mf(74), 2.5, 1.6), gain=0.25)
+add(SFX, 12.6, woodtick(mf(74)), gain=0.3)
+add(SFX, 12.65, arrive(mf(74), 2.5, 1.6), gain=0.25)
 for k, hit in enumerate([13.7, 16.3, 18.1]):
     add(SFX, hit - 1.0, whoosh(W(hit) - W(hit - 1.0) + 0.1, 600, 6000, 0.9), pan=0.4 if k % 2 == 0 else -0.4, gain=0.38)
     add(SFX, hit, thump(90, 45, 0.22, 0.8, 0.06), gain=0.5)
-    add(SFX, hit + 0.02, bell(mf([76, 79, 83][k]), 3.0, 1.8), gain=0.3)
-add(SFX, 18.15, pop(mf(86)), gain=0.32)
-add(SFX, 18.2, bell(mf(86), 3.5, 2.2), gain=0.32)
+    add(SFX, hit + 0.02, vibe(mf([76, 79, 83][k]), 3.0, 1.8), gain=0.3)
+add(SFX, 18.15, blip(mf(86)), gain=0.32)
+add(SFX, 18.2, chime(mf(86), 3.5, 2.2), gain=0.32)
 # D: the twist, a faint calcium-rich supernova
-add(SFX, 21.2, bell(mf(81), 2.5, 1.5), gain=0.3)
-add(SFX, 21.5, bell(mf(76), 2.5, 1.5), gain=0.25)
+add(SFX, 21.2, arrive(mf(81), 2.5, 1.5), gain=0.3)
+add(SFX, 21.5, arrive(mf(76), 2.5, 1.5), gain=0.25)
 add(SFX, 22.6, riser(W(23.15) - W(22.6)), gain=0.5)
 add(SFX, 23.15, thump(80, 38, 0.35, 1.2, 0.08), gain=0.6)
 add(SFX, 23.15, firework(2.6), gain=0.35)
-add(SFX, 23.5, bell(mf(86), 3.5, 2.2), gain=0.3)
-add(SFX, 27.4, bell(mf(93), 3.0, 1.8), gain=0.3)
-add(SFX, 27.45, pop(mf(81)), gain=0.28)
+add(SFX, 23.5, vibe(mf(86), 3.5, 2.2), gain=0.3)
+add(SFX, 27.4, kalimba(mf(93), 3.0, 1.8), gain=0.3)
+add(SFX, 27.45, tap(mf(81)), gain=0.28)
 # E: how do we know, SN 2019ehk in Messier 100
-add(SFX, 29.7, bell(mf(81), 2.5, 1.5), gain=0.3)
-add(SFX, 30.0, bell(mf(76), 2.5, 1.5), gain=0.25)
+add(SFX, 29.7, arrive(mf(81), 2.5, 1.5), gain=0.3)
+add(SFX, 30.0, arrive(mf(76), 2.5, 1.5), gain=0.25)
 add(NOISE, 30.9, hiss(W(43.0) - W(30.9)), gain=0.22)
-add(SFX, 31.6, pop(mf(81)), gain=0.3)
+add(SFX, 31.6, woodtick(mf(81)), gain=0.3)
 add(SFX, 32.6, riser(W(33.21) - W(32.6)), gain=0.5)
 add(SFX, 33.21, thump(80, 38, 0.35, 1.2, 0.08), gain=0.6)
 add(SFX, 33.21, firework(2.6), gain=0.35)
-add(SFX, 33.5, bell(mf(84), 3.5, 2.2), gain=0.3)
-add(SFX, 36.41, pop(mf(84)), gain=0.3)
+add(SFX, 33.5, vibe(mf(84), 3.5, 2.2), gain=0.3)
+add(SFX, 36.41, blip(mf(84)), gain=0.3)
 for k in range(3):
     add(SFX, 36.6 + 0.25 * k, pluck(mf([91, 93, 96][k]), dec=0.06, dur=0.3), pan=0.3 * (k - 1), gain=0.14)
-add(SFX, 39.71, bell(mf(88), 3.0, 1.8), gain=0.32)
-add(SFX, 39.76, pop(mf(84)), gain=0.3)
+add(SFX, 39.71, kalimba(mf(88), 3.0, 1.8), gain=0.32)
+add(SFX, 39.76, tap(mf(84)), gain=0.3)
 # F: new clouds, new stars, the Earth
 for tk, m in [(43.2, 93), (43.7, 86), (44.1, 89), (44.5, 93), (45.2, 98)]:
-    add(SFX, tk, bell(mf(m), 2.0, 1.0), pan=rng.uniform(-0.5, 0.5), gain=0.22)
+    add(SFX, tk, vibe(mf(m), 2.0, 1.0), pan=rng.uniform(-0.5, 0.5), gain=0.22)
 # G: a kilo of calcium, bones and teeth
 add(SFX, 47.0, thump(80, 40, 0.3, 1.0, 0.08), gain=0.45)
-add(SFX, 47.3, pop(mf(77)), gain=0.3)
-add(SFX, 49.6, pop(mf(81)), gain=0.3)
-add(SFX, 49.65, bell(mf(84), 2.5, 1.6), gain=0.28)
+add(SFX, 47.3, woodtick(mf(77)), gain=0.3)
+add(SFX, 49.6, blip(mf(81)), gain=0.3)
+add(SFX, 49.65, vibe(mf(84), 2.5, 1.6), gain=0.28)
 # H: heartbeat, calcium ions
 for k in range(4):
     add(SFX, 52.4 + 0.9 * k, heartbeat(), gain=0.5)
-add(SFX, 52.9, pop(mf(81)), gain=0.25)
+add(SFX, 52.9, tap(mf(81)), gain=0.25)
 for k in range(4):
     add(SFX, 53.0 + 0.6 * k, pluck(mf([86, 89, 93, 98][k]), dec=0.08, dur=0.4), gain=0.18)
 # I: back to the bone (loop), next episode
-add(SFX, 55.6, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 55.65, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 56.04, pop(mf(86)), gain=0.3)
-add(SFX, 56.1, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 55.6, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 55.65, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 56.04, woodtick(mf(86)), gain=0.3)
+add(SFX, 56.1, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

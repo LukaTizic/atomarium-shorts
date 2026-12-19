@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -345,13 +348,13 @@ def tick(f=2600, g=1.0):
 
 
 # A: Earth in a clock ring (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for k in range(9):
     add(SFX, 0.25 + 0.5 * k, tick(2600 if k % 2 else 2000), pan=0.2 if k % 2 else -0.2, gain=0.1)
-add(SFX, 2.7, bell(mf(81), 2.5, 1.6), gain=0.26)
+add(SFX, 2.7, chime(mf(81), 2.5, 1.6), gain=0.26)
 # B: an aging giant star, a neutron now and then
 add(SFX, 4.4, swell(0.6), gain=0.4)
-add(SFX, 4.7, bell(mf(69), 3.5, 2.5), gain=0.3)
+add(SFX, 4.7, arrive(mf(69), 3.5, 2.5), gain=0.3)
 for tk, m in [(6.0, 86), (7.2, 89), (8.4, 93)]:
     add(SFX, tk, pluck(mf(m), dec=0.12, dur=0.6), pan=0.3, gain=0.18)
 # C: the s-process climbs to lead
@@ -361,17 +364,17 @@ for s in range(1, 12):
     add(SFX, tc, pluck(mf(60 + 3 * s), dec=0.1, dur=0.5), pan=0.35 if s % 2 else -0.35, gain=0.2)
 add(SFX, 13.44, thump(90, 45, 0.25, 0.9, 0.06), gain=0.5)
 for k, m in enumerate([74, 78, 81, 86]):
-    add(SFX, 13.48 + 0.06 * k, bell(mf(m), 3.5, 2.2), gain=0.24)
-add(SFX, 13.97, pop(mf(81)), gain=0.28)
-add(SFX, 16.57, pop(mf(77)), gain=0.28)
-add(SFX, 16.6, bell(mf(84), 3.0, 1.8), gain=0.24)
+    add(SFX, 13.48 + 0.06 * k, vibe(mf(m), 3.5, 2.2), gain=0.24)
+add(SFX, 13.97, woodtick(mf(81)), gain=0.28)
+add(SFX, 16.57, blip(mf(77)), gain=0.28)
+add(SFX, 16.6, kalimba(mf(84), 3.0, 1.8), gain=0.24)
 # D: the dead end, lead to bismuth to polonium and back
 for tk in [21.25, 22.25, 24.25]:
-    add(SFX, tk, pop(mf(81)), gain=0.3)
+    add(SFX, tk, bubble(mf(81)), gain=0.3)
     add(SFX, tk + 0.02, pluck(mf(88), dec=0.08, dur=0.4), gain=0.14)
 add(SFX, 23.25, zap(), pan=-0.4, gain=0.4)
-add(SFX, 23.27, bell(mf(74), 2.5, 1.6), gain=0.26)
-add(SFX, 22.59, pop(mf(77)), gain=0.26)
+add(SFX, 23.27, impact_ring(mf(74), 2.5, 1.6), gain=0.26)
+add(SFX, 22.59, tap(mf(77)), gain=0.26)
 # E: uranium decays into lead, a clock
 for e in [25.49, 27.29, 29.09]:
     add(SFX, e, zap(), pan=0.4, gain=0.36)
@@ -386,30 +389,30 @@ for i in range(0, 40, 2):
     add(SFX, 30.81 + 1.8 + i * 0.09, pluck(mf(91 + (i % 5)), dec=0.04, dur=0.25), pan=0.3 * math.sin(i), gain=0.09)
 add(SFX, 35.71, thump(90, 45, 0.3, 1.0, 0.06), gain=0.5)
 for k, m in enumerate([74, 81, 86, 90]):
-    add(SFX, 35.75 + 0.06 * k, bell(mf(m), 4.0, 2.5), gain=0.24)
-add(SFX, 36.11, pop(mf(81)), gain=0.28)
-add(SFX, 31.41, pop(mf(77)), gain=0.25)
+    add(SFX, 35.75 + 0.06 * k, vibe(mf(m), 4.0, 2.5), gain=0.24)
+add(SFX, 36.11, woodtick(mf(81)), gain=0.28)
+add(SFX, 31.41, blip(mf(77)), gain=0.25)
 # G: lead dust everywhere, then a clean room
 add(NOISE, 39.3, hiss(W(43.95) - W(39.3)), gain=0.15)
-add(SFX, 40.05, pop(mf(76)), gain=0.25)
+add(SFX, 40.05, tap(mf(76)), gain=0.25)
 add(SFX, 43.6, whoosh(1.2, 600, 7000, 0.5), gain=0.4)
-add(SFX, 44.1, bell(mf(93), 3.0, 1.8), gain=0.3)
-add(SFX, 44.25, pop(mf(84)), gain=0.26)
+add(SFX, 44.1, chime(mf(93), 3.0, 1.8), gain=0.3)
+add(SFX, 44.25, woodtick(mf(84)), gain=0.26)
 # H: the culprit, leaded gasoline
 add(SFX, 46.5, thump(60, 30, 0.4, 1.2, 0.1), gain=0.5)
-add(SFX, 46.55, bell(mf(62), 3.0, 2.0), gain=0.26)
+add(SFX, 46.55, impact_ring(mf(62), 3.0, 2.0), gain=0.26)
 add(NOISE, 46.8, rumble(W(52.3) - W(46.8)), gain=0.35)
-add(SFX, 47.01, pop(mf(79)), gain=0.28)
-add(SFX, 47.21, pop(mf(74)), gain=0.24)
+add(SFX, 47.01, blip(mf(79)), gain=0.28)
+add(SFX, 47.21, tap(mf(74)), gain=0.24)
 # I: no country sells it for cars any more
 for tk, m in [(52.5, 86), (52.9, 90), (53.3, 93)]:
-    add(SFX, tk, bell(mf(m), 2.5, 1.5), pan=rng.uniform(-0.4, 0.4), gain=0.24)
-add(SFX, 53.14, pop(mf(84)), gain=0.26)
+    add(SFX, tk, vibe(mf(m), 2.5, 1.5), pan=rng.uniform(-0.4, 0.4), gain=0.24)
+add(SFX, 53.14, woodtick(mf(84)), gain=0.26)
 # J: back to the Earth (loop), next episode
-add(SFX, 56.5, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 56.55, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 56.97, pop(mf(86)), gain=0.3)
-add(SFX, 57.03, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 56.5, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 56.55, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 56.97, blip(mf(86)), gain=0.3)
+add(SFX, 57.03, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

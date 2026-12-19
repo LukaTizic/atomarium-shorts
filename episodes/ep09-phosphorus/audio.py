@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -340,67 +343,67 @@ def bloop(f):
 
 
 # A: DNA (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.4, 86, -0.4), (1.0, 89, 0.3), (1.7, 93, 0.5), (3.0, 88, -0.2)]:
     add(SFX, tk, pluck(mf(m), dec=0.1, dur=0.5), pan=p, gain=0.18)
-add(SFX, 2.8, bell(mf(81), 2.5, 1.6), gain=0.28)
+add(SFX, 2.8, chime(mf(81), 2.5, 1.6), gain=0.28)
 # B: the giant star
 add(SFX, 4.95, swell(0.6), gain=0.45)
 add(NOISE, 5.0, rumble(W(9.0) - W(5.0)), gain=0.45)
-add(SFX, 5.2, bell(mf(69), 3.5, 2.5), gain=0.32)
+add(SFX, 5.2, arrive(mf(69), 3.5, 2.5), gain=0.32)
 # C: the onion, burning shells, free neutrons
 add(SFX, 9.2, whoosh(1.8, 300, 5000, 0.5), gain=0.5)
 for k, t0 in enumerate([1.2, 1.5, 1.8, 2.4, 2.7]):
-    add(SFX, 8.75 + t0, pop(mf([69, 72, 76, 79, 83][k])), pan=0.5, gain=0.32)
+    add(SFX, 8.75 + t0, bubble(mf([69, 72, 76, 79, 83][k])), pan=0.5, gain=0.32)
 r5 = np.random.default_rng(9)
 for k in range(10):
     add(SFX, 12.5 + r5.uniform(0, 2.0), pluck(mf(r5.choice([91, 93, 96])), dec=0.05, dur=0.3), pan=r5.uniform(-0.6, 0.6), gain=0.12)
 # D: silicon swallows a neutron, beta decay to phosphorus
 add(SFX, 14.8, whoosh(W(16.2) - W(14.8), 600, 6000, 0.9), gain=0.4)
 add(SFX, 16.2, thump(90, 45, 0.25, 0.9, 0.06), gain=0.55)
-add(SFX, 16.22, bell(mf(79), 3.0, 1.8), gain=0.32)
+add(SFX, 16.22, impact_ring(mf(79), 3.0, 1.8), gain=0.32)
 add(SFX, 18.3, zap(), pan=0.5, gain=0.45)
-add(SFX, 18.32, bell(mf(86), 3.0, 1.8), gain=0.35)
-add(SFX, 18.35, pop(mf(81)), gain=0.3)
+add(SFX, 18.32, impact_ring(mf(86), 3.0, 1.8), gain=0.35)
+add(SFX, 18.35, woodtick(mf(81)), gain=0.3)
 # E: supernova
 add(SFX, 21.5, riser(W(22.38) - W(21.5)), gain=0.9)
 add(SFX, 22.38, boom(), gain=1.0)
 add(SFX, 22.38, firework(2.8), gain=0.6)
 add(SFX, 22.4, whoosh(2.8, 200, 7000, 0.12), gain=0.85)
 for k, m in enumerate([74, 81, 86]):
-    add(SFX, 22.8 + 0.05 * k, bell(mf(m), 4.0, 2.5), gain=0.3)
+    add(SFX, 22.8 + 0.05 * k, vibe(mf(m), 4.0, 2.5), gain=0.3)
 # F: rare
 add(SFX, 25.2, swell(0.8), gain=0.3)
-add(SFX, 25.9, bell(mf(93), 3.0, 1.8), gain=0.35)
-add(SFX, 26.7, pop(mf(79)), gain=0.3)
+add(SFX, 25.9, chime(mf(93), 3.0, 1.8), gain=0.35)
+add(SFX, 26.7, blip(mf(79)), gain=0.3)
 # G: how do we know, Cassiopeia A
-add(SFX, 29.95, bell(mf(81), 2.5, 1.5), gain=0.3)
-add(SFX, 30.25, bell(mf(76), 2.5, 1.5), gain=0.25)
+add(SFX, 29.95, arrive(mf(81), 2.5, 1.5), gain=0.3)
+add(SFX, 30.25, arrive(mf(76), 2.5, 1.5), gain=0.25)
 add(NOISE, 30.4, hiss(W(40.0) - W(30.4)), gain=0.22)
 add(SFX, 31.3, swell(0.6), gain=0.35)
-add(SFX, 31.3 + 1.4, pop(mf(81)), gain=0.3)
-add(SFX, 35.5, bell(mf(88), 3.0, 1.8), gain=0.32)
-add(SFX, 35.55, pop(mf(84)), gain=0.3)
+add(SFX, 31.3 + 1.4, tap(mf(81)), gain=0.3)
+add(SFX, 35.5, kalimba(mf(88), 3.0, 1.8), gain=0.32)
+add(SFX, 35.55, woodtick(mf(84)), gain=0.3)
 # H: new worlds
 for tk, m in [(40.2, 93), (40.7, 86), (41.1, 89), (41.5, 93), (42.2, 98)]:
-    add(SFX, tk, bell(mf(m), 2.0, 1.0), pan=rng.uniform(-0.5, 0.5), gain=0.22)
+    add(SFX, tk, vibe(mf(m), 2.0, 1.0), pan=rng.uniform(-0.5, 0.5), gain=0.22)
 # I: bones
 add(SFX, 44.2, thump(80, 40, 0.3, 1.0, 0.08), gain=0.45)
-add(SFX, 44.5, pop(mf(77)), gain=0.3)
-add(SFX, 47.5, pop(mf(81)), gain=0.3)
-add(SFX, 47.55, bell(mf(84), 2.5, 1.6), gain=0.28)
+add(SFX, 44.5, blip(mf(77)), gain=0.3)
+add(SFX, 47.5, tap(mf(81)), gain=0.3)
+add(SFX, 47.55, vibe(mf(84), 2.5, 1.6), gain=0.28)
 # J: DNA backbone
 add(SFX, 49.7, whoosh(1.4, 400, 5000, 0.5), gain=0.35)
-add(SFX, 50.4, bell(mf(86), 3.0, 1.8), gain=0.3)
+add(SFX, 50.4, kalimba(mf(86), 3.0, 1.8), gain=0.3)
 # K: ATP
 for k in range(4):
     add(SFX, 53.2 + k * 0.78, pluck(mf([86, 89, 93, 98][k]), dec=0.08, dur=0.4), gain=0.22)
-add(SFX, 54.4, bell(mf(91), 2.5, 1.5), gain=0.28)
+add(SFX, 54.4, arrive(mf(91), 2.5, 1.5), gain=0.28)
 # L: back to DNA (loop), next episode
-add(SFX, 57.1, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 57.15, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 57.6, pop(mf(86)), gain=0.3)
-add(SFX, 57.65, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 57.1, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 57.15, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 57.6, woodtick(mf(86)), gain=0.3)
+add(SFX, 57.65, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

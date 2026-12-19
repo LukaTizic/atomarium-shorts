@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -344,10 +347,10 @@ def tick(f=2600, g=1.0):
 
 
 # A: a catalytic converter (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.5, 93, -0.3), (1.3, 96, 0.3), (2.2, 91, 0.4), (3.4, 98, -0.2)]:
     add(SFX, tk, pluck(mf(m), dec=0.08, dur=0.4), pan=p, gain=0.13)
-add(SFX, 3.1, bell(mf(81), 2.5, 1.6), gain=0.26)
+add(SFX, 3.1, chime(mf(81), 2.5, 1.6), gain=0.26)
 # B: two neutron stars spiral in and collide (merge at 5.24 + 4.0)
 add(SFX, 5.4, chirp_sweep(W(9.24) - W(5.4), 55, 520, curve=6.0, ring=0.05), gain=0.42)
 add(SFX, 8.9, riser(W(9.24) - W(8.9)), gain=0.55)
@@ -355,39 +358,39 @@ add(SFX, 9.24, boom(), gain=1.0)
 add(SFX, 9.24, firework(2.6), gain=0.5)
 add(SFX, 9.26, whoosh(2.6, 200, 7000, 0.12), gain=0.75)
 for k, m in enumerate([74, 81, 86]):
-    add(SFX, 9.7 + 0.05 * k, bell(mf(m), 4.0, 2.5), gain=0.26)
+    add(SFX, 9.7 + 0.05 * k, vibe(mf(m), 4.0, 2.5), gain=0.26)
 # C: the twist; Earth melts, metal sinks to the core; a 4 m coat
-add(SFX, 13.3, bell(mf(81), 2.5, 1.5), gain=0.28)
-add(SFX, 13.6, bell(mf(76), 2.5, 1.5), gain=0.24)
-add(SFX, 13.87, pop(mf(79)), gain=0.24)
+add(SFX, 13.3, arrive(mf(81), 2.5, 1.5), gain=0.28)
+add(SFX, 13.6, arrive(mf(76), 2.5, 1.5), gain=0.24)
+add(SFX, 13.87, woodtick(mf(79)), gain=0.24)
 add(NOISE, 16.6, rumble(W(21.0) - W(16.6)), gain=0.35)
 add(SFX, 16.6, swell(0.8), gain=0.35)
 for k in range(12):
     add(SFX, 16.9 + 0.22 * k, pluck(mf(86 - 2 * k), dec=0.06, dur=0.3), pan=0.4 * math.sin(k), gain=0.1)
-add(SFX, 17.07, pop(mf(77)), gain=0.24)
+add(SFX, 17.07, blip(mf(77)), gain=0.24)
 add(SFX, 21.09, whoosh(0.9, 600, 6000, 0.5), gain=0.3)
-add(SFX, 21.3, bell(mf(88), 3.5, 2.2), gain=0.3)
-add(SFX, 21.3, pop(mf(84)), gain=0.26)
+add(SFX, 21.3, chime(mf(88), 3.5, 2.2), gain=0.3)
+add(SFX, 21.3, tap(mf(84)), gain=0.26)
 # D: a late shower of meteorites
 for i in range(9):
     t0 = 25.32 + 0.1 + 0.32 * i + 0.6
     add(SFX, t0 - 0.5, whoosh(0.55, 800, 6000, 0.85), pan=-0.5 + 0.12 * i, gain=0.18)
     add(SFX, t0, thump(80, 40, 0.15, 0.6, 0.05), pan=-0.5 + 0.12 * i, gain=0.25)
-add(SFX, 25.92, pop(mf(79)), gain=0.24)
+add(SFX, 25.92, woodtick(mf(79)), gain=0.24)
 # E: how we know: Isua tungsten
-add(SFX, 29.4, bell(mf(81), 2.5, 1.5), gain=0.28)
-add(SFX, 29.7, bell(mf(76), 2.5, 1.5), gain=0.24)
+add(SFX, 29.4, arrive(mf(81), 2.5, 1.5), gain=0.28)
+add(SFX, 29.7, arrive(mf(76), 2.5, 1.5), gain=0.24)
 add(SFX, 31.3, chirp_sweep(W(32.3) - W(31.3), 200, 900, curve=2.5, ring=0.1), gain=0.18)
-add(SFX, 32.3, pop(mf(86)), gain=0.28)
-add(SFX, 32.35, bell(mf(86), 3.0, 1.8), gain=0.26)
+add(SFX, 32.3, blip(mf(86)), gain=0.28)
+add(SFX, 32.35, kalimba(mf(86), 3.0, 1.8), gain=0.26)
 # F: 40 percent goes into cars
-add(SFX, 35.2, bell(mf(84), 3.0, 1.8), gain=0.28)
-add(SFX, 35.67, pop(mf(81)), gain=0.26)
+add(SFX, 35.2, arrive(mf(84), 3.0, 1.8), gain=0.28)
+add(SFX, 35.67, tap(mf(81)), gain=0.26)
 # G: back to the converter (loop), next episode
-add(SFX, 38.7, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 38.75, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 39.17, pop(mf(86)), gain=0.3)
-add(SFX, 39.23, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 38.7, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 38.75, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 39.17, woodtick(mf(86)), gain=0.3)
+add(SFX, 39.23, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

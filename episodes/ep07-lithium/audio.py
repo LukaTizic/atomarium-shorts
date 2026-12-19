@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -341,82 +344,82 @@ def bloop(f):
 
 
 # A: the phone (opening shot of the loop)
-add(SFX, 0.0, bell(mf(77), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(77), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.4, 89, -0.4), (1.0, 93, 0.3), (1.7, 86, 0.5), (3.0, 91, -0.2)]:
-    add(SFX, tk, pop(mf(m)), pan=p, gain=0.16)
-add(SFX, 2.7, bell(mf(84), 2.5, 1.6), gain=0.28)
+    add(SFX, tk, bubble(mf(m)), pan=p, gain=0.16)
+add(SFX, 2.7, chime(mf(84), 2.5, 1.6), gain=0.28)
 # B: Big Bang trace
 add(SFX, 4.6, swell(0.6), gain=0.45)
 add(SFX, 4.65, boom(), gain=0.3)
-add(SFX, 5.4, bell(mf(91), 2.5, 1.5), pan=0.2, gain=0.3)
+add(SFX, 5.4, kalimba(mf(91), 2.5, 1.5), pan=0.2, gain=0.3)
 # C: oldest stars, the lithium problem
 add(NOISE, 7.9, rumble(W(10.6) - W(7.9)), gain=0.4)
-add(SFX, 8.3, bell(mf(69), 3.0, 2.0), gain=0.3)
+add(SFX, 8.3, vibe(mf(69), 3.0, 2.0), gain=0.3)
 add(SFX, 7.84 + 3.0, chirp_sweep(W(11.64) - W(10.84), 200, 620, 0.8), gain=0.28)
-add(SFX, 7.84 + 3.8, pop(mf(81)), gain=0.3)
-add(SFX, 7.84 + 4.3, pop(mf(72)), gain=0.3)
-add(SFX, 7.84 + 4.7, bell(mf(88), 2.0, 1.2), gain=0.3)
+add(SFX, 7.84 + 3.8, woodtick(mf(81)), gain=0.3)
+add(SFX, 7.84 + 4.3, blip(mf(72)), gain=0.3)
+add(SFX, 7.84 + 4.7, kalimba(mf(88), 2.0, 1.2), gain=0.3)
 add(SFX, 7.84 + 7.0, denied(), gain=0.35)
-add(SFX, 7.84 + 7.05, bell(mf(80), 3.0, 2.0), gain=0.28)
+add(SFX, 7.84 + 7.05, vibe(mf(80), 3.0, 2.0), gain=0.28)
 # D: far more today
-add(SFX, 18.3, pop(mf(72)), pan=-0.3, gain=0.3)
+add(SFX, 18.3, tap(mf(72)), pan=-0.3, gain=0.3)
 add(SFX, 18.7, chirp_sweep(W(19.7) - W(18.7), 220, 700, 0.8), gain=0.3)
-add(SFX, 19.75, bell(mf(89), 2.5, 1.5), pan=0.3, gain=0.3)
+add(SFX, 19.75, kalimba(mf(89), 2.5, 1.5), pan=0.3, gain=0.3)
 # E: cosmic ray hits carbon
 add(SFX, 21.2, whoosh(W(22.67) - W(21.2) + 0.1, 800, 8000, 0.92), gain=0.6)
 add(SFX, 22.67, zap(), gain=0.5)
 add(SFX, 22.67, thump(90, 40, 0.25, 1.0, 0.06), gain=0.6)
 add(SFX, 22.7, firework(1.6), gain=0.3)
-add(SFX, 23.3, bell(mf(91), 2.5, 1.5), pan=-0.4, gain=0.32)
+add(SFX, 23.3, chime(mf(91), 2.5, 1.5), pan=-0.4, gain=0.32)
 # F: a nova
 add(SFX, 26.31, boom(), gain=0.4)
-add(SFX, 26.35, bell(mf(86), 3.0, 1.8), gain=0.32)
+add(SFX, 26.35, impact_ring(mf(86), 3.0, 1.8), gain=0.32)
 # G: the binary, gas stream, the flash
 add(NOISE, 28.2, hiss(W(33.5) - W(28.2)), gain=0.3)
-add(SFX, 28.5, bell(mf(76), 3.0, 2.0), gain=0.25)
+add(SFX, 28.5, arrive(mf(76), 3.0, 2.0), gain=0.25)
 add(SFX, 31.6, riser(W(33.52) - W(31.6)), gain=0.7)
 add(SFX, 33.52, boom(), gain=0.75)
 add(SFX, 33.52, firework(2.4), gain=0.5)
 add(SFX, 33.55, whoosh(2.2, 300, 7000, 0.12), gain=0.6)
 for k, m in enumerate([77, 84, 89]):
-    add(SFX, 33.7 + 0.05 * k, bell(mf(m), 3.5, 2.2), gain=0.28)
+    add(SFX, 33.7 + 0.05 * k, vibe(mf(m), 3.5, 2.2), gain=0.28)
 # H: helium-3 + helium-4 -> beryllium-7 -> lithium-7
 add(SFX, 34.75, whoosh(W(36.15) - W(34.75), 400, 5000, 0.9), gain=0.4)
 add(SFX, 36.15, thump(90, 45, 0.25, 0.9, 0.06), gain=0.55)
-add(SFX, 36.17, bell(mf(84), 3.0, 1.8), gain=0.35)
+add(SFX, 36.17, impact_ring(mf(84), 3.0, 1.8), gain=0.35)
 add(SFX, 36.6, whoosh(1.4, 500, 6000, 0.3), gain=0.35)
 add(SFX, 39.3, zap(), pan=0.3, gain=0.45)
-add(SFX, 39.32, bell(mf(91), 3.0, 1.8), gain=0.35)
-add(SFX, 39.35, pop(mf(79)), gain=0.3)
+add(SFX, 39.32, impact_ring(mf(91), 3.0, 1.8), gain=0.35)
+add(SFX, 39.35, woodtick(mf(79)), gain=0.3)
 # I: how do we know, the spectrum
-add(SFX, 41.8, bell(mf(81), 2.5, 1.5), gain=0.3)
-add(SFX, 42.1, bell(mf(76), 2.5, 1.5), gain=0.25)
+add(SFX, 41.8, arrive(mf(81), 2.5, 1.5), gain=0.3)
+add(SFX, 42.1, arrive(mf(76), 2.5, 1.5), gain=0.25)
 add(SFX, 41.71 + 1.4, chirp_sweep(W(44.91) - W(43.11), 300, 900, 1.2), gain=0.22)
-add(SFX, 41.71 + 3.05, pop(mf(86)), gain=0.4)
-add(SFX, 41.71 + 3.1, bell(mf(93), 2.5, 1.5), gain=0.3)
+add(SFX, 41.71 + 3.05, blip(mf(86)), gain=0.4)
+add(SFX, 41.71 + 3.1, vibe(mf(93), 2.5, 1.5), gain=0.3)
 # J: gone within months
 for k in range(6):
     add(SFX, 47.25 + 0.2 + k * 0.4, thock(), pan=-0.3 + 0.12 * k, gain=0.18)
 add(SFX, 47.25 + 1.6, zap(), gain=0.4)
-add(SFX, 47.25 + 1.62, bell(mf(89), 2.5, 1.5), gain=0.3)
+add(SFX, 47.25 + 1.62, impact_ring(mf(89), 2.5, 1.5), gain=0.3)
 # K: 50 novae a year
 r3 = np.random.default_rng(91)
 for k in range(14):
-    add(SFX, 50.53 + r3.uniform(0, 3.2), bell(mf(r3.choice([84, 88, 91, 93, 96])), 1.4, 0.7), pan=r3.uniform(-0.6, 0.6), gain=0.16)
+    add(SFX, 50.53 + r3.uniform(0, 3.2), vibe(mf(r3.choice([84, 88, 91, 93, 96])), 1.4, 0.7), pan=r3.uniform(-0.6, 0.6), gain=0.16)
 # L: the young Sun, Earth forms
 add(SFX, 53.9, whoosh(1.6, 300, 4000, 0.5), gain=0.4)
-add(SFX, 55.5, pop(mf(77)), gain=0.3)
-add(SFX, 55.55, bell(mf(84), 3.0, 1.8), gain=0.3)
+add(SFX, 55.5, tap(mf(77)), gain=0.3)
+add(SFX, 55.55, kalimba(mf(84), 3.0, 1.8), gain=0.3)
 # M: rocks, salt flats, the battery
 add(SFX, 58.1, thump(80, 40, 0.3, 1.0, 0.08), gain=0.4)
 for k in range(5):
-    add(SFX, 58.5 + k * 0.35, pop(mf([79, 83, 86, 89, 91][k])), pan=-0.5 + 0.25 * k, gain=0.16)
-add(SFX, 60.0, bell(mf(84), 2.5, 1.6), gain=0.3)
+    add(SFX, 58.5 + k * 0.35, bubble(mf([79, 83, 86, 89, 91][k])), pan=-0.5 + 0.25 * k, gain=0.16)
+add(SFX, 60.0, vibe(mf(84), 2.5, 1.6), gain=0.3)
 # N: back to the phone (loop), next episode
-add(SFX, 62.2, bell(mf(89), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 62.25, bell(mf(89), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 62.71, pop(mf(86)), gain=0.3)
-add(SFX, 62.76, bell(mf(81), 2.5, 1.6), gain=0.25)
+add(SFX, 62.2, marimba(mf(89), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 62.25, marimba(mf(89), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 62.71, woodtick(mf(86)), gain=0.3)
+add(SFX, 62.76, marimba(mf(81), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -344,53 +347,53 @@ def tick(f=2600, g=1.0):
 
 
 # A: Earth below a periodic-table row with a ghost gap (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.5, 86, -0.4), (1.3, 89, 0.3), (2.1, 84, 0.4)]:
     add(SFX, tk, pluck(mf(m), dec=0.1, dur=0.5), pan=p, gain=0.15)
-add(SFX, 2.7, bell(mf(81), 2.5, 1.6), gain=0.26)
+add(SFX, 2.7, chime(mf(81), 2.5, 1.6), gain=0.26)
 # B: technetium-98 decays; Earth's supply long gone
 for b in [0.9, 2.7, 4.5, 6.6, 8.4]:
     add(SFX, 5.07 + b, zap(), pan=0.4, gain=0.3)
-add(SFX, 6.27, pop(mf(81)), gain=0.26)
+add(SFX, 6.27, woodtick(mf(81)), gain=0.26)
 for k in range(20):
     add(SFX, 5.07 + 6.35 + 0.2 + k * 0.12, pluck(mf(81 - k), dec=0.06, dur=0.3), pan=-0.4 + 0.04 * k, gain=0.1)
-add(SFX, 11.52, pop(mf(74)), gain=0.26)
+add(SFX, 11.52, blip(mf(74)), gain=0.26)
 # C: Merrill 1952, technetium lines in a giant star
-add(SFX, 14.9, bell(mf(81), 2.5, 1.5), gain=0.3)
-add(SFX, 15.2, bell(mf(76), 2.5, 1.5), gain=0.25)
-add(SFX, 15.9, pop(mf(79)), gain=0.26)
+add(SFX, 14.9, arrive(mf(81), 2.5, 1.5), gain=0.3)
+add(SFX, 15.2, arrive(mf(76), 2.5, 1.5), gain=0.25)
+add(SFX, 15.9, tap(mf(79)), gain=0.26)
 add(SFX, 16.5, riser(W(16.9) - W(16.5)), gain=0.4)
-add(SFX, 16.9, bell(mf(91), 3.0, 1.8), gain=0.3)
+add(SFX, 16.9, chime(mf(91), 3.0, 1.8), gain=0.3)
 add(SFX, 19.1, swell(0.6), gain=0.35)
-add(SFX, 19.18, pop(mf(84)), gain=0.26)
+add(SFX, 19.18, woodtick(mf(84)), gain=0.26)
 # D: one neutron at a time, Mo-98 to Tc-99
 add(SFX, 22.8, whoosh(W(23.5) - W(22.8) + 0.1, 600, 6000, 0.9), gain=0.36)
 add(SFX, 23.5, thump(90, 45, 0.22, 0.8, 0.06), gain=0.45)
-add(SFX, 23.52, bell(mf(79), 3.0, 1.8), gain=0.28)
+add(SFX, 23.52, impact_ring(mf(79), 3.0, 1.8), gain=0.28)
 add(SFX, 24.4, zap(), pan=-0.4, gain=0.4)
-add(SFX, 24.42, bell(mf(86), 3.0, 1.8), gain=0.3)
-add(SFX, 25.2, pop(mf(81)), gain=0.28)
+add(SFX, 24.42, impact_ring(mf(86), 3.0, 1.8), gain=0.3)
+add(SFX, 25.2, blip(mf(81)), gain=0.28)
 for k, m in enumerate([74, 81, 86]):
-    add(SFX, 25.25 + 0.06 * k, bell(mf(m), 3.5, 2.2), gain=0.22)
+    add(SFX, 25.25 + 0.06 * k, vibe(mf(m), 3.5, 2.2), gain=0.22)
 # E: the cyclotron and the molybdenum foil
 add(NOISE, 28.4, hiss(W(36.2) - W(28.4)), gain=0.14)
 for k in range(4):
     t0 = 28.35 + 2.0 * k
     add(SFX, t0, chirp_sweep(W(t0 + 1.84) - W(t0), 120, 900, curve=2.0, ring=0.05), gain=0.18)
-    add(SFX, t0 + 1.86, pop(mf(88)), gain=0.22)
-add(SFX, 28.95, pop(mf(81)), gain=0.26)
-add(SFX, 31.65, pop(mf(77)), gain=0.26)
-add(SFX, 31.7, bell(mf(84), 3.0, 1.8), gain=0.26)
+    add(SFX, t0 + 1.86, bubble(mf(88)), gain=0.22)
+add(SFX, 28.95, tap(mf(81)), gain=0.26)
+add(SFX, 31.65, woodtick(mf(77)), gain=0.26)
+add(SFX, 31.7, kalimba(mf(84), 3.0, 1.8), gain=0.26)
 # F: technetium-99m in medicine
-add(SFX, 36.4, bell(mf(86), 3.0, 1.8), gain=0.28)
+add(SFX, 36.4, arrive(mf(86), 3.0, 1.8), gain=0.28)
 for k in range(8):
     add(SFX, 36.6 + 0.45 * k, pluck(mf(93 + (k % 3) * 2), dec=0.05, dur=0.3), pan=0.3 * math.sin(k), gain=0.1)
-add(SFX, 37.2, pop(mf(81)), gain=0.28)
+add(SFX, 37.2, blip(mf(81)), gain=0.28)
 # G: back to the Earth (loop), next episode
-add(SFX, 41.0, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 41.05, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 41.49, pop(mf(86)), gain=0.3)
-add(SFX, 41.55, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 41.0, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 41.05, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 41.49, tap(mf(86)), gain=0.3)
+add(SFX, 41.55, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

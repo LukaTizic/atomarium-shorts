@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -344,52 +347,52 @@ def tick(f=2600, g=1.0):
 
 
 # A: a chlorophyll molecule turning (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.5, 93, -0.4), (1.3, 96, 0.3), (3.0, 91, 0.4), (3.9, 98, -0.2)]:
     add(SFX, tk, pluck(mf(m), dec=0.08, dur=0.4), pan=p, gain=0.13)
-add(SFX, 2.24, pop(mf(81)), gain=0.22)
-add(SFX, 2.3, bell(mf(81), 2.5, 1.6), gain=0.26)
+add(SFX, 2.24, woodtick(mf(81)), gain=0.22)
+add(SFX, 2.3, chime(mf(81), 2.5, 1.6), gain=0.26)
 # B: inside a giant star, the core heats past a billion degrees
 add(NOISE, 4.9, rumble(W(10.4) - W(4.9)), gain=0.32)
-add(SFX, 4.75, bell(mf(69), 3.5, 2.5), gain=0.28)
-add(SFX, 5.7, pop(mf(77)), gain=0.24)
+add(SFX, 4.75, chime(mf(69), 3.5, 2.5), gain=0.28)
+add(SFX, 5.7, blip(mf(77)), gain=0.24)
 add(SFX, 9.6, riser(W(10.48) - W(9.6)), gain=0.4)
 # C: a gamma ray breaks neon, the helium builds magnesium
 add(SFX, 10.88, whoosh(W(11.68) - W(10.88) + 0.1, 1500, 8000, 0.9), pan=-0.4, gain=0.3)
-add(SFX, 11.0, pop(mf(77)), gain=0.16)
+add(SFX, 11.0, tap(mf(77)), gain=0.16)
 add(SFX, 11.68, thump(110, 50, 0.2, 0.8, 0.05), gain=0.5)
 add(SFX, 11.7, zap(), pan=-0.4, gain=0.3)
-add(SFX, 11.72, bell(mf(84), 2.5, 1.6), pan=-0.3, gain=0.22)
+add(SFX, 11.72, impact_ring(mf(84), 2.5, 1.6), pan=-0.3, gain=0.22)
 add(SFX, 11.8, whoosh(W(15.49) - W(11.8), 400, 4000, 0.85), gain=0.15)
 add(SFX, 15.49, thump(90, 45, 0.28, 1.0, 0.06), gain=0.55)
-add(SFX, 15.51, bell(mf(81), 3.5, 2.2), pan=0.3, gain=0.3)
+add(SFX, 15.51, impact_ring(mf(81), 3.5, 2.2), pan=0.3, gain=0.3)
 for k in range(7):
-    add(SFX, 15.6 + 0.06 * k, pop(mf(74 + 2 * k)), gain=0.12)
+    add(SFX, 15.6 + 0.06 * k, bubble(mf(74 + 2 * k)), gain=0.12)
 # D: the galaxy glows in aluminum-26 gamma rays, which turns into magnesium
 add(SFX, 18.3, swell(0.5), gain=0.22)
-add(SFX, 18.6, bell(mf(76), 3.0, 2.0), gain=0.26)
+add(SFX, 18.6, arrive(mf(76), 3.0, 2.0), gain=0.26)
 for k, m in enumerate([81, 86, 88, 93, 91]):
-    add(SFX, 19.1 + 0.3 * k, bell(mf(m), 2.5, 1.5), pan=-0.4 if k % 2 else 0.4, gain=0.12)
-add(SFX, 19.5, pop(mf(79)), gain=0.22)
+    add(SFX, 19.1 + 0.3 * k, vibe(mf(m), 2.5, 1.5), pan=-0.4 if k % 2 else 0.4, gain=0.12)
+add(SFX, 19.5, woodtick(mf(79)), gain=0.22)
 for ct in sorted(rng.uniform(21.0, 25.6, 9)):
     add(NOISE, float(ct), geiger(), pan=float(rng.uniform(-0.5, 0.5)), gain=0.12)
-add(SFX, 26.05, bell(mf(86), 3.0, 2.0), gain=0.26)
+add(SFX, 26.05, kalimba(mf(86), 3.0, 2.0), gain=0.26)
 for k, m in enumerate([93, 91, 88, 86, 84, 81]):
     add(SFX, 26.2 + 0.35 * k, pluck(mf(m), dec=0.12, dur=0.6), pan=-0.4 + 0.16 * k, gain=0.12)
-add(SFX, 26.62, pop(mf(81)), gain=0.22)
-add(SFX, 27.55, pop(mf(84)), gain=0.24)
-add(SFX, 27.6, bell(mf(74), 3.0, 2.0), gain=0.2)
+add(SFX, 26.62, blip(mf(81)), gain=0.22)
+add(SFX, 27.55, tap(mf(84)), gain=0.24)
+add(SFX, 27.6, vibe(mf(74), 3.0, 2.0), gain=0.2)
 # E: back on Earth, chlorophyll catching sunlight
 add(SFX, 31.1, swell(0.6), gain=0.25)
 for k in range(6):
     add(SFX, 32.5 + 0.45 * k, pluck(mf(91 + (k % 3) * 2), dec=0.1, dur=0.5), pan=0.4 if k % 2 else -0.4, gain=0.1)
-add(SFX, 32.86, pop(mf(79)), gain=0.24)
-add(SFX, 33.0, bell(mf(86), 2.5, 1.6), gain=0.2)
+add(SFX, 32.86, woodtick(mf(79)), gain=0.24)
+add(SFX, 33.0, kalimba(mf(86), 2.5, 1.6), gain=0.2)
 # H: back to the opening shot (loop), next episode
-add(SFX, 37.4, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 37.45, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 37.95, pop(mf(86)), gain=0.3)
-add(SFX, 38.0, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 37.4, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 37.45, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 37.95, blip(mf(86)), gain=0.3)
+add(SFX, 38.0, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

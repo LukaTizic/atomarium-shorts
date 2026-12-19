@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -341,29 +344,29 @@ def bloop(f):
 
 
 # A: the chip (opening shot of the loop)
-add(SFX, 0.0, bell(mf(81), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(81), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.5, 88, -0.4), (1.1, 93, 0.3), (1.8, 86, 0.5), (3.1, 91, -0.2)]:
     add(SFX, tk, pluck(mf(m), dec=0.08, dur=0.4), pan=p, gain=0.2)
-add(SFX, 2.6, bell(mf(88), 2.5, 1.6), gain=0.28)
+add(SFX, 2.6, chime(mf(88), 2.5, 1.6), gain=0.28)
 # B: the giant star
 add(SFX, 4.5, swell(0.6), gain=0.45)
 add(NOISE, 4.6, rumble(W(8.2) - W(4.6)), gain=0.45)
-add(SFX, 4.8, bell(mf(69), 3.5, 2.5), gain=0.32)
-add(SFX, 5.8, pop(mf(86)), pan=-0.6, gain=0.22)
+add(SFX, 4.8, arrive(mf(69), 3.5, 2.5), gain=0.32)
+add(SFX, 5.8, woodtick(mf(86)), pan=-0.6, gain=0.22)
 # C: the onion, layers named, oxygen burning starts
 add(SFX, 8.3, whoosh(1.8, 300, 5000, 0.5), gain=0.5)
 for k, t0 in enumerate([1.6, 2.0, 2.4, 2.8]):
-    add(SFX, 7.89 + t0, pop(mf([69, 72, 76, 79][k])), pan=0.5, gain=0.35)
+    add(SFX, 7.89 + t0, bubble(mf([69, 72, 76, 79][k])), pan=0.5, gain=0.35)
 add(SFX, 12.41 + 0.2, riser(W(14.9) - W(12.61)), gain=0.5)
 add(SFX, 14.9, thump(70, 36, 0.4, 1.4, 0.1), gain=0.6)
-add(SFX, 14.95, bell(mf(83), 3.5, 2.2), gain=0.35)
+add(SFX, 14.95, impact_ring(mf(83), 3.5, 2.2), gain=0.35)
 # D: oxygen + oxygen -> silicon + helium
 add(SFX, 15.9, whoosh(W(18.08) - W(15.9), 400, 5000, 0.9), gain=0.45)
 add(SFX, 18.08, thump(90, 40, 0.3, 1.0, 0.06), gain=0.65)
 add(SFX, 18.1, firework(1.6), gain=0.3)
-add(SFX, 18.12, bell(mf(81), 3.0, 1.8), gain=0.35)
+add(SFX, 18.12, impact_ring(mf(81), 3.0, 1.8), gain=0.35)
 add(SFX, 18.6, zap(), pan=0.5, gain=0.35)
-add(SFX, 19.4, bell(mf(88), 2.5, 1.5), pan=0.4, gain=0.28)
+add(SFX, 19.4, kalimba(mf(88), 2.5, 1.5), pan=0.4, gain=0.28)
 # E: months to years
 for k in range(5):
     add(SFX, 22.6 + k * 0.45, thock(), pan=-0.3 + 0.15 * k, gain=0.18)
@@ -375,46 +378,46 @@ add(SFX, 26.5, boom(), gain=1.0)
 add(SFX, 26.5, firework(2.8), gain=0.6)
 add(SFX, 26.52, whoosh(2.8, 200, 7000, 0.12), gain=0.85)
 for k, m in enumerate([76, 83, 88]):
-    add(SFX, 26.9 + 0.05 * k, bell(mf(m), 4.0, 2.5), gain=0.3)
+    add(SFX, 26.9 + 0.05 * k, vibe(mf(m), 4.0, 2.5), gain=0.3)
 # G: white dwarf
 add(SFX, 30.23, boom(), gain=0.6)
 add(SFX, 30.23, firework(2.0), gain=0.4)
-add(SFX, 30.3, bell(mf(91), 3.0, 1.8), gain=0.3)
+add(SFX, 30.3, impact_ring(mf(91), 3.0, 1.8), gain=0.3)
 # H: how do we know, Cassiopeia A
-add(SFX, 32.0, bell(mf(81), 2.5, 1.5), gain=0.3)
-add(SFX, 32.3, bell(mf(76), 2.5, 1.5), gain=0.25)
+add(SFX, 32.0, arrive(mf(81), 2.5, 1.5), gain=0.3)
+add(SFX, 32.3, arrive(mf(76), 2.5, 1.5), gain=0.25)
 add(NOISE, 32.4, hiss(W(41.6) - W(32.4)), gain=0.25)
 add(SFX, 33.3, swell(0.6), gain=0.35)
-add(SFX, 33.6, pop(mf(81)), pan=-0.2, gain=0.3)
-add(SFX, 34.4, pop(mf(84)), pan=0.2, gain=0.3)
+add(SFX, 33.6, blip(mf(81)), pan=-0.2, gain=0.3)
+add(SFX, 34.4, tap(mf(84)), pan=0.2, gain=0.3)
 add(SFX, 37.8, whoosh(2.0, 500, 7000, 0.3), pan=-0.5, gain=0.45)
-add(SFX, 38.2, bell(mf(88), 3.0, 1.8), pan=-0.4, gain=0.3)
+add(SFX, 38.2, chime(mf(88), 3.0, 1.8), pan=-0.4, gain=0.3)
 # I: new worlds
 for tk, m in [(42.0, 93), (42.5, 86), (42.9, 89), (43.3, 93), (44.0, 98)]:
-    add(SFX, tk, bell(mf(m), 2.0, 1.0), pan=rng.uniform(-0.5, 0.5), gain=0.22)
+    add(SFX, tk, vibe(mf(m), 2.0, 1.0), pan=rng.uniform(-0.5, 0.5), gain=0.22)
 # J: Earth's crust
 add(SFX, 45.9, whoosh(1.4, 300, 4000, 0.5), gain=0.45)
-add(SFX, 46.6, pop(mf(77)), gain=0.35)
-add(SFX, 46.65, bell(mf(84), 3.0, 1.8), gain=0.3)
+add(SFX, 46.6, woodtick(mf(77)), gain=0.35)
+add(SFX, 46.65, vibe(mf(84), 3.0, 1.8), gain=0.3)
 # K: sand and quartz
 r4 = np.random.default_rng(14)
 for k in range(18):
     add(SFX, 50.0 + r4.uniform(0, 1.0), pluck(mf(r4.choice([96, 98, 100, 103])), dec=0.03, dur=0.2), pan=r4.uniform(-0.6, 0.6), gain=0.12)
-add(SFX, 51.0, bell(mf(93), 3.0, 1.8), gain=0.35)
-add(SFX, 51.05, bell(mf(88), 3.0, 1.8), gain=0.25)
+add(SFX, 51.0, arrive(mf(93), 3.0, 1.8), gain=0.35)
+add(SFX, 51.05, arrive(mf(88), 3.0, 1.8), gain=0.25)
 # L: melting and growing the crystal
 add(NOISE, 53.2, rumble(W(57.2) - W(53.2)), gain=0.35)
 add(SFX, 53.6, chirp_sweep(W(56.7) - W(53.6), 120, 360, 0.6), gain=0.18)
-add(SFX, 56.7, bell(mf(81), 3.0, 1.8), gain=0.3)
+add(SFX, 56.7, kalimba(mf(81), 3.0, 1.8), gain=0.3)
 # M: wafer and chips
 add(SFX, 57.0, thump(80, 40, 0.3, 1.0, 0.08), gain=0.4)
-add(SFX, 58.4, pop(mf(86)), gain=0.35)
-add(SFX, 58.45, bell(mf(91), 2.5, 1.5), gain=0.3)
+add(SFX, 58.4, blip(mf(86)), gain=0.35)
+add(SFX, 58.45, vibe(mf(91), 2.5, 1.5), gain=0.3)
 # N: back to the chip (loop), next episode
-add(SFX, 60.1, bell(mf(88), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 60.15, bell(mf(88), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 60.6, pop(mf(86)), gain=0.3)
-add(SFX, 60.65, bell(mf(81), 2.5, 1.6), gain=0.25)
+add(SFX, 60.1, marimba(mf(88), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 60.15, marimba(mf(88), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 60.6, tap(mf(86)), gain=0.3)
+add(SFX, 60.65, marimba(mf(81), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

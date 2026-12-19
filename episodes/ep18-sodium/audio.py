@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -344,55 +347,55 @@ def tick(f=2600, g=1.0):
 
 
 # A: a salt crystal turning (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.5, 93, -0.4), (1.3, 96, 0.3), (2.1, 91, 0.4), (3.4, 98, -0.2)]:
     add(SFX, tk, pluck(mf(m), dec=0.08, dur=0.4), pan=p, gain=0.13)
-add(SFX, 3.0, bell(mf(81), 2.5, 1.6), gain=0.26)
+add(SFX, 3.0, chime(mf(81), 2.5, 1.6), gain=0.26)
 # B: the core starts fusing carbon
 add(NOISE, 5.3, rumble(W(9.4) - W(5.3)), gain=0.32)
-add(SFX, 5.2, bell(mf(69), 3.5, 2.5), gain=0.28)
-add(SFX, 6.15, pop(mf(77)), gain=0.24)
+add(SFX, 5.2, arrive(mf(69), 3.5, 2.5), gain=0.28)
+add(SFX, 6.15, woodtick(mf(77)), gain=0.24)
 add(SFX, 8.6, riser(W(9.49) - W(8.6)), gain=0.4)
 # C: carbon + carbon -> sodium + proton
 add(SFX, 9.49, whoosh(W(10.89) - W(9.49) + 0.1, 500, 6000, 0.9), pan=-0.4, gain=0.3)
 add(SFX, 9.49, whoosh(W(10.89) - W(9.49) + 0.1, 500, 6000, 0.9), pan=0.4, gain=0.3)
 add(SFX, 10.89, thump(90, 45, 0.28, 1.0, 0.06), gain=0.55)
-add(SFX, 10.91, bell(mf(81), 3.5, 2.2), gain=0.3)
+add(SFX, 10.91, impact_ring(mf(81), 3.5, 2.2), gain=0.3)
 add(SFX, 10.95, zap(), pan=0.5, gain=0.3)
 for k in range(7):
-    add(SFX, 11.09 + 0.06 * k, pop(mf(74 + 2 * k)), gain=0.12)
-add(SFX, 11.69, pop(mf(84)), gain=0.24)
+    add(SFX, 11.09 + 0.06 * k, bubble(mf(74 + 2 * k)), gain=0.12)
+add(SFX, 11.69, blip(mf(84)), gain=0.24)
 # D: the supernova
 add(SFX, 14.2, riser(W(14.74) - W(14.2)), gain=0.8)
 add(SFX, 14.74, boom(), gain=1.0)
 add(SFX, 14.74, firework(2.6), gain=0.55)
 add(SFX, 14.77, whoosh(2.6, 200, 7000, 0.12), gain=0.8)
 # E: Kirchhoff and Bunsen: salt in a flame, sodium in sunlight
-add(SFX, 17.8, bell(mf(81), 2.5, 1.5), gain=0.28)
-add(SFX, 18.1, bell(mf(76), 2.5, 1.5), gain=0.24)
-add(SFX, 18.53, pop(mf(79)), gain=0.24)
+add(SFX, 17.8, arrive(mf(81), 2.5, 1.5), gain=0.28)
+add(SFX, 18.1, arrive(mf(76), 2.5, 1.5), gain=0.24)
+add(SFX, 18.53, tap(mf(79)), gain=0.24)
 add(SFX, 19.33, swell(0.6), gain=0.3)
-add(SFX, 19.5, bell(mf(88), 3.0, 1.8), gain=0.28)
+add(SFX, 19.5, chime(mf(88), 3.0, 1.8), gain=0.28)
 add(SFX, 23.63, swell(0.5), gain=0.25)
-add(SFX, 24.73, pop(mf(86)), gain=0.28)
+add(SFX, 24.73, woodtick(mf(86)), gain=0.28)
 for k, m in enumerate([74, 81, 86]):
-    add(SFX, 24.78 + 0.06 * k, bell(mf(m), 3.5, 2.2), gain=0.22)
-add(SFX, 28.62, pop(mf(84)), gain=0.24)
-add(SFX, 28.7, bell(mf(91), 3.0, 1.8), gain=0.24)
+    add(SFX, 24.78 + 0.06 * k, vibe(mf(m), 3.5, 2.2), gain=0.22)
+add(SFX, 28.62, blip(mf(84)), gain=0.24)
+add(SFX, 28.7, kalimba(mf(91), 3.0, 1.8), gain=0.24)
 # F: the oceans
 add(SFX, 31.4, swell(1.0), gain=0.25)
-add(SFX, 31.94, pop(mf(79)), gain=0.24)
+add(SFX, 31.94, tap(mf(79)), gain=0.24)
 for k in range(4):
     add(SFX, 32.4 + 0.6 * k, bloop(mf(72 + 3 * k)), gain=0.14)
 # G: a nerve signal
 for k in range(4):
     add(SFX, 35.9 + 0.75 * k, pluck(mf(86 + (k % 2) * 3), dec=0.06, dur=0.3), pan=-0.4 + 0.25 * k, gain=0.16)
-add(SFX, 36.54, pop(mf(81)), gain=0.24)
+add(SFX, 36.54, woodtick(mf(81)), gain=0.24)
 # H: back to the salt crystal (loop), next episode
-add(SFX, 39.15, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 39.2, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 39.61, pop(mf(86)), gain=0.3)
-add(SFX, 39.67, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 39.15, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 39.2, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 39.61, blip(mf(86)), gain=0.3)
+add(SFX, 39.67, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

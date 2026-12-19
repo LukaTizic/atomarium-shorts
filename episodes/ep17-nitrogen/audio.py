@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -344,15 +347,15 @@ def tick(f=2600, g=1.0):
 
 
 # A: air molecules drifting (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.6, 86, -0.4), (1.5, 89, 0.3), (2.4, 84, 0.4), (3.6, 91, -0.2)]:
     add(SFX, tk, pluck(mf(m), dec=0.1, dur=0.5), pan=p, gain=0.13)
-add(SFX, 3.2, bell(mf(81), 2.5, 1.6), gain=0.26)
+add(SFX, 3.2, chime(mf(81), 2.5, 1.6), gain=0.26)
 add(SFX, 0.3, swell(1.6), gain=0.18)
 # B: a star heavier than the Sun
 add(SFX, 5.5, swell(0.6), gain=0.4)
-add(SFX, 5.7, bell(mf(69), 3.5, 2.5), gain=0.3)
-add(SFX, 6.75, pop(mf(77)), gain=0.24)
+add(SFX, 5.7, arrive(mf(69), 3.5, 2.5), gain=0.3)
+add(SFX, 6.75, woodtick(mf(77)), gain=0.24)
 # C: the CNO cycle, then the bottleneck at nitrogen-14
 step = 0.55
 t0 = 9.4 + 0.6
@@ -361,40 +364,40 @@ for k in range(9):
     if tk > 9.4 + 5.61:
         break
     add(SFX, tk, pluck(mf([74, 79, 76, 81, 84, 78][k % 6]), dec=0.1, dur=0.4), pan=0.4 * math.sin(k), gain=0.16)
-add(SFX, 9.8, pop(mf(79)), gain=0.24)
+add(SFX, 9.8, blip(mf(79)), gain=0.24)
 add(SFX, 15.01, thump(70, 38, 0.3, 1.0, 0.08), gain=0.4)
 for k in range(9):
-    add(SFX, 15.41 + 0.42 * k, pop(mf(72 + k)), gain=0.12)
-add(SFX, 15.11, pop(mf(84)), gain=0.24)
-add(SFX, 16.0, bell(mf(86), 3.0, 1.8), gain=0.26)
+    add(SFX, 15.41 + 0.42 * k, bubble(mf(72 + k)), gain=0.12)
+add(SFX, 15.11, tap(mf(84)), gain=0.24)
+add(SFX, 16.0, chime(mf(86), 3.0, 1.8), gain=0.26)
 # D: an aging giant puffs out shells
 for k in range(3):
     add(SFX, 19.98 + 0.4 + 1.2 * k, whoosh(1.0, 300, 4000, 0.3), pan=-0.3 + 0.3 * k, gain=0.25)
-add(SFX, 20.58, pop(mf(81)), gain=0.24)
+add(SFX, 20.58, woodtick(mf(81)), gain=0.24)
 # E: Borexino catches CNO neutrinos; 1 percent of the Sun's energy
-add(SFX, 23.3, bell(mf(81), 2.5, 1.5), gain=0.28)
-add(SFX, 23.6, bell(mf(76), 2.5, 1.5), gain=0.24)
+add(SFX, 23.3, arrive(mf(81), 2.5, 1.5), gain=0.28)
+add(SFX, 23.6, arrive(mf(76), 2.5, 1.5), gain=0.24)
 add(NOISE, 24.0, hiss(W(30.6) - W(24.0)), gain=0.14)
 for f in [1.4, 3.1, 4.9, 6.4]:
     add(SFX, 23.26 + f, pluck(mf(96), dec=0.05, dur=0.3), gain=0.2)
-    add(SFX, 23.26 + f, bell(mf(91), 1.5, 0.8), gain=0.16)
-add(SFX, 24.26, pop(mf(79)), gain=0.24)
+    add(SFX, 23.26 + f, vibe(mf(91), 1.5, 0.8), gain=0.16)
+add(SFX, 24.26, blip(mf(79)), gain=0.24)
 add(SFX, 30.69, chirp_sweep(W(31.29) - W(30.69), 200, 900, curve=2.5, ring=0.1), gain=0.16)
-add(SFX, 31.3, pop(mf(86)), gain=0.26)
-add(SFX, 31.35, bell(mf(86), 3.0, 1.8), gain=0.24)
+add(SFX, 31.3, tap(mf(86)), gain=0.26)
+add(SFX, 31.35, kalimba(mf(86), 3.0, 1.8), gain=0.24)
 # F: 78 percent of the air
 add(SFX, 34.2, chirp_sweep(W(35.4) - W(34.2), 150, 800, curve=2.0, ring=0.1), gain=0.16)
-add(SFX, 35.4, pop(mf(81)), gain=0.28)
+add(SFX, 35.4, woodtick(mf(81)), gain=0.28)
 for k, m in enumerate([74, 81, 86]):
-    add(SFX, 35.45 + 0.06 * k, bell(mf(m), 3.5, 2.2), gain=0.22)
+    add(SFX, 35.45 + 0.06 * k, vibe(mf(m), 3.5, 2.2), gain=0.22)
 # G: in every protein and in DNA
-add(SFX, 37.5, bell(mf(84), 3.0, 1.8), gain=0.26)
-add(SFX, 38.02, pop(mf(81)), gain=0.26)
+add(SFX, 37.5, arrive(mf(84), 3.0, 1.8), gain=0.26)
+add(SFX, 38.02, blip(mf(81)), gain=0.26)
 # H: back to the air (loop), next episode
-add(SFX, 40.95, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 41.0, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 41.41, pop(mf(86)), gain=0.3)
-add(SFX, 41.47, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 40.95, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 41.0, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 41.41, tap(mf(86)), gain=0.3)
+add(SFX, 41.47, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

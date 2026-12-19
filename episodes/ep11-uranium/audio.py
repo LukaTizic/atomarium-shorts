@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -340,16 +343,16 @@ def bloop(f):
 
 
 # A: Earth cut open, uranium flickering (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.4, 86, -0.4), (1.0, 89, 0.3), (1.7, 93, 0.5), (3.0, 88, -0.2)]:
     add(SFX, tk, pluck(mf(m), dec=0.1, dur=0.5), pan=p, gain=0.16)
-add(SFX, 2.8, bell(mf(81), 2.5, 1.6), gain=0.26)
+add(SFX, 2.8, chime(mf(81), 2.5, 1.6), gain=0.26)
 rg = np.random.default_rng(11)
 for tk in np.sort(rg.uniform(0.3, 4.6, 10)):
     add(NOISE, float(tk), geiger(), pan=float(rg.uniform(-0.5, 0.5)), gain=0.3)
 # B: a normal star can't do it
 add(SFX, 4.8, swell(0.6), gain=0.4)
-add(SFX, 5.0, bell(mf(69), 3.5, 2.5), gain=0.3)
+add(SFX, 5.0, arrive(mf(69), 3.5, 2.5), gain=0.3)
 add(SFX, 6.1, denied(), gain=0.3)
 add(SFX, 7.0, whoosh(1.2, 400, 6000, 0.6), gain=0.35)
 # C: two neutron stars spiral in and collide
@@ -359,36 +362,36 @@ add(SFX, 12.34, boom(), gain=1.0)
 add(SFX, 12.34, firework(2.8), gain=0.55)
 add(SFX, 12.36, whoosh(2.8, 200, 7000, 0.12), gain=0.8)
 for k, m in enumerate([74, 81, 86]):
-    add(SFX, 12.8 + 0.05 * k, bell(mf(m), 4.0, 2.5), gain=0.28)
+    add(SFX, 12.8 + 0.05 * k, vibe(mf(m), 4.0, 2.5), gain=0.28)
 # D: the r-process, iron to uranium in seconds
 add(NOISE, 15.8, hiss(W(21.8) - W(15.8)), gain=0.18)
 for s in range(1, 12):
     tc = 15.61 + 0.6 + (s / 11.999) * 5.4
     add(SFX, tc, pluck(mf(62 + 3 * s), dec=0.09, dur=0.5), pan=0.4 if s % 2 else -0.4, gain=0.2)
-    add(SFX, tc + 0.01, pop(mf(74 + 2 * s)), gain=0.14)
+    add(SFX, tc + 0.01, bubble(mf(74 + 2 * s)), gain=0.14)
 add(SFX, 21.61, thump(90, 45, 0.25, 0.9, 0.06), gain=0.5)
 for k, m in enumerate([74, 78, 81, 86]):
-    add(SFX, 21.65 + 0.06 * k, bell(mf(m), 3.5, 2.2), gain=0.24)
-add(SFX, 22.01, pop(mf(81)), gain=0.3)
-add(SFX, 22.51, pop(mf(77)), gain=0.3)
+    add(SFX, 21.65 + 0.06 * k, vibe(mf(m), 3.5, 2.2), gain=0.24)
+add(SFX, 22.01, woodtick(mf(81)), gain=0.3)
+add(SFX, 22.51, blip(mf(77)), gain=0.3)
 # E: how do we know, GW170817 and the kilonova
-add(SFX, 25.7, bell(mf(81), 2.5, 1.5), gain=0.3)
-add(SFX, 26.0, bell(mf(76), 2.5, 1.5), gain=0.25)
+add(SFX, 25.7, arrive(mf(81), 2.5, 1.5), gain=0.3)
+add(SFX, 26.0, arrive(mf(76), 2.5, 1.5), gain=0.25)
 add(SFX, 27.01, chirp_sweep(W(29.61) - W(27.01), 40, 380, curve=5.0), gain=0.5)
-add(SFX, 27.21, pop(mf(81)), gain=0.28)
+add(SFX, 27.21, tap(mf(81)), gain=0.28)
 add(SFX, 29.61, thump(80, 38, 0.35, 1.2, 0.08), gain=0.5)
-add(SFX, 29.65, bell(mf(88), 3.5, 2.2), gain=0.3)
+add(SFX, 29.65, impact_ring(mf(88), 3.5, 2.2), gain=0.3)
 add(NOISE, 29.8, hiss(W(37.0) - W(29.8)), gain=0.2)
 add(SFX, 31.6, sweep_down(W(36.6) - W(31.6), 900, 300), gain=0.12)
-add(SFX, 33.51, pop(mf(79)), gain=0.3)
-add(SFX, 33.55, bell(mf(84), 3.0, 1.8), gain=0.26)
+add(SFX, 33.51, woodtick(mf(79)), gain=0.3)
+add(SFX, 33.55, kalimba(mf(84), 3.0, 1.8), gain=0.26)
 # F: into the cloud that became the Sun and the Earth
 for tk, m in [(37.4, 93), (37.9, 86), (38.3, 89), (38.7, 93), (39.4, 98)]:
-    add(SFX, tk, bell(mf(m), 2.0, 1.0), pan=rng.uniform(-0.5, 0.5), gain=0.22)
+    add(SFX, tk, vibe(mf(m), 2.0, 1.0), pan=rng.uniform(-0.5, 0.5), gain=0.22)
 # G: uranium-238 decays: alpha particles, half the atoms turn to lead
 for e in [42.31, 44.11, 45.91]:
     add(SFX, e, zap(), pan=0.4, gain=0.4)
-    add(SFX, e + 0.02, pop(mf(84)), gain=0.25)
+    add(SFX, e + 0.02, bubble(mf(84)), gain=0.25)
 for k in range(10):
     add(SFX, 43.51 + 0.36 * k, pluck(mf(74 - k), dec=0.12, dur=0.5), pan=-0.3 + 0.06 * k, gain=0.16)
 for tk in np.sort(rg.uniform(41.7, 47.4, 8)):
@@ -396,23 +399,23 @@ for tk in np.sort(rg.uniform(41.7, 47.4, 8)):
 # H: heat from inside the Earth
 add(NOISE, 47.7, rumble(W(54.3) - W(47.7)), gain=0.4)
 add(SFX, 47.8, thump(70, 35, 0.4, 1.2, 0.1), gain=0.45)
-add(SFX, 48.3, pop(mf(77)), gain=0.28)
-add(SFX, 50.9, bell(mf(84), 3.0, 1.8), gain=0.28)
-add(SFX, 51.0, pop(mf(81)), gain=0.28)
+add(SFX, 48.3, blip(mf(77)), gain=0.28)
+add(SFX, 50.9, chime(mf(84), 3.0, 1.8), gain=0.28)
+add(SFX, 51.0, tap(mf(81)), gain=0.28)
 # I: Oklo, the natural reactor pulsing with groundwater
 for k in range(2):
     t0 = 54.32 + 2.4 * k
     add(SFX, t0, swell(0.5), gain=0.3)
-    add(SFX, t0 + 0.1, bell(mf(86 - 5 * k), 2.5, 1.5), gain=0.24)
+    add(SFX, t0 + 0.1, vibe(mf(86 - 5 * k), 2.5, 1.5), gain=0.24)
 for tk in [54.7, 55.1, 55.5, 57.1, 57.5]:
     add(SFX, tk, bloop(mf(79)), gain=0.18)
-add(SFX, 55.12, pop(mf(81)), gain=0.26)
-add(SFX, 56.72, pop(mf(77)), gain=0.26)
+add(SFX, 55.12, woodtick(mf(81)), gain=0.26)
+add(SFX, 56.72, blip(mf(77)), gain=0.26)
 # J: back to the Earth (loop), next episode
-add(SFX, 59.0, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 59.05, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 59.44, pop(mf(86)), gain=0.3)
-add(SFX, 59.5, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 59.0, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 59.05, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 59.44, tap(mf(86)), gain=0.3)
+add(SFX, 59.5, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

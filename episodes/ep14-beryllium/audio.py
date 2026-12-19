@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -345,55 +348,55 @@ def tick(f=2600, g=1.0):
 
 
 # A: an emerald turning (opening shot of the loop)
-add(SFX, 0.0, bell(mf(74), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(74), 3.5, 2.2), gain=0.3)
 for tk, m, p in [(0.4, 93, -0.4), (1.1, 96, 0.3), (1.9, 91, 0.5), (2.6, 98, -0.2), (3.6, 93, 0.2)]:
     add(SFX, tk, pluck(mf(m), dec=0.08, dur=0.4), pan=p, gain=0.13)
-add(SFX, 2.9, bell(mf(81), 2.5, 1.6), gain=0.26)
+add(SFX, 2.9, chime(mf(81), 2.5, 1.6), gain=0.26)
 # B: stars burn beryllium
 add(SFX, 5.3, swell(0.6), gain=0.4)
-add(SFX, 5.5, bell(mf(69), 3.5, 2.5), gain=0.28)
+add(SFX, 5.5, arrive(mf(69), 3.5, 2.5), gain=0.28)
 for i in range(16):
-    add(SFX, 5.35 + 1.6 + 0.16 * i, pop(mf(60 + (i % 4))), pan=0.3 * math.sin(i), gain=0.1)
-add(SFX, 6.15, pop(mf(77)), gain=0.24)
+    add(SFX, 5.35 + 1.6 + 0.16 * i, bubble(mf(60 + (i % 4))), pan=0.3 * math.sin(i), gain=0.1)
+add(SFX, 6.15, woodtick(mf(77)), gain=0.24)
 # C: interstellar gas, a cosmic ray hits carbon-12
 add(NOISE, 8.7, hiss(W(20.0) - W(8.7)), gain=0.14)
-add(SFX, 9.01, pop(mf(79)), gain=0.24)
-add(SFX, 11.21, pop(mf(84)), gain=0.24)
+add(SFX, 9.01, blip(mf(79)), gain=0.24)
+add(SFX, 11.21, tap(mf(84)), gain=0.24)
 add(SFX, 12.61, whoosh(W(13.61) - W(12.61) + 0.1, 800, 8000, 0.9), pan=-0.4, gain=0.45)
 add(SFX, 13.3, riser(W(13.61) - W(13.3)), gain=0.4)
 add(SFX, 13.61, thump(90, 40, 0.3, 1.0, 0.06), gain=0.55)
 add(SFX, 13.61, firework(2.2), gain=0.35)
-add(SFX, 14.11, pop(mf(86)), gain=0.3)
-add(SFX, 14.15, bell(mf(86), 3.5, 2.2), gain=0.3)
-add(SFX, 16.21, pop(mf(81)), gain=0.26)
-add(SFX, 16.8, bell(mf(91), 3.0, 1.8), gain=0.26)
+add(SFX, 14.11, woodtick(mf(86)), gain=0.3)
+add(SFX, 14.15, chime(mf(86), 3.5, 2.2), gain=0.3)
+add(SFX, 16.21, blip(mf(81)), gain=0.26)
+add(SFX, 16.8, kalimba(mf(91), 3.0, 1.8), gain=0.26)
 # D: how we know: cosmic rays a million times richer
-add(SFX, 20.2, bell(mf(81), 2.5, 1.5), gain=0.28)
-add(SFX, 20.5, bell(mf(76), 2.5, 1.5), gain=0.24)
+add(SFX, 20.2, arrive(mf(81), 2.5, 1.5), gain=0.28)
+add(SFX, 20.5, arrive(mf(76), 2.5, 1.5), gain=0.24)
 add(SFX, 22.16, chirp_sweep(W(23.36) - W(22.16), 200, 1200, curve=2.5, ring=0.1), gain=0.22)
-add(SFX, 23.36, pop(mf(86)), gain=0.3)
+add(SFX, 23.36, tap(mf(86)), gain=0.3)
 for k, m in enumerate([74, 81, 86, 90]):
-    add(SFX, 23.4 + 0.06 * k, bell(mf(m), 3.5, 2.2), gain=0.22)
-add(SFX, 26.36, pop(mf(81)), gain=0.26)
+    add(SFX, 23.4 + 0.06 * k, vibe(mf(m), 3.5, 2.2), gain=0.22)
+add(SFX, 26.36, woodtick(mf(81)), gain=0.26)
 # E: beryllium-10 in the air, snowed into the ice
 for k in range(6):
     add(SFX, 28.3 + 0.7 * k, pluck(mf(88 + (k % 3) * 3), dec=0.06, dur=0.3), pan=-0.4 + 0.16 * k, gain=0.12)
-add(SFX, 28.8, pop(mf(79)), gain=0.24)
+add(SFX, 28.8, blip(mf(79)), gain=0.24)
 add(SFX, 32.4, swell(0.8), gain=0.3)
 for k in range(10):
     add(SFX, 32.6 + 0.08 * k, pluck(mf(96 - k), dec=0.04, dur=0.25), gain=0.08)
-add(SFX, 32.9, pop(mf(84)), gain=0.26)
-add(SFX, 33.0, bell(mf(86), 3.0, 1.8), gain=0.26)
+add(SFX, 32.9, tap(mf(84)), gain=0.26)
+add(SFX, 33.0, vibe(mf(86), 3.0, 1.8), gain=0.26)
 # F: Webb's beryllium mirrors
 for i in range(18):
     add(SFX, 36.74 + 0.25 + 0.05 * i, tick(3000 + 40 * i), pan=0.4 * math.sin(i), gain=0.08)
-add(SFX, 37.5, bell(mf(84), 3.5, 2.2), gain=0.3)
-add(SFX, 37.74, pop(mf(81)), gain=0.26)
+add(SFX, 37.5, arrive(mf(84), 3.5, 2.2), gain=0.3)
+add(SFX, 37.74, woodtick(mf(81)), gain=0.26)
 # G: back to the emerald (loop), next episode
-add(SFX, 40.8, bell(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
-add(SFX, 40.85, bell(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
-add(SFX, 41.27, pop(mf(86)), gain=0.3)
-add(SFX, 41.33, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 40.8, marimba(mf(86), 2.5, 1.5), pan=-0.3, gain=0.26)
+add(SFX, 40.85, marimba(mf(86), 2.5, 1.5), pan=0.3, gain=0.26)
+add(SFX, 41.27, blip(mf(86)), gain=0.3)
+add(SFX, 41.33, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):

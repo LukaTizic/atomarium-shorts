@@ -10,6 +10,9 @@ from scipy.io import wavfile
 
 SR = 48000
 import json, os
+# sfx palette v2 (19 Dec 2026): sounds from engine/sfx_palette.py, one kind per kind of moment
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine'))
+from sfx_palette import chime, kalimba, vibe, marimba, arrive, impact_ring, woodtick, blip, tap, bubble
 from scipy.signal import resample_poly
 _HERE = os.path.dirname(os.path.abspath(__file__))
 NJ = json.load(open(os.path.join(_HERE, 'narration.json')))
@@ -341,74 +344,74 @@ def bloop(f):
 
 
 # A: water (opening shot of the loop)
-add(SFX, 0.0, bell(mf(76), 3.5, 2.2), gain=0.3)
+add(SFX, 0.0, arrive(mf(76), 3.5, 2.2), gain=0.3)
 for tk, f, p in [(0.3, 420, -0.4), (0.9, 560, 0.3), (1.6, 380, 0.5), (2.2, 640, -0.2), (3.3, 500, 0.1)]:
     add(SFX, tk, bloop(f), pan=p, gain=0.3)
-add(SFX, 2.5, bell(mf(81), 2.5, 1.6), gain=0.28)
+add(SFX, 2.5, chime(mf(81), 2.5, 1.6), gain=0.28)
 # B: rewind 13.8 billion years
 add(SFX, 4.6, riser(W(7.7) - W(4.6)), gain=0.8)
 add(SFX, 4.7, whoosh(W(7.9) - W(4.7), 300, 6000, 0.85), gain=0.6)
 add(SFX, 7.75, boom(), gain=0.55)
-add(SFX, 7.8, bell(mf(88), 3.0, 1.8), gain=0.3)
+add(SFX, 7.8, impact_ring(mf(88), 3.0, 1.8), gain=0.3)
 # C: quark soup, then clumping into protons and neutrons
 add(NOISE, 8.33, hiss(W(12.4) - W(8.33)), gain=0.55)
 r2 = np.random.default_rng(66)
 for k in range(40):
     add(NOISE, 8.4 + r2.uniform(0, 3.8), geiger(), pan=r2.uniform(-0.7, 0.7), gain=0.25)
 for i in range(14):
-    add(SFX, 8.33 + 4.9 + i * 0.05, pop(mf([74, 77, 81, 84, 86][i % 5])), pan=-0.6 + 0.09 * i, gain=0.2)
+    add(SFX, 8.33 + 4.9 + i * 0.05, bubble(mf([74, 77, 81, 84, 86][i % 5])), pan=-0.6 + 0.09 * i, gain=0.2)
 # D: one proton
 add(SFX, 15.4, thump(80, 40, 0.3, 1.2, 0.08), gain=0.5)
-add(SFX, 16.2, bell(mf(84), 3.0, 1.8), gain=0.35)
+add(SFX, 16.2, chime(mf(84), 3.0, 1.8), gain=0.35)
 # E: the first minutes: fusion
 for t0 in [0.6, 1.3, 1.9, 2.6, 3.2, 3.7]:
     add(SFX, 18.79 + t0, zap(), pan=rng.uniform(-0.5, 0.5), gain=0.18)
 for k, t0 in enumerate([4.3, 5.1, 5.9, 6.7]):
     add(SFX, 18.79 + t0, thump(90, 45, 0.2, 0.8, 0.06), gain=0.45)
-    add(SFX, 18.79 + t0 + 0.02, bell(mf([74, 77, 81, 84][k]), 2.5, 1.5), pan=[-0.4, 0.4, -0.2, 0.2][k], gain=0.32)
-add(SFX, 18.79 + 7.3, bell(mf(91), 2.5, 1.5), pan=0.4, gain=0.28)
+    add(SFX, 18.79 + t0 + 0.02, vibe(mf([74, 77, 81, 84][k]), 2.5, 1.5), pan=[-0.4, 0.4, -0.2, 0.2][k], gain=0.32)
+add(SFX, 18.79 + 7.3, arrive(mf(91), 2.5, 1.5), pan=0.4, gain=0.28)
 add(SFX, 18.79 + 8.4, sweep_down(W(30.6) - W(27.2), 260, 60), gain=0.6)
 add(SFX, 18.79 + 9.6, denied(), gain=0.3)
 # F: the 75 / 25 mix
 add(SFX, 31.24 + 0.3, chirp_sweep(W(32.84) - W(31.54), 200, 560, 0.8), gain=0.3)
-add(SFX, 31.24 + 1.6, pop(mf(81)), gain=0.35)
-add(SFX, 31.24 + 2.0, bell(mf(86), 2.5, 1.5), gain=0.3)
+add(SFX, 31.24 + 1.6, woodtick(mf(81)), gain=0.35)
+add(SFX, 31.24 + 2.0, kalimba(mf(86), 2.5, 1.5), gain=0.3)
 # G: 380,000 years of fog, the first atoms, light breaks free
 add(NOISE, 34.85, rumble(W(42.6) - W(34.85)), gain=0.45)
 add(SFX, 34.9, swell(0.8), gain=0.4)
 for i in range(16):
-    add(SFX, 34.85 + 3.9 + i * 0.07, pop(mf([79, 83, 86, 88][i % 4])), pan=-0.6 + 0.08 * i, gain=0.18)
+    add(SFX, 34.85 + 3.9 + i * 0.07, bubble(mf([79, 83, 86, 88][i % 4])), pan=-0.6 + 0.08 * i, gain=0.18)
 add(SFX, 42.0, riser(W(42.6) - W(42.0)), gain=0.6)
 add(SFX, 42.6, boom(), gain=0.7)
 add(SFX, 42.62, whoosh(2.4, 300, 8000, 0.1), gain=0.7)
 for k, m in enumerate([76, 83, 88]):
-    add(SFX, 42.8 + 0.05 * k, bell(mf(m), 4.0, 2.5), gain=0.3)
+    add(SFX, 42.8 + 0.05 * k, vibe(mf(m), 4.0, 2.5), gain=0.3)
 # H: how do we know, the cosmic microwave background
-add(SFX, 44.2, bell(mf(81), 2.5, 1.5), gain=0.3)
-add(SFX, 44.5, bell(mf(76), 2.5, 1.5), gain=0.25)
+add(SFX, 44.2, arrive(mf(81), 2.5, 1.5), gain=0.3)
+add(SFX, 44.5, arrive(mf(76), 2.5, 1.5), gain=0.25)
 add(SFX, 45.4, swell(0.5), gain=0.35)
 add(NOISE, 45.5, hiss(W(49.3) - W(45.5)), gain=0.3)
 # I: the oldest gas clouds
 add(SFX, 49.4, whoosh(1.2, 500, 5000, 0.5), gain=0.35)
-add(SFX, 49.32 + 1.4, pop(mf(81)), pan=-0.2, gain=0.35)
-add(SFX, 49.32 + 2.1, pop(mf(81)), pan=0.2, gain=0.35)
-add(SFX, 49.32 + 2.2, bell(mf(88), 2.5, 1.5), gain=0.35)
+add(SFX, 49.32 + 1.4, blip(mf(81)), pan=-0.2, gain=0.35)
+add(SFX, 49.32 + 2.1, tap(mf(81)), pan=0.2, gain=0.35)
+add(SFX, 49.32 + 2.2, vibe(mf(88), 2.5, 1.5), gain=0.35)
 # J: the Sun
 add(SFX, 52.9, swell(0.8), gain=0.45)
 add(NOISE, 53.0, rumble(W(58.3) - W(53.0)), gain=0.5)
 add(SFX, 52.83 + 2.4, thump(70, 35, 0.35, 1.2, 0.1), gain=0.5)
-add(SFX, 52.83 + 2.45, bell(mf(74), 3.5, 2.2), gain=0.32)
+add(SFX, 52.83 + 2.45, impact_ring(mf(74), 3.5, 2.2), gain=0.32)
 # K: as old as the universe
 add(SFX, 58.45, thump(80, 40, 0.3, 1.2, 0.08), gain=0.5)
-add(SFX, 58.5, bell(mf(84), 3.0, 1.8), gain=0.35)
-add(SFX, 58.55, bell(mf(91), 3.0, 1.8), gain=0.25)
+add(SFX, 58.5, impact_ring(mf(84), 3.0, 1.8), gain=0.35)
+add(SFX, 58.55, impact_ring(mf(91), 3.0, 1.8), gain=0.25)
 # L: back to the water (loop), next episode
 for tk, f, p in [(62.0, 460, 0.3), (62.7, 600, -0.4), (63.4, 400, 0.2)]:
     add(SFX, tk, bloop(f), pan=p, gain=0.28)
-add(SFX, 62.3, bell(mf(88), 2.5, 1.5), pan=-0.3, gain=0.28)
-add(SFX, 62.35, bell(mf(88), 2.5, 1.5), pan=0.3, gain=0.28)
-add(SFX, 61.89 + 3.1, pop(mf(86)), gain=0.3)
-add(SFX, 61.89 + 3.15, bell(mf(79), 2.5, 1.6), gain=0.25)
+add(SFX, 62.3, marimba(mf(88), 2.5, 1.5), pan=-0.3, gain=0.28)
+add(SFX, 62.35, marimba(mf(88), 2.5, 1.5), pan=0.3, gain=0.28)
+add(SFX, 61.89 + 3.1, woodtick(mf(86)), gain=0.3)
+add(SFX, 61.89 + 3.15, marimba(mf(79), 2.5, 1.6), gain=0.25)
 
 # ------------------------------------------------------------------ reverb + mix
 def make_ir(sec=2.6, tau=0.42):
