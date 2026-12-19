@@ -32,6 +32,10 @@
 - **Each week (after Ep. 12 and Ep. 19):** compare in Metricool Instagram average watch time, early skip rate and shares, and TikTok average watch time and full-watch rate; the owner checks YouTube "Viewed vs. swiped away" in YouTube Studio. Keep what wins.
 - Items 12-16 (Link a reel, YouTube Related video, carousels, Trial Reels, TikTok playlists) are manual in-app features and not part of the nightly run.
 
+**Milestone specials: every 25th episode (Ep. 25, 50, 75, 100) is a different format** (owner, 19 Dec 2026). Instead of one element's birth story, a big-question explainer that ties the series together. Same length and engagement rules as the regular episodes, but its own look (for example a different title card and colour) so it stands out in the feed. The episode before a special teases it at the end ("Next: what is radiation?") instead of an element; after the special, the element series carries on from the backlog.
+- **Ep. 25: "What is radiation?"** Why some atoms are unstable, the three kinds (alpha, beta, gamma) and how far each gets, half-life, and where it is around us (bananas, granite, cosmic rays, our own bodies), linking back to the uranium, technetium and magnesium (aluminum-26) episodes. Verify every number.
+- Ideas for later specials: Ep. 50 "Why is the periodic table shaped like that?", Ep. 75 "How do we know what stars are made of?", Ep. 100 "The whole periodic table by birthplace".
+
 ## Backlog (pick the next teaser from here, verify the story first)
 
 - Sulfur - oxygen burning; volcanoes
