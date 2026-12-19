@@ -95,11 +95,14 @@ for i in $(seq 0 $((K-1))); do f0=$((i*S)); f1=$(( (i+1)*S )); [ $f1 -gt $N ] &&
 
 ## 7b. Cover
 
-From Ep. 08 the cover is **just the element's name, big, with a 3D picture of its everyday object** (owner's request, 19 Dec 2026: "nice and intriguing so people click"). No series line, no tile, no episode number.
-- Add `Cover<Element>` to `remotion/src/covers/Covers.tsx` (copy `CoverSilicon`): `CoverFrame name="<Element>" color="<tile colour>"` plus one object from `remotion/src/components/three/Tech.tsx` (chip, wafer, quartz, Li cell, water molecule) or a new one in the same style (for phosphorus, say, a DNA strand or a match). Register it in `remotion/src/Root.tsx` with `durationInFrames={1}`.
-- Render: `cd remotion && npx remotion still src/index.ts Cover<Element> ../covers/epNN-name.jpg --frame=0`
-- Look at it: the name is readable and not covered, the object is whole (not cut at the edges), and everything important sits between y 360 and 1400 (the profile grid only shows the middle).
-- The old tile cover (`engine/cover.py`) is kept for 2D episodes only if the owner asks for it again.
+From Ep. 06 the cover is **just the element name (capitalised, e.g. "Oxygen"), its tile and "Ep. NN"**: no "How ... was born" and no series line (owner, 19 Dec 2026). `engine/cover.py` draws exactly that:
+```bash
+python3 -I engine/cover.py NN <atomic number> <tile colour hex> covers/epNN-name.jpg
+```
+- Same colour as the element's tile in the video (barium 4dff88, gold f2c040, carbon d7dde8, hydrogen 4fd8ff, lithium c8a2ff, silicon 9fd0ff, phosphorus ffa05a). Add the element to `core.ELEM` in `engine/core.py` first if it's missing.
+- Look at it: the name, tile and "Ep. NN" are all readable. Long names shrink to fit on their own.
+- The profile grid only shows the middle of the cover, so keep anything new between y 360 and 1400.
+- Keep every cover in this one style so the profile grid stays consistent (owner, 19 Dec 2026). Ep. 01-05 keep their old covers. `remotion/src/covers/Covers.tsx` holds 3D cover experiments that were not used.
 
 ## 8. Publish to the repo
 

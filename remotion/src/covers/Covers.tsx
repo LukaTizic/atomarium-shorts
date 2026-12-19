@@ -5,7 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {Stage, type Camera3D} from '../components/three/Stage';
 import {Glow, StarField} from '../components/three/Bodies';
-import {Chip, LiCell, Quartz, Water} from '../components/three/Tech';
+import {Chip, DNA, LiCell, Quartz, Water} from '../components/three/Tech';
 import {FONT} from '../lib/style';
 
 const CoverFrame: React.FC<{name: string; color: string; size?: number; children: React.ReactNode}> = ({name, color, size = 210, children}) => (
@@ -72,6 +72,19 @@ export const CoverSilicon: React.FC = () => (
       <pointLight position={[-5, 2, -3]} intensity={140} color="#9fd0ff" />
       <Chip pos={[0, -1.55, 0.2]} rot={[0.15, 0.7, 0.05]} scale={0.95} glow={1} />
       <Quartz pos={[1.55, -1.3, -1.2]} rot={[0.1, 0.4, -0.25]} scale={0.5} />
+    </Stage>
+  </CoverFrame>
+);
+
+export const CoverPhosphorus: React.FC = () => (
+  <CoverFrame name="Phosphorus" color="#ffa05a" size={170}>
+    <Stage cam={{pos: [0, 0.6, 10], target: [0, -1.2, 0], fov: 38}}>
+      <StarField count={900} radius={90} seed={901} size={0.45} opacity={0.7} />
+      <ambientLight intensity={0.5} />
+      <pointLight position={[4, 5, 7]} intensity={260} color="#ffffff" />
+      <pointLight position={[-5, -2, 3]} intensity={140} color="#ffa05a" />
+      <DNA pos={[0, -1.6, 0]} rot={[0.25, 0, 0.9]} scale={0.55} turns={2} spin={0.6} hi={0.6} />
+      <Glow pos={[0, -1.6, -1.5]} size={7} color="#ffa05a" opacity={0.4} />
     </Stage>
   </CoverFrame>
 );

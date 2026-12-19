@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Episode cover (1080x1920) in the same style as the videos.
+"""Episode cover (1080x1920) in the same style as the videos: the element name (capitalised, no
+"How ... was born" since 19 Dec 2026), its tile and "Ep. NN".
 
     python3 -I engine/cover.py <episode number> <atomic number> <tile colour hex> <out.jpg>
     e.g. python3 -I engine/cover.py 2 79 f2c040 covers/ep02-gold.jpg
@@ -12,7 +13,7 @@ import cv2
 import core
 from core import FONT_SB, FONT_XB, W, WHITE, glowdot, hexc, rrect, tile, txt, gtxt
 
-TITLE_SIZE = 148
+TITLE_SIZE = 200
 
 
 def title_size(c, text, max_w=940):
@@ -35,12 +36,11 @@ def title_line(c, g, parts, y, col, size):
 
 
 def cover_scene(ep, z, col):
-    name = core.ELEM[z][1].lower()
+    name = core.ELEM[z][1]  # capitalised, e.g. "Oxygen" (owner, 19 Dec 2026: just the element name)
 
     def scene(c, g, lt):
-        size = title_size(c, f"How {name}")  # long names (molybdenum) shrink to fit
-        title_line(c, g, [("How ", False), (name, True)], 520, col, size)
-        title_line(c, g, [("was born", False)], 520 + size * 1.08, WHITE, size)
+        size = min(200, title_size(c, name))  # long names (molybdenum) shrink to fit
+        title_line(c, g, [(name, True)], 640, col, size)
         glowdot(g, W / 2, 1020, 520, col, 0.30)
         tile(c, g, W / 2, 1020, 380, 450, z, col, glow=0.75)
         label = f"Ep. {ep:02d}"
@@ -58,7 +58,7 @@ def cover_scene(ep, z, col):
 def main():
     ep, z, colour, out = int(sys.argv[1]), int(sys.argv[2]), hexc(sys.argv[3]), sys.argv[4]
     core.TOTAL = 100.0
-    core.TAG = f"HOW EVERY ELEMENT WAS BORN  ·  EP. {ep:02d}"
+    core.TAG = ""  # no series line on the cover: just the element name, the tile and "Ep. NN"
     core.SCENES = [(0.0, core.TOTAL, cover_scene(ep, z, colour))]
     img = core.Renderer().frame(10.0)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)

@@ -2,7 +2,7 @@ import React from 'react';
 import {FONT, COLORS} from '../lib/style';
 
 export const ELEM: Record<number, [string, string]> = {
-  1: ['H', 'Hydrogen'], 2: ['He', 'Helium'], 3: ['Li', 'Lithium'], 4: ['Be', 'Beryllium'], 15: ['P', 'Phosphorus'], 6: ['C', 'Carbon'], 8: ['O', 'Oxygen'], 10: ['Ne', 'Neon'],
+  1: ['H', 'Hydrogen'], 2: ['He', 'Helium'], 3: ['Li', 'Lithium'], 4: ['Be', 'Beryllium'], 15: ['P', 'Phosphorus'], 20: ['Ca', 'Calcium'], 6: ['C', 'Carbon'], 8: ['O', 'Oxygen'], 10: ['Ne', 'Neon'],
   12: ['Mg', 'Magnesium'], 14: ['Si', 'Silicon'], 26: ['Fe', 'Iron'], 27: ['Co', 'Cobalt'], 28: ['Ni', 'Nickel'],
   56: ['Ba', 'Barium'], 79: ['Au', 'Gold'],
 };

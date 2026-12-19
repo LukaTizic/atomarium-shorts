@@ -256,3 +256,93 @@ export const Water: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; hGlow?: nu
     </group>
   );
 };
+
+/** DNA double helix: phosphate-sugar backbones (phosphates in `pColor`) and base-pair rungs. Axis along Y. */
+export const DNA: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; turns?: number; spin?: number; pColor?: string; hi?: number}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, turns = 2, spin = 0, pColor = '#ffa05a', hi = 0}) => {
+  const n = Math.round(turns * 10);
+  const mats = useMemo(
+    () => ({
+      p: new THREE.MeshPhysicalMaterial({color: pColor, roughness: 0.3, clearcoat: 0.8, emissive: new THREE.Color(pColor), emissiveIntensity: 0.2}),
+      s: new THREE.MeshPhysicalMaterial({color: '#e8ecf4', roughness: 0.35, clearcoat: 0.6}),
+      bases: ['#5ab0ff', '#7fe08a', '#ff6b7a', '#ffd25a'].map((c) => new THREE.MeshStandardMaterial({color: c, roughness: 0.45})),
+    }),
+    [pColor],
+  );
+  (mats.p as THREE.MeshPhysicalMaterial).emissiveIntensity = 0.2 + 0.9 * hi;
+  const R = 0.9;
+  const dy = 0.34;
+  const items: React.ReactNode[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = i * ((Math.PI * 2) / 10) + spin;
+    const y = (i - (n - 1) / 2) * dy;
+    const A: Vec3 = [R * Math.cos(a), y, R * Math.sin(a)];
+    const B: Vec3 = [R * Math.cos(a + Math.PI), y, R * Math.sin(a + Math.PI)];
+    const mid: Vec3 = [0, y, 0];
+    items.push(<mesh key={`pa${i}`} material={i % 2 ? mats.s : mats.p} position={A} scale={i % 2 ? 0.15 : 0.19}><sphereGeometry args={[1, 24, 16]} /></mesh>);
+    items.push(<mesh key={`pb${i}`} material={i % 2 ? mats.p : mats.s} position={B} scale={i % 2 ? 0.19 : 0.15}><sphereGeometry args={[1, 24, 16]} /></mesh>);
+    // two half-rungs (a base pair), each a thin cylinder pointing at the axis
+    [A, B].forEach((P, k) => {
+      const c: Vec3 = [(P[0] + mid[0]) / 2, y, (P[2] + mid[2]) / 2];
+      const ang = Math.atan2(P[2], P[0]);
+      items.push(
+        <mesh key={`r${i}${k}`} material={mats.bases[(i + k * 2) % 4]} position={c} rotation={[0, -ang, Math.PI / 2]}>
+          <cylinderGeometry args={[0.07, 0.07, R * 0.95, 12]} />
+        </mesh>,
+      );
+    });
+  }
+  return (
+    <group position={pos} rotation={rot} scale={scale}>
+      {items}
+    </group>
+  );
+};
+
+/** A cartoon bone: a shaft with two knobs at each end. Axis along Y. */
+export const Bone: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; color?: string}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, color = '#f2ead8'}) => {
+  const mat = useMemo(() => new THREE.MeshPhysicalMaterial({color, roughness: 0.55, clearcoat: 0.3, sheen: 0.4}), [color]);
+  return (
+    <group position={pos} rotation={rot} scale={scale}>
+      <mesh material={mat}>
+        <cylinderGeometry args={[0.28, 0.28, 2.6, 48]} />
+      </mesh>
+      {[1.35, -1.35].map((y) =>
+        [-0.28, 0.28].map((x) => (
+          <mesh key={`${y}${x}`} material={mat} position={[x, y, 0]}>
+            <sphereGeometry args={[0.42, 48, 32]} />
+          </mesh>
+        )),
+      )}
+    </group>
+  );
+};
+
+/** ATP: an adenosine cluster with a tail of three phosphate groups (orange), the last one glowing. */
+export const ATP: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number; spark?: number; pColor?: string}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, spark = 0, pColor = '#ffa05a'}) => {
+  const mats = useMemo(
+    () => ({
+      ad: new THREE.MeshPhysicalMaterial({color: '#6fa8ff', roughness: 0.35, clearcoat: 0.6}),
+      p: new THREE.MeshPhysicalMaterial({color: pColor, roughness: 0.3, clearcoat: 0.8, emissive: new THREE.Color(pColor), emissiveIntensity: 0.25}),
+      o: new THREE.MeshPhysicalMaterial({color: '#ff6b5c', roughness: 0.35, clearcoat: 0.6}),
+    }),
+    [pColor],
+  );
+  const ad: Vec3[] = [[-1.9, 0.1, 0], [-1.5, 0.5, 0.2], [-1.4, -0.3, -0.1], [-2.3, -0.2, 0.15], [-1.0, 0.1, 0]];
+  const ps: Vec3[] = [[-0.1, 0, 0], [0.9, 0, 0], [1.9, 0, 0]];
+  return (
+    <group position={pos} rotation={rot} scale={scale}>
+      {ad.map((p, i) => (
+        <mesh key={`a${i}`} material={mats.ad} position={p} scale={0.36}><sphereGeometry args={[1, 32, 24]} /></mesh>
+      ))}
+      {ps.map((p, i) => (
+        <React.Fragment key={`p${i}`}>
+          <mesh material={mats.p} position={p} scale={0.36}><sphereGeometry args={[1, 32, 24]} /></mesh>
+          {[[0, 0.42, 0], [0, -0.42, 0], [0, 0, 0.42]].map((o, k) => (
+            <mesh key={k} material={mats.o} position={[p[0] + o[0], p[1] + o[1], p[2] + o[2]]} scale={0.2}><sphereGeometry args={[1, 24, 16]} /></mesh>
+          ))}
+        </React.Fragment>
+      ))}
+      <Glow pos={[2.4, 0, 0.3]} size={1.2 + 2.2 * spark} color="#ffe08a" opacity={0.3 + 0.7 * spark} />
+    </group>
+  );
+};
