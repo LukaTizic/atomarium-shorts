@@ -44,7 +44,7 @@ const useRockGeometry = (seed: number) =>
     return g;
   }, [seed]);
 
-const Meteorite: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1}) => {
+export const Meteorite: React.FC<{pos?: Vec3; rot?: Vec3; scale?: number}> = ({pos = [0, 0, 0], rot = [0, 0, 0], scale = 1}) => {
   const geo = useRockGeometry(1201);
   return (
     <mesh geometry={geo} position={pos} rotation={rot} scale={scale}>

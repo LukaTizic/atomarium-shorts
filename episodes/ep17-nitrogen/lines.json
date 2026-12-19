@@ -1,0 +1,29 @@
+{
+ "bounds": [
+  0.0,
+  3.11,
+  5.55,
+  9.4,
+  15.01,
+  19.98,
+  23.26,
+  30.69,
+  34.07,
+  37.42,
+  40.81,
+  45.52
+ ],
+ "lines": [
+  "Your every breath is mostly star-made nitrogen.",
+  "Nitrogen. So where does it come from?",
+  "Stars heavier than the Sun burn hydrogen with a helper cycle.",
+  "Carbon, nitrogen and oxygen work like a machine that turns hydrogen into helium.",
+  "One step is the slowest, so nitrogen piles up, like cars at a bottleneck.",
+  "Aging giant stars then puff it out into space.",
+  "How do we know the cycle is real? In twenty twenty, a detector deep under Italy caught neutrinos from it, coming from our Sun.",
+  "In the Sun, it makes only about one percent of the energy.",
+  "That nitrogen became seventy-eight percent of our air.",
+  "And it's in every protein in your body, and in your DNA.",
+  "So your every breath is mostly star-made nitrogen."
+ ]
+}

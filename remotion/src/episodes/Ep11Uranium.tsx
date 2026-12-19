@@ -68,7 +68,7 @@ const nsPos = (lt: number): Vec3 => {
 };
 const ringGeo = new THREE.RingGeometry(0.97, 1.0, 160);
 
-const MergerScene: React.FC<{lt: number}> = ({lt}) => {
+export const MergerScene: React.FC<{lt: number}> = ({lt}) => {
   const cam = frameAt([0, 0, 0], 12 - 0.3 * lt, 0.2 + 0.05 * lt, 0.5, 0, 130, 38);
   const age = lt - MERGE;
   const p = nsPos(lt);

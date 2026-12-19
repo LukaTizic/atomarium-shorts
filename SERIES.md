@@ -16,9 +16,10 @@
 | 12 | Lead | `videos/ep12-lead.mp4` (narrated, 3D, `remotion/src/episodes/Ep12Lead.tsx`, 59.1 s, loops), cover `covers/ep12-lead.jpg` | **draft** for 26 Dec 2026, 17:45 (IG + TikTok post 475375051, YouTube post 475375059), waiting for the owner's approval; made on 19 Dec overnight | Technetium |
 | 13 | Technetium | `videos/ep13-technetium.mp4` (narrated, 3D, `remotion/src/episodes/Ep13Technetium.tsx`, first week-2 episode, 43.8 s, loops), cover `covers/ep13-technetium.jpg` | **draft** for 27 Dec 2026, 17:45 (IG + TikTok post 475382810, YouTube post 475382822), waiting for the owner's approval; made on 19 Dec overnight | Beryllium |
 | 14 | Beryllium | `videos/ep14-beryllium.mp4` (narrated, 3D, `remotion/src/episodes/Ep14Beryllium.tsx`, week 2, 43.9 s, loops), cover `covers/ep14-beryllium.jpg` | **draft** for 28 Dec 2026, 17:45 (IG + TikTok post 475388212, YouTube post 475388219), waiting for the owner's approval; made on 19 Dec overnight | Neon |
-| 15 | Neon | `videos/ep15-neon.mp4` (narrated, 3D, `remotion/src/episodes/Ep15Neon.tsx`, week 2, 45.8 s, loops), cover `covers/ep15-neon.jpg` | **draft** for 29 Dec 2026, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec overnight | Platinum |
+| 15 | Neon | `videos/ep15-neon.mp4` (narrated, 3D, `remotion/src/episodes/Ep15Neon.tsx`, week 2, 45.8 s, loops), cover `covers/ep15-neon.jpg` | **draft** for 29 Dec 2026, 17:45 (IG + TikTok post 475393830, YouTube post 475393838), waiting for the owner's approval; made on 19 Dec overnight | Platinum |
+| 16 | Platinum | `videos/ep16-platinum.mp4` (narrated, 3D, `remotion/src/episodes/Ep16Platinum.tsx`, week 2, 41.8 s, loops), cover `covers/ep16-platinum.jpg` | **draft** for 30 Dec 2026, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec overnight | Nitrogen |
 
-**Next episode: 16 - Platinum** (teased at the end of ep 15; week 2). Story: r-process like gold and uranium, most likely neutron star mergers; twist: when young Earth melted, iron sank and dragged platinum into the core (enough precious metal to coat Earth 4 m deep, Bristol 2011), so the platinum we mine likely arrived later on meteorites (late veneer); how we know: 3.8-billion-year-old Isua rocks (Greenland) have a different tungsten-182 fingerprint (Willbold et al. 2011, Nature); about 40% of platinum goes into cars (autocatalysts). Hook: your car cleans its exhaust with star-crash metal. Teases nitrogen.
+**Next episode: 17 - Nitrogen** (teased at the end of ep 16; week 2). Story: in stars heavier than the Sun the CNO cycle burns hydrogen; its slowest step is a proton hitting nitrogen-14, so nitrogen piles up; aging giants puff it out; how we know: Borexino (Gran Sasso) detected CNO neutrinos from the Sun in 2020 (about 1% of the Sun's energy); 78% of air, in every protein and DNA. Hook: your every breath is mostly star-made nitrogen. Teases sodium.
 
 **Style for new episodes: 3D** (owner's choice, 18 Dec 2026). Follow `REMOTION.md` ("Making a 3D episode") with `remotion/src/episodes/Ep05Iron.tsx` as the template (or the latest 3D episode once there is one). The 2D engine stays in the repo for single shots and as a fallback, but new episodes are 3D.
 
@@ -30,8 +31,7 @@
 
 ## Backlog (pick the next teaser from here, verify the story first)
 
-- Platinum - another neutron star crash metal (Ep. 16, in progress)
-- Nitrogen - CNO cycle in stars; 78% of the air, in every protein and DNA
+- Nitrogen - CNO cycle in stars; 78% of the air, in every protein and DNA (Ep. 17, in progress)
 - Sodium - carbon burning by-product; salt and street lamps
 - Magnesium - carbon and neon burning; chlorophyll
 - Sulfur - oxygen burning; volcanoes
