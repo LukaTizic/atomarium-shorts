@@ -42,6 +42,6 @@ Quality bar: the same as the earlier episodes. If any step fails (setup, render,
 ## What does not move
 
 - Chat history and saved memory stay on the old account (nothing in them is needed to make episodes).
-- The "Atomarium profile picture" design canvas stays on the old account; download the picture you use first.
+- The "Atomarium profile picture" design canvas stays on the old account. The same picture is redrawn as vectors in `engine/profile_picture.py` (any size); `brand/profile-picture-2048.png` is the 2048x2048 copy (19 Dec 2026).
 - Once the YouTube channel is phone-verified, Post B can carry the cover again: drop the "NO cover" rule in the prompt and in WORKFLOW.md step 9.
 - The scheduled task was created on the new account on 18 Dec 2026; turn off the old account's task the same day.
