@@ -99,7 +99,7 @@ From Ep. 06 the cover is **just the element name (capitalised, e.g. "Oxygen"), i
 ```bash
 python3 -I engine/cover.py NN <atomic number> <tile colour hex> covers/epNN-name.jpg
 ```
-- Same colour as the element's tile in the video (barium 4dff88, gold f2c040, carbon d7dde8, hydrogen 4fd8ff, lithium c8a2ff, silicon 9fd0ff, phosphorus ffa05a, calcium ffd88a, uranium 8dff6a, lead 9aa6bd, technetium 7fd6c2, beryllium b8ff8a, neon ff6a4a, platinum d9dde6, nitrogen 7fb2ff). Add the element to `core.ELEM` in `engine/core.py` first if it's missing.
+- Same colour as the element's tile in the video (barium 4dff88, gold f2c040, carbon d7dde8, hydrogen 4fd8ff, lithium c8a2ff, silicon 9fd0ff, phosphorus ffa05a, calcium ffd88a, uranium 8dff6a, lead 9aa6bd, technetium 7fd6c2, beryllium b8ff8a, neon ff6a4a, platinum d9dde6, nitrogen 7fb2ff, sodium ffd34a). Add the element to `core.ELEM` in `engine/core.py` first if it's missing.
 - Look at it: the name, tile and "Ep. NN" are all readable. Long names shrink to fit on their own.
 - The profile grid only shows the middle of the cover, so keep anything new between y 360 and 1400.
 - Keep every cover in this one style so the profile grid stays consistent (owner, 19 Dec 2026). Ep. 01-05 keep their old covers. `remotion/src/covers/Covers.tsx` holds 3D cover experiments that were not used.

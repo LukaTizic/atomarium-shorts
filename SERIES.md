@@ -19,8 +19,9 @@
 | 15 | Neon | `videos/ep15-neon.mp4` (narrated, 3D, `remotion/src/episodes/Ep15Neon.tsx`, week 2, 45.8 s, loops), cover `covers/ep15-neon.jpg` | **draft** for 29 Dec 2026, 17:45 (IG + TikTok post 475393830, YouTube post 475393838), waiting for the owner's approval; made on 19 Dec overnight | Platinum |
 | 16 | Platinum | `videos/ep16-platinum.mp4` (narrated, 3D, `remotion/src/episodes/Ep16Platinum.tsx`, week 2, 41.8 s, loops), cover `covers/ep16-platinum.jpg` | **draft** for 30 Dec 2026, 17:45 (IG + TikTok post 475401644, YouTube post 475401652), waiting for the owner's approval; made on 19 Dec overnight | Nitrogen |
 | 17 | Nitrogen | `videos/ep17-nitrogen.mp4` (narrated, 3D, `remotion/src/episodes/Ep17Nitrogen.tsx`, week 2, 44.1 s, loops), cover `covers/ep17-nitrogen.jpg` | **draft** for 31 Dec 2026, 17:45 (IG + TikTok post 475405425, YouTube post 475405441), waiting for the owner's approval; made on 19 Dec overnight | Sodium |
+| 18 | Sodium | `videos/ep18-sodium.mp4` (narrated, 3D, `remotion/src/episodes/Ep18Sodium.tsx`, week 2, 42.2 s, loops), cover `covers/ep18-sodium.jpg` | **draft** for 1 Jan 2027, 17:45 (post IDs below once created), waiting for the owner's approval; made on 19 Dec overnight | Magnesium |
 
-**Next episode: 18 - Sodium** (teased at the end of ep 17; week 2). Story to verify: made mainly in carbon burning in massive stars (C-12 + C-12 -> Na-23 + p) and in hot bottom burning in AGB stars (NeNa cycle); salt; yellow sodium street lamps and the sodium D lines (Fraunhofer, 1814) as the how-we-know. Hook idea: your salt shaker holds carbon-burning ash.
+**Next episode: 19 - Magnesium** (teased at the end of ep 18; week 2). Story to verify: made in carbon and neon burning in massive stars (Ne-20 + He-4 -> Mg-24) and scattered by supernovae; how we know: radioactive aluminium-26 glowing at 1809 keV across the Milky Way (COMPTEL, INTEGRAL) decays into magnesium-26, so magnesium is still being made; at the centre of every chlorophyll molecule. Hook idea: every leaf has a star-made atom at its heart.
 
 **Style for new episodes: 3D** (owner's choice, 18 Dec 2026). Follow `REMOTION.md` ("Making a 3D episode") with `remotion/src/episodes/Ep05Iron.tsx` as the template (or the latest 3D episode once there is one). The 2D engine stays in the repo for single shots and as a fallback, but new episodes are 3D.
 
@@ -32,7 +33,6 @@
 
 ## Backlog (pick the next teaser from here, verify the story first)
 
-- Sodium - carbon burning by-product; salt and street lamps
 - Magnesium - carbon and neon burning; chlorophyll
 - Sulfur - oxygen burning; volcanoes
 - Potassium - oxygen burning; bananas and nerve signals
