@@ -32,19 +32,29 @@
 - **Each week (after Ep. 12 and Ep. 19):** compare in Metricool Instagram average watch time, early skip rate and shares, and TikTok average watch time and full-watch rate; the owner checks YouTube "Viewed vs. swiped away" in YouTube Studio. Keep what wins.
 - Items 12-16 (Link a reel, YouTube Related video, carousels, Trial Reels, TikTok playlists) are manual in-app features and not part of the nightly run.
 
+Ep. 05 iron went out with its old cover; a new-style cover (`covers/ep05-iron-tile.jpg`) was made on 19 Dec so the owner can swap it on Instagram by hand (Edit cover), where the app allows it.
+
 **Milestone specials: every 25th episode (Ep. 25, 50, 75, 100) is a different format** (owner, 19 Dec 2026). Instead of one element's birth story, a big-question explainer that ties the series together. Same length and engagement rules as the regular episodes, but its own look (for example a different title card and colour) so it stands out in the feed. The episode before a special teases it at the end ("Next: what is radiation?") instead of an element; after the special, the element series carries on from the backlog.
 - **Ep. 25: "What is radiation?"** Why some atoms are unstable, the three kinds (alpha, beta, gamma) and how far each gets, half-life, and where it is around us (bananas, granite, cosmic rays, our own bodies), linking back to the uranium, technetium and magnesium (aluminum-26) episodes. Verify every number.
 - Ideas for later specials: Ep. 50 "Why is the periodic table shaped like that?", Ep. 75 "How do we know what stars are made of?", Ep. 100 "The whole periodic table by birthplace".
 
+## Channels (19 Dec 2026)
+
+- **Instagram** @atomariumhq, **TikTok** atomarium.hq, **YouTube** @atomariumhq: as before.
+- **Facebook Page "Atomarium"**: connected in Metricool on 19 Dec 2026. Every episode's Post A (Instagram + TikTok) also goes to Facebook as a Reel (`facebookData: {type: REEL, title: "How <Element> Was Born | Every Element Ep. NN"}`), same video, caption and cover; first one was Ep. 05 iron. Carousels also go to Facebook as photo posts. Post B (YouTube) is unchanged.
+- **LinkedIn Page "Atomarium"**: not connected to Metricool yet (needs the paid Starter plan); the owner posts there by hand for now. Once it is connected, set up the weekly task below.
+- **Weekly LinkedIn carousel (planned, owner 19 Dec 2026; waiting for the LinkedIn connection):** scheduled task "Atomarium weekly LinkedIn carousel", Sunday night, ONE LinkedIn draft for Tuesday 09:00 Europe/Warsaw. Carousels only, no videos for now. Pick the best episode of the past 7 days by Instagram average watch time in Metricool; make 6-9 slides from its stills and key facts in the style of `carousels/ep04-oxygen` (slide 1 a strong hook, last slide "Next: <element>" with the series name); save them under `carousels/`; post as a PDF document post (`linkedinData.publishImagesAsPDF: true` with a `documentTitle`). Caption: a short "did you know" learning post for teachers and STEM people, a strong first line, 3-5 short paragraphs, one question at the end, at most 3 hashtags, no "link in bio", mention the series and atomariumhq.com. Draft only.
+- **Plan limit:** Metricool's free plan allows 20 scheduled posts a month. If any post is refused because of a plan limit, tell the owner right away instead of skipping it.
+
 ## Image carousels (owner, 19 Dec 2026)
 
-Instagram carousel + TikTok photo post, 7 slides at 1080x1350, Mon/Wed/Fri at 12:15 Europe/Warsaw (the reels keep 17:45). Drafts only, like the reels. The first slide is always a "book cover" with the atom mascot (`remotion/src/components/three/Mascot.tsx`, also meant to narrate the long YouTube videos), a title and a speech bubble; no element tile may cover a picture. Made with `remotion/src/carousels/` (`node carousel.mjs <deck> <outdir> 7` in `remotion/`, then JPEG quality 92); slides and sources in `carousels/cNN-name/`.
+Instagram carousel + TikTok photo post + Facebook photo post (`facebookData.type: POST`), 7 slides at 1080x1350, Mon/Wed/Fri at 12:15 Europe/Warsaw (the reels keep 17:45). Drafts only, like the reels. The first slide is always a "book cover" with the atom mascot (`remotion/src/components/three/Mascot.tsx`, also meant to narrate the long YouTube videos), a title and a speech bubble; no element tile may cover a picture. Made with `remotion/src/carousels/` (`node carousel.mjs <deck> <outdir> 7` in `remotion/`, then JPEG quality 92); slides and sources in `carousels/cNN-name/`.
 
 | # | Title | Files | Status |
 |---|---|---|---|
-| 01 | Where your body was born | `carousels/c01-body/` | **scheduled** (approved by the owner on 19 Dec) for 19 Dec 2026, 12:15 (post 475694442) |
-| 02 | The 6 birthplaces of every element | `carousels/c02-birthplaces/` | **draft** for 21 Dec 2026, 12:15 (post 475689709) |
-| 03 | Elements being made right now | `carousels/c03-right-now/` | **draft** for 23 Dec 2026, 12:15 (post 475689722) |
+| 01 | Where your body was born | `carousels/c01-body/` | **published** 19 Dec 2026, 12:15 on Instagram and Facebook (post 475733070); TikTok refused it ("Auto publish failed. The request parameter type is incorrect. (40002)"), also on the owner's retry at 12:18 |
+| 02 | The 6 birthplaces of every element | `carousels/c02-birthplaces/` | **draft** for 21 Dec 2026, 12:15 (post 476082471), Instagram + TikTok + Facebook; TikTok auto music turned off after the 40002 error |
+| 03 | Elements being made right now | `carousels/c03-right-now/` | **draft** for 23 Dec 2026, 12:15 (post 476082483), same as 02 |
 
 ## Backlog (pick the next teaser from here, verify the story first)
 

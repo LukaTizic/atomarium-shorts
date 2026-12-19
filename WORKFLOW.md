@@ -1,6 +1,6 @@
 # Daily episode workflow (Atomarium, @atomariumhq)
 
-One run = one new episode of **How Every Element Was Born**, rendered, pushed here, and set up in Metricool as a **draft** for 17:45 Europe/Warsaw the same day (Instagram Reel + YouTube Short + TikTok). The run starts at 00:00 Europe/Warsaw; 17:45 is used so the uploads finish by 18:00. The owner approves every post; never publish without their OK.
+One run = one new episode of **How Every Element Was Born**, rendered, pushed here, and set up in Metricool as a **draft** for 17:45 Europe/Warsaw the same day (Instagram Reel + TikTok + Facebook Reel, and a YouTube Short). The run starts at 00:00 Europe/Warsaw; 17:45 is used so the uploads finish by 18:00. The owner approves every post; never publish without their OK.
 
 ## 0. Setup (fresh machine)
 
@@ -114,9 +114,10 @@ python3 -I engine/cover.py NN <atomic number> <tile colour hex> covers/epNN-name
 
 - First check `getScheduledPosts`: if today already has a post (either of the two), make nothing and stop.
 - Make TWO posts for today at 17:45, both with `draft: true` (owner approves; switch to `draft: false` only when they say so). The cover can only be set per post, and YouTube rejects custom covers on this channel (unverified), which Metricool reports as an error. So:
-  - **Post A - Instagram + TikTok, with the cover:** providers instagram (`type: REEL`, `showReelOnFeed: true`) + tiktok (connected as atomarium.hq; `tiktokData` needs a `title`, "How <Element> Was Born | Every Element Ep. NN", plus `privacyOption: PUBLIC_TO_EVERYONE` and `isAigc: true`; without the title Metricool rejects the post). Set `videoThumbnailUrl` to the cover link. If Metricool rejects it with VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again with `videoCoverMilliseconds` (a frame showing the element tile) instead, and tell the owner.
+  - **Post A - Instagram + TikTok + Facebook, with the cover:** providers instagram (`type: REEL`, `showReelOnFeed: true`) + tiktok (connected as atomarium.hq; `tiktokData` needs a `title`, "How <Element> Was Born | Every Element Ep. NN", plus `privacyOption: PUBLIC_TO_EVERYONE` and `isAigc: true`; without the title Metricool rejects the post) + facebook (the Atomarium Page, connected 19 Dec 2026; `facebookData: {type: REEL, title: "How <Element> Was Born | Every Element Ep. NN"}`). Same video, caption and cover for all three. Set `videoThumbnailUrl` to the cover link. If Metricool rejects it with VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again with `videoCoverMilliseconds` (a frame showing the element tile) instead, and tell the owner.
   - **Post B - YouTube only, no cover:** provider youtube (`type: short`, title "How <Element> Was Born | Every Element Ep. NN", category SCIENCE_TECHNOLOGY, `madeForKids: false`, privacy public). Leave out both `videoThumbnailUrl` and `videoCoverMilliseconds`.
   - Same video link in both. Same caption, except the hashtags: Post A has at most 5, Post B 0-2. Both get the comment question as `firstCommentText`. When the owner approves, switch BOTH to `draft: false`.
+  - **Plan limit:** Metricool's free plan allows 20 scheduled posts a month. If Metricool refuses a post because of a plan limit, tell the owner right away; never skip it silently.
 - Caption (engagement rules 7-10): the search question as the first line, 2 or 3 short lines of the story, one reason to send it, the comment question, then "Ep. NN of How Every Element Was Born. Next: <element>.", then "See <element> atom by atom: atomariumhq.com/element/<english-name-lowercase>", then the hashtags (at most 5 specific ones; 0-2 for YouTube).
 
 ## 10. Report to the owner
