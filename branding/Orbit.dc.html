@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atomarium avatar - flat icon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#666}a:hover{color:#333}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1080px; position: relative; overflow: hidden; background: #0b0f2a">
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="Atomarium logo: a flat atom icon with one orbit" style="position: absolute; inset: 0">
+<g transform="rotate(-30 540 540)">
+<ellipse cx="540" cy="540" rx="430" ry="185" fill="none" stroke="{{accent}}" stroke-width="36"></ellipse>
+</g>
+<g stroke="#0b0f2a" stroke-width="7">
+<circle cx="662" cy="540" r="34" fill="#e6ebf5"></circle>
+<circle cx="601" cy="645.7" r="34" fill="#ff505c"></circle>
+<circle cx="479" cy="645.7" r="34" fill="#e6ebf5"></circle>
+<circle cx="418" cy="540" r="34" fill="#ff505c"></circle>
+<circle cx="479" cy="434.3" r="34" fill="#e6ebf5"></circle>
+<circle cx="601" cy="434.3" r="34" fill="#ff505c"></circle>
+<circle cx="631.5" cy="592.8" r="34" fill="#ff505c"></circle>
+<circle cx="540" cy="645.7" r="34" fill="#e6ebf5"></circle>
+<circle cx="448.5" cy="592.8" r="34" fill="#ff505c"></circle>
+<circle cx="448.5" cy="487.2" r="34" fill="#e6ebf5"></circle>
+<circle cx="540" cy="434.3" r="34" fill="#ff505c"></circle>
+<circle cx="631.5" cy="487.2" r="34" fill="#e6ebf5"></circle>
+<circle cx="601" cy="540" r="34" fill="#ff505c"></circle>
+<circle cx="570.5" cy="592.8" r="34" fill="#e6ebf5"></circle>
+<circle cx="509.5" cy="592.8" r="34" fill="#ff505c"></circle>
+<circle cx="479" cy="540" r="34" fill="#e6ebf5"></circle>
+<circle cx="509.5" cy="487.2" r="34" fill="#ff505c"></circle>
+<circle cx="570.5" cy="487.2" r="34" fill="#e6ebf5"></circle>
+<circle cx="540" cy="540" r="34" fill="#ff505c"></circle>
+</g>
+<g transform="rotate(-30 540 540)">
+<circle cx="892" cy="646" r="46" fill="#ffbf47" stroke="#0b0f2a" stroke-width="10"></circle>
+</g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4dff88","options":["#4dff88","#a9dcff","#ffbf47","#ffffff"]},"$preview":{"width":1080,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#4dff88' };
+}
+}
+</script>
+</body>
+</html>

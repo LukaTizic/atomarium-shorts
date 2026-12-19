@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atomarium avatar - orbit monogram</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#666}a:hover{color:#333}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1080px; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 45%, #18204f 0%, #0a0d24 55%, #03040c 100%)">
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="Atomarium logo: the letter A circled by an orbit" style="position: absolute; inset: 0">
+<defs>
+<filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+<filter id="meglow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="18" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+</defs>
+<g transform="rotate(-22 540 540)">
+<path d="M 100 540 A 440 150 0 0 1 980 540" fill="none" stroke="{{accent}}" stroke-width="26" stroke-linecap="butt" opacity="0.6"></path>
+</g>
+<text x="540" y="724" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="600" fill="#ffffff">A</text>
+<g transform="rotate(-22 540 540)" filter="url(#mglow)">
+<path d="M 980 540 A 440 150 0 0 1 100 540" fill="none" stroke="{{accent}}" stroke-width="26" stroke-linecap="butt"></path>
+<circle cx="921" cy="615" r="34" fill="#ffbf47" filter="url(#meglow)"></circle>
+</g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4dff88","options":["#4dff88","#a9dcff","#ffbf47","#ff505c"]},"$preview":{"width":1080,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#4dff88' };
+}
+}
+</script>
+</body>
+</html>
