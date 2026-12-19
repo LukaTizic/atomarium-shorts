@@ -6,6 +6,7 @@ export type Hero =
   | {kind: 'star'; colors: [string, string, string]; rim: string; halo: string; r?: number; seed?: number}
   | {kind: 'supernova'; color: string}
   | {kind: 'nebula'; color: string; color2: string}
+  | {kind: 'mascot'; y?: number; scale?: number; t?: number; mouth?: number; tilt?: number}
   | {kind: 'merger'}
   | {kind: 'galaxy'; glow?: string}
   | {kind: 'earth'; rays?: string}
@@ -24,6 +25,9 @@ export type SlideData = {
   body?: string;
   bodySize?: number;
   bodyTop?: number;
+  bubble?: string;
+  bubbleSize?: number;
+  bubbleTop?: number;
 };
 
 export type Deck = {title: string; slides: SlideData[]};
@@ -62,21 +66,11 @@ export const DECKS: Record<string, Deck> = {
     title: 'Where your body was born',
     slides: [
       {
-        hero: {kind: 'dna', color: C.P},
-        tiles: [
-          {z: 8, color: C.O},
-          {z: 6, color: C.C},
-          {z: 1, color: C.H},
-          {z: 7, color: C.N},
-          {z: 20, color: C.Ca},
-        ],
-        tileY: 700,
-        title: 'Every atom in your body has a *birthplace.*',
-        titleSize: 80,
-        textTop: 850,
-        body: "Here's where yours were made.",
-        bodySize: 40,
-        bodyTop: 1060,
+        hero: {kind: 'mascot', y: 670, scale: 0.66, t: 0},
+        title: 'Where your body was *born.*',
+        titleSize: 86,
+        textTop: 130,
+        bubble: "Every atom in you has a birthplace. Swipe, I'll show you where!",
       },
       {
         hero: {kind: 'water'},
@@ -145,21 +139,11 @@ export const DECKS: Record<string, Deck> = {
     title: 'The periodic table has 6 birthplaces',
     slides: [
       {
-        hero: {kind: 'bigbang'},
-        tiles: [
-          {z: 1, color: C.H},
-          {z: 6, color: C.C},
-          {z: 8, color: C.O},
-          {z: 26, color: C.Fe},
-          {z: 79, color: C.Au},
-        ],
-        tileY: 700,
-        title: 'The periodic table has *6 birthplaces.*',
-        titleSize: 80,
-        textTop: 850,
-        body: 'Every element was made in one or two of them.',
-        bodySize: 40,
-        bodyTop: 1060,
+        hero: {kind: 'mascot', y: 670, scale: 0.66, t: 0},
+        title: 'The *6 birthplaces* of every element.',
+        titleSize: 86,
+        textTop: 130,
+        bubble: 'Every element on the periodic table was made in one of these. Swipe!',
       },
       {
         hero: {kind: 'bigbang'},
@@ -244,21 +228,11 @@ export const DECKS: Record<string, Deck> = {
     title: 'Elements still being made right now',
     slides: [
       {
-        hero: {kind: 'galaxy', glow: C.Al},
-        tiles: [
-          {z: 43, color: C.Tc},
-          {z: 12, color: C.Mg},
-          {z: 4, color: C.Be},
-          {z: 6, color: C.C},
-          {z: 79, color: C.Au},
-        ],
-        tileY: 700,
-        title: 'The universe is still making elements. *Right now.*',
-        titleSize: 68,
-        textTop: 840,
-        body: "5 places it's happening today.",
-        bodySize: 40,
-        bodyTop: 1090,
+        hero: {kind: 'mascot', y: 670, scale: 0.66, t: 0},
+        title: 'Elements being made *right now.*',
+        titleSize: 86,
+        textTop: 130,
+        bubble: "The universe isn't finished. Here are 5 places it's still cooking!",
       },
       {
         hero: {kind: 'star', colors: REDGIANT, rim: '#ff8a5a', halo: '#ff6a3a', r: 0.6, seed: 17},

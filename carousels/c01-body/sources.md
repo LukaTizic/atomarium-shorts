@@ -1,6 +1,6 @@
 # Carousel 01 - Where your body was born: sources
 
-Checked 19 Dec 2026. 7 slides, 1080x1350, made with `remotion/src/carousels/` (deck `body`; slides re-rendered 19 Dec so no tile covers a picture). Draft for 19 Dec 2026, 12:15 (Instagram carousel + TikTok photo post).
+Checked 19 Dec 2026. 7 slides, 1080x1350, made with `remotion/src/carousels/` (deck `body`; slides re-rendered 19 Dec so no tile covers a picture; cover with the atom mascot). Draft for 19 Dec 2026, 12:15 (Instagram carousel + TikTok photo post).
 
 ## Body composition (by mass, typical adult)
 - Oxygen about 65%, carbon about 18%, hydrogen about 10% (62% of the atoms), nitrogen about 3%, calcium about 1.5%, phosphorus about 1% - https://en.wikipedia.org/wiki/Composition_of_the_human_body ; Live Science https://www.livescience.com/3505-chemistry-life-human-body.html ; Engineering ToolBox https://www.engineeringtoolbox.com/human-body-composition-d_2205.html

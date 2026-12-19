@@ -8,6 +8,7 @@ import {Tile} from '../components/Tile';
 import {Stage, type Camera3D} from '../components/three/Stage';
 import {Glow, GlowStar, StarField, Shock, Earth} from '../components/three/Bodies';
 import {useDisk} from '../episodes/Ep19Magnesium';
+import {AtomMascot} from '../components/three/Mascot';
 import {mulberry32, type Vec3} from '../lib/nucleus';
 import {Water, DNA, Bone} from '../components/three/Tech';
 import {DECKS, type Hero, type SlideData} from './decks';
@@ -51,8 +52,8 @@ const Rich: React.FC<{text: string}> = ({text}) => (
 
 // ---------------------------------------------------------------- 3D heroes (centred at y = 400 on the slide)
 const HERO_Y = 330;
-const HeroStage: React.FC<{cam: Camera3D; children: React.ReactNode}> = ({cam, children}) => (
-  <div style={{position: 'absolute', left: 0, top: HERO_Y - 960, width: 1080, height: 1920}}>
+const HeroStage: React.FC<{cam: Camera3D; y?: number; children: React.ReactNode}> = ({cam, y = HERO_Y, children}) => (
+  <div style={{position: 'absolute', left: 0, top: y - 960, width: 1080, height: 1920}}>
     <Stage cam={cam}>
       <StarField count={1500} radius={90} seed={2601} size={0.5} />
       <ambientLight intensity={0.5} />
@@ -120,6 +121,13 @@ const HeroView: React.FC<{hero: Hero}> = ({hero}) => {
           <Glow size={0.5} color="#ffffff" opacity={1} />
           <Glow size={1.1} color="#cfe6ff" opacity={0.6} />
           </group>
+        </HeroStage>
+      );
+    case 'mascot':
+      return (
+        <HeroStage cam={{pos: [0, 0, 10], target: [0, 0, 0], fov: 36}} y={hero.y ?? 640}>
+          <pointLight position={[-3, 2, 4]} intensity={18} color="#ffe2b8" />
+          <AtomMascot scale={hero.scale ?? 0.92} t={hero.t ?? 0.4} mouth={hero.mouth ?? 0} tilt={hero.tilt ?? 0.08} look={[0, 0.1]} />
         </HeroStage>
       );
     case 'merger':
@@ -213,7 +221,7 @@ export const SlideView: React.FC<{s: SlideData; n: number; i: number}> = ({s, n,
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 120% 80% at 50% 30%, #121a3a 0%, #070a1a 55%, #04050d 100%)', overflow: 'hidden'}}>
       <HeroView hero={s.hero} />
       {/* soft dark band behind the text */}
-      <div style={{position: 'absolute', left: 0, top: 800, width: CW, height: 550, background: 'linear-gradient(180deg, rgba(4,5,13,0) 0%, rgba(4,5,13,0.72) 30%, rgba(4,5,13,0.88) 100%)'}} />
+      <div style={{display: s.bubble ? 'none' : 'block', position: 'absolute', left: 0, top: 800, width: CW, height: 550, background: 'linear-gradient(180deg, rgba(4,5,13,0) 0%, rgba(4,5,13,0.72) 30%, rgba(4,5,13,0.88) 100%)'}} />
       <div style={{position: 'absolute', top: 52, width: CW, textAlign: 'center', fontFamily: FONT.family, fontWeight: FONT.sb, fontSize: 24, letterSpacing: 4, color: 'rgba(255,255,255,0.6)'}}>{TAG}</div>
       {tiles.map((t, k) => (
         <Tile key={k} z={t.z} x={CW / 2 - rowW / 2 + tw / 2 + k * (tw + gap)} y={tileY} w={tw} h={th} color={t.color} glow={0.55} />
@@ -224,6 +232,14 @@ export const SlideView: React.FC<{s: SlideData; n: number; i: number}> = ({s, n,
       <div style={{position: 'absolute', top: textTop, left: 70, width: CW - 140, textAlign: 'center', fontFamily: FONT.family, fontWeight: FONT.xb, fontSize: s.titleSize ?? 66, lineHeight: 1.12, color: COLORS.white, textShadow: '0 4px 24px rgba(0,0,0,0.6)'}}>
         <Rich text={s.title} />
       </div>
+      {s.bubble ? (
+        <div style={{position: 'absolute', top: s.bubbleTop ?? 1030, left: 110, width: CW - 220}}>
+          <div style={{position: 'absolute', left: (CW - 220) / 2 - 22, top: -20, width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderBottom: '22px solid #f4f7ff'}} />
+          <div style={{background: '#f4f7ff', borderRadius: 38, padding: '30px 40px', textAlign: 'center', fontFamily: FONT.family, fontWeight: FONT.b, fontSize: s.bubbleSize ?? 40, lineHeight: 1.3, color: '#0b1430', boxShadow: '0 10px 40px rgba(0,0,0,0.45)'}}>
+            {s.bubble}
+          </div>
+        </div>
+      ) : null}
       {s.body ? (
         <div style={{position: 'absolute', top: bodyTop, left: 90, width: CW - 180, textAlign: 'center', fontFamily: FONT.family, fontWeight: FONT.m, fontSize: s.bodySize ?? 36, lineHeight: 1.36, color: 'rgba(235,240,255,0.88)'}}>
           <Rich text={s.body} />
